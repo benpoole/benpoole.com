@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<project name="YOUR_PROJECT_NAME_HERE" default="dist" basedir=".">
+
+	<!--	Product properties: app details etc -->
+	<property name="app.name" value="PROJECT_SHORT_NAME" />
+	<property name="app.version" value="01.00.00" />
+
+	<!--	System properties: external tools etc -->
+	<property environment="env" />
+
+	<!--	e.g. entry for distributing to Tomcat -->
+	<property name="catalina.home" value="${env.CATALINA_HOME}" />
+
+	<!--	Directories	-->
+	<property name="dir.src" value="src" />
+	<property name="dir.web" value="WebRoot" />
+	<property name="dir.web-inf" value="${dir.web}/WEB-INF" />
+	<property name="dir.classes" value="${dir.web-inf}/classes" />
+	<property name="dir.lib" value="${dir.web-inf}/lib" />
+	<property name="dir.dist" value="dist" />
+	<property name="dir.build" value="build" />
+
+	<!--	YMMV: this is my servlet jar file location used in compile
+			target. You will need to change this!
+	-->
+	<property name= "dir.j2ee.jar" value="C:\Program Files\MyEclipse\eclipse\plugins\com.genuitec.eclipse.j2eedt.core_4.0.0\data\libraryset\1.3" />
+
+	<!--	Define naming structure for end product (in this case a
+			Web Application aRchive, but could be a JAR, ZIP, etc.)
+	-->
+	<property name="war.file" value="${app.name}_${app.version}.war" />
+	
+	<!--	Define compiler options for compile target -->
+	<property name="compile.debug" value="true" />
+	<property name="compile.deprecation" value="false" />
+	<property name="compile.optimize" value="true" />
+	
+	<!--	Classpath for compile target -->
+	<path id="compile.classpath">
+	    <pathelement location="${dir.web-inf}/classes" />
+	    <fileset dir="${dir.web-inf}/lib" includes="*.jar" />
+	    <fileset dir="${dir.j2ee.jar}" includes="*.jar" />
+	</path>
+	
+	<target name="init">
+		<tstamp/>
+	</target>
+	
+	<target name="compile" depends="init" description="Compiles all source code">
+		<javac srcdir="${dir.src}" destdir="${dir.classes}">
+			<classpath refid="compile.classpath"/>
+		</javac>
+	</target>
+
+	<target name="build" depends="compile,init" description="Creates build directory and generates files in there">
+		<mkdir dir="${dir.build}" />
+		<war destfile="${dir.build}/${war.file}" webxml="${dir.web-inf}/web.xml" 
+			excludes="**/*.java,**/css/*.*,**/js/*.*,**/images/*.*,**/CVS/*.*,**/web.xml,**/MANIFEST.MF,**/CVS" 
+			basedir="${dir.web}" />
+	</target>
+	
+	<target name="dist" depends="build,compile,init" description="Distributes war file to specified target - e.g. Tomcat webapps directory">
+		<mkdir dir="${dir.dist}" />
+		<copy file="${dir.build}/${war.file}" tofile="${dir.dist}/${war.file}" overwrite="true" />
+	</target>
+
+	<target name="clean" description="Destroys all generated files and dirs.">
+	<!--	BE CAREFUL! This target isn't normally the default, and you DON'T
+			want to be deleting your Tomcat webapps directory (for example), so
+			take care with your dir.dist variable here
+	-->
+		<delete dir="${dir.build}" />
+		<delete dir="${dir.dist}" />
+	</target>
+</project>

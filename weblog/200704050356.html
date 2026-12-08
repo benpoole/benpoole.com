@@ -1,0 +1,7 @@
+---
+title: "Show ’n’ tell XV: scheduled agents in NTFs"
+timestamp: 2007-04-05T03:56:07+01:00
+tags: 
+category: "Notes and Domino"
+---
+<p>Here’s something I didn’t know: if you are developing in a Notes template (i.e. an NTF file), any scheduled agents you’ve set up may not run. I did a little rooting around, and discovered this useful tidbit of information: <blockquote cite="http://www-1.ibm.com/support/docview.wss?rs=463&amp;uid=swg27002851">From testing, it appears that Agent Manager does not routinely check .NTF files for agents to add to the agent queue. If you open such an agent and save it, however, Agent Manager will pick it up and it will run until the agent cache refreshes. If you want to test a scheduled agent, it is recommended that you test it in an .NSF; then when you are satisfied it is working properly, copy the agent into the template (or copy the whole .NSF to create the template).</blockquote> <p>So there you go. <a href="http://www-1.ibm.com/support/docview.wss?rs=463&amp;uid=swg27002851" title="Troubleshooting Script for Notes Scheduled Agents (and Agent Manager)">Read more&hellip;</a></p>

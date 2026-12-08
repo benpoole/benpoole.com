@@ -1,0 +1,11 @@
+---
+title: "Java agents"
+timestamp: 2004-03-04T09:19:01+00:00
+tags: Java
+category: "Notes and Domino"
+---
+<p>Coding a big Java agent in Domino? Do you have any control over your server environment? If so, run, don&#8217;t walk, over to Nik Shenoy&#8217;s weblog and read his post <a href="http://members.rogers.com/nshenoy0424/weblog/2004_03_01_thoughts.html#NIK-107817587025345744" title="Nik Shenoy: Java Agent Performance in Domino R5">Java Agent Performance in Domino R5</a>. Very useful, with some interesting pointers as to how the Domino Java class loader appears to function. He performed a number of tests with fellow developer Weidong Huang. Check this out:</p>
+
+<blockquote cite="http://members.rogers.com/nshenoy0424/weblog/2004_03_01_thoughts.html#NIK-107817587025345744">Wei discovered that classes loaded via the <var>JavaUserClasses</var> statement having <code>static</code> members are cached across agent calls. </blockquote>
+
+<p>Useful to know eh! But watch your threads...</p>

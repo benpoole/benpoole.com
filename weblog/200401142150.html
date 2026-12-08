@@ -1,0 +1,39 @@
+---
+title: "Domino anti-patterns"
+timestamp: 2004-01-14T21:50:34+00:00
+tags: Programming
+category: "Notes and Domino"
+---
+<p>OK, so here&#8217;s something a little controversial. We all like to read articles about best practice, doing things the &#8220;correct&#8221; way, and so on. How about some stuff on the bad ideas, the so-called <a href="http://c2.com/cgi/wiki?AntiPatterns">anti-patterns</a> that exist? Or is that an overly-negative endeavour do you think? I dunno. But I&#8217;m going to kick this off anyway, with some gems from the Notes world... Feel free to chip in!</p>
+
+<p>First off, a view, with an action bar button in it. This button is labelled &#8220;Create blah blah document...&#8221;, and naturally enough one would expect that it performs some kind of <code>@Command([Compose])</code> call. Not so! Check this out:</p>
+
+<pre><code>    @Prompt([OK]; "New Document";
+    "Please use the button on the main navigator to create a new blah blah document");
+    @PostedCommand([FileCloseWindow])</code></pre>
+
+<p>Urgh. Almost as bad as the <code>Querysave</code> form traps that prevent the use of <samp>CTRL-S</samp> or similar, in favour of pressing an action bar button.</p>
+
+<p>OK, next. <code>Querypaste</code> events in every single view of a database, denying document pastes. Plus, just for good measure, an agent that removes any documents pasted-in. Now, there may be a good reason for this in the odd application, <em>but in every single database you ever created?</em> Sorry, no.</p>
+
+<p>Next! This guy was just kidding himself:</p>
+<pre><code>    TheEnd:
+        Msgbox "Process completed. Error count was 0"</code></pre>
+<p>OK. So what&#8217;s this next bit for then?</p>
+<pre><code>    lblErrs:
+        intErrCount = intErrCount + 1
+        Resume TheEnd</code></pre>
+<p>Gah. On to the last one for today (these are all real examples, and better still, all feature in the same application).</p>
+
+<p>An agent designed to export a 60+ column view. This is done by concatenating a load of strings to make up the &#8220;header&#8221; of the export text file. These strings all correspond to the view column titles, and are delimited by a tilde. Cue one entirely senseless bit of code already &#8212; <code>NotesView.Columns()</code> anyone?</p>
+
+<p><strong>Then</strong>, the code walks the view, and for each <code>NotesDocument</code>, extracts a value from the <code>ColumnValues</code> property and appends it to this gigantic string. Meh. Here&#8217;s an extract:</p>
+<pre><code>    data1$ = Doc.Columnvalues(2) + "~"
+    data2$ = data1$ + Doc.Columnvalues(3) + "~"
+    data3$ = data2$ + Doc.Columnvalues(4) + "~"
+    ...
+    data68$ = data67$ + Doc.Columnvalues(69) + "~"</code></pre>
+
+<p>What do you reckon on that? The export takes over an hour in this database (there are around 15,000 documents in the view), and the end-result still has to be manually imported into one&#8217;s reporting package of choice (MS Excel). How would you go about addressing this? For a start, why not use <abbr title="Component Object Model">COM</abbr>? Go straight to Excel. The Lotusscript agent isn&#8217;t readily portable, and does not lend itself to tweaks. It skims <code>NotesDocument</code> objects instead of using the far more efficient <code>NotesViewEntry</code> class. The string concatenation is an abomination, the resulting export file is horrible, and the code itself, when printed, takes up four sheets of A4. It also crashes my Notes client spectacularly nine times out of ten. First time I&#8217;ve seen a <abbr title="Red Box Of Death">RBOD</abbr> in Notes 6.5! Oh yes, the database contains at least three implementations of this anti-pattern, each fundamentally the same, just tailored for their respective views. Code re-use anyone?!?</p>
+
+<p>Bring on your tales...</p>

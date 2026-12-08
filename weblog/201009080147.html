@@ -1,0 +1,7 @@
+---
+title: "CSS performance"
+timestamp: 2010-09-08T01:47:36+01:00
+tags: 
+category: "Programming"
+---
+<p>Some thoughtful and useful reading if you’re at all interested in <abbr="Cascading Style Sheets">CSS</abbr> best practice and performant web site design:</p> <blockquote cite="http://www.shauninman.com/archive/2008/05/05/css_qualified_selectors#comment_3942">Decorating your markup with classes and ids and matching purely on those while avoiding all uses of sibling, descendant and child selectors will actually make a page perform significantly better in all browsers.<cite>Dave Hyatt</cite> </blockquote> <p>To clarify, in his comment Dave is talking about CSS selectors that look like this:</p> <pre> <code class="comments">/* Descendant */</code><br/> ul li {color: #ccc}<br/> <br/> <code class="comments">/* Child */</code><br/> p > img {border: .1em solid #ccc}<br/> <br/> <code class="comments">/* Sibling */</code><br/> section + section {margin-top: 0} </pre> <p>&hellip; and when you think about it, it’s pretty easy to see how these can eat up resource when rendering content in a browser, compared with standard elements. Anyway, check out the post and subsequent discussion:</p> <p><a href="http://www.shauninman.com/archive/2008/05/05/css_qualified_selectors">Shaun Inman, <cite>Qualified Selectors</cite></a></p>

@@ -1,0 +1,20 @@
+{
+  "name": "benpoole.com",
+  "private": true,
+  "type": "module",
+  "description": "Flat-file weblog builder for benpoole.com",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "serve": "node scripts/build.js && node scripts/serve.js",
+    "new": "node scripts/new-post.js",
+    "deploy": "sh scripts/deploy.sh",
+    "hooks:install": "git config core.hooksPath hooks && echo 'Git hooks enabled (core.hooksPath=hooks)'"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "markdown-it": "^15.0.3"
+  }
+}

@@ -1,0 +1,24 @@
+---
+title: "Domingo"
+timestamp: 2006-12-30T02:33:57+00:00
+tags: Notes and Domino
+category: "Java"
+---
+<p>Whilst surfing the web in the wee hours, I stumbled across a Sourceforge project called <a href="http://domingo.sourceforge.net/">Domingo</a>. Domingo is all about providing some sensible wrappers around the core Notes Java classes and interfaces so that you can concentrate on hammering out code, rather than recycling Notes objects every three seconds, and trapping exceptions until you can&#8217;t see straight. Here is a piece of example code from the site to illustrate the point:</p>
+
+<code><pre>public class AgentContext extends DAgentBase
+{
+  public void main()
+  {
+    DDocumentCollection docs = getDSession().getAgentContext().getUnprocessedDocuments();
+    Iterator i = docs.getAllDocuments();
+    while (i.hasNext())
+    {
+      DDocument doc = (DDocument) i.next();
+      // do something with the document
+      doc.save();
+    }
+  }
+}</pre></code>
+
+<p>Interesting stuff&hellip; the site features <a href="https://sourceforge.net/forum/forum.php?forum_id=542947">a forum</a> which may be of use to anyone wishing to take this further.</p>

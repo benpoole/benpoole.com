@@ -1,0 +1,35 @@
+---
+title: "Starting a new project?"
+timestamp: 2008-09-12T02:02:43+01:00
+tags: Programming, Technology
+category: "Notes and Domino"
+---
+<p>OK, so in the current economic climate, you may not be embarking upon dazzling new projects. But you never know, and some tips are always useful for maintenance work, so herewith some pointers for the developers out there looking to start big(ish) pieces of work. We&#8217;re kind of assuming web development here, but hey, some things apply no matter what&hellip;</p>
+
+<ol>
+<li><strong>Decide your approach</strong> Are you coding from scratch, making use of a framework, what? This is closely coupled with point #3!</li>
+
+<li><strong>Source control from the start</strong> Please. You. Must. Have. Some. Version. Control. Going. On. Even if this just means someone taking a build of your app / site each night and squirrelling it away on a thumb drive&#8212;something!</li>
+
+<li><strong>Agree some standards</strong> Where are you going to put your scripts? Or how will you name your classes? Logging and error handling? If you&#8217;re doing the Domino thing, make sure you have standard error pages which everyone writes their messages to. Make sure all are agreed as to whether you&#8217;re using profile documents, normal documents (or a mix) for application configuration</li>
+
+<li><strong>Get your environments in order</strong> At an absolute minimum you need development, test and live. <em>As a minimum</em>. And these environments need to be mirrored as much as possible. I&#8217;ve developed on Windows / Tomcat to deploy to Solaris / Websphere, and it&#8217;s not fun (even if you drop Websfear).</li>
+
+<li><strong>Documentation</strong> It&#8217;s a lot easier to document idiosyncrasies and core components of code <em>as you go along</em>. Trying to figure out why the hell you did something three months after the fact is time-wasting, frustrating, and foolish. Again, use your Version Control: make atomic check-outs, and comment them!</li>
+
+<li><strong>Build and release often</strong> Don&#8217;t go for the &#8220;big bang&#8221; approach. So many project risks can be mitigated by putting something on the target environment early, even if two thirds of the thing is broken or missing. These issues might not even be technical—the same applies for questions around user acceptance. You&#8217;d rather you found they hate <em>everything</em> about your form design when you&#8217;ve coded up one, rather than sixteen of the blighters eh?</li>
+
+<li><strong>Code for testing</strong> We&#8217;ve all done it, just knocked out some code using a familiar pattern, and deployed it. But if your code is doing anything significant, consider investing time and effort in (a) making it test-able and (b) actually testing it. Apart from anything else, things like <a href="http://junit.org">JUnit</a> integration in your <abbr title="Integrated Development Environment">IDE</abbr> of choice mean lots of fuzzy feelings as your progress bar goes green rather than red.</li>
+
+<li><strong>Never ascribe to malice (or Domino administrators) that which can adequately be explained by stupidity</strong></li>
+
+<li><strong>Out of office notes</strong> Another reason to keep that documentation going: don&#8217;t leave your fellow developers in the lurch. If you code something amazingly complex, release it to test and then bugger off on holiday for two weeks with nary a word, no-one will like you</li>
+
+<li><strong>Celebrate success</strong> When you deliver on something, celebrate the fact: go out for lunch, for beers, whatever floats your boat, but do something to mark the occasion. Relentless work minus proper milestones does not a happy team make</li>
+
+<li><strong>Talk</strong> Even if you&#8217;re not working in a team, endeavour to discuss stuff with fellow developers. Describing a programming issue engages a different part of your brain to that used when simply thinking about something. All seasoned developers have tales of abruptly stopping halfway through an explanation of a thorny code problem, because they&#8217;ve suddenly hit upon the resolution.</li>
+
+<li><strong>Don&#8217;t go dark</strong> Plenty of others <a href="http://www.codinghorror.com/blog/archives/001134.html" title="Coding Horror: Don't Go Dark">have discussed this phenomenon</a>, and it&#8217;s crucial. If members of the team aren&#8217;t communicating issues and resolving things, there will be trouble!</li>
+</ol>
+
+<p>Apologies if some of this comes across as notes for elderly matriarchs on imbibing ova, but I think the obvious often bears repeating.</p>

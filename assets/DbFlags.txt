@@ -1,0 +1,47 @@
+----------------------------------------------------------------------
+FLAG & NARRATIVE
+----------------------------------------------------------------------
+1	Don't support specialised response hierarchy
+2	Optimise document table bitmap
+3	Maintain LastAccessed property
+4	Allow soft deletions **
+5	Allow document locking
+6	Allow design locking
+7	Allow more fields in db (UNK table)
+8	Web access: Don't allow URL open
+c	Show About... document if modified
+f	Don't allow stored forms
+F	Launch Designated Frameset
+h	Mark parent notes on reply or forward
+i	Display images after loading
+J	Web access: Use JavaScript when generating pages
+K	Restore as last viewed by user
+M	Multilingual Database
+Q	Replicate unread marks to clustered servers only
+n	Show About... document when db first opened
+z	Don't maintain unread marks
+Z	Enable LZ1 compression
+U	Replicate unread marks to all servers
+X	Web access: requires SSL connection
+g	Database type: Library
+j	Database type: Personal Journal
+b	Database type: Domino Directory
+B	Database type: Directory Catalog
+m	Database type: Multi DB Search
+u	Database type: Portfolio
+A	Database type: Mailbox
+r	Database type: Mailfile
+p	Always show About... document
+l	Notes launch: designated navigator **
+s	Notes launch: designated navigator in own window (goes with "l") **
+a	Notes launch: first attachment in About... document
+d	Notes launch: first docLink in About... document
+P	Web launch: Show About... document
+S	Web launch: Open designated frameset **
+E	Web launch: Open designated page **
+L	Web launch: Open designated navigator in its own window **
+D	Web launch: Open first docLink in About... document
+T	Web launch: Open designated docLink
+V	Web launch: Open first document in designated view
+
+** - these flags have additional associated $ fields which may need setting

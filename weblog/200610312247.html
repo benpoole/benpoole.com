@@ -1,0 +1,23 @@
+---
+title: "DominoWiki 1.1: spotted in the wild!"
+timestamp: 2006-10-31T22:47:59+00:00
+tags: Programming
+category: "Notes and Domino"
+---
+<p>OK, version 1.1 has gone gold. On <a href="http://dominowiki.co.uk">my wiki</a> at least. A download will be available on the <a href="http://openntf.org/projects/pmt.nsf/projectlookup/dominowiki">OpenNTF project page</a> soon. So here&#8217;s where we&#8217;re at:</p>
+
+<p>This release introduces subtle tweaks to the &#8220;vanilla&#8221; look and feel of the site (and the back-end application). It also brings half-decent page versioning, a page diff engine, customisable HTML for the header section, soft deletions support, a few requested features and Javascript tweaks, a multilingual web user interface, <a href="http://openntf.org/projects/pmt.nsf/projectlookup/openlog">OpenLog</a> integration, and more. Known issues and additional comments:</p>
+
+<ul><li>Documentation. This will follow. I provide fairly decent installation, configuration and usage instructions in the &#8220;Using this database&#8221; document, but some more comprehensive docs are in the pipeline</li>
+<li>Language files. The inital download comes with (UK) English, Italian and French. I have a few more languages in the works (thank you to my fine translator volunteers!) Feel free to chip in with translations of your own, discussed in the <a href="http://benpoole.com/wiki/pages/TranslationOutstanding">TranslationOutstanding page</a></li>
+<li>Migration agents. A couple exist in the database. One dates from v1.0.x and works well. The other is somewhat newer, and has had limited testing. As with any code of its ilk, I would recommend backing-up before running! I&#8217;d also appreciate feedback on the migration stuff, as I aim to beef that up considerably in future point releases</li>
+<li>Parser bug: if the first line of a page contains wiki markup, this doesn&#8217;t always &#8220;take&#8221;. I will be addressing this soon</li>
+<li>Styletips bug: if the screen is re-sized, the drawer does odd things. I will be replacing the effects code here shortly</li>
+<li>The page diff code uses an open source Javascript implementation which has its own quirks. You can read about them <a href="http://ejohn.org/projects/javascript-diff-algorithm/" title="John Resig's Javascript diff algorithm">on the relevant site</a></li>
+<li>The multi-lingual UI tries to cover as much as it can of the web interface. It does not cover window titles at the moment, only content within pages</li></ul>
+
+<p>That will do for now&#8212;more notes in the readme. Stay tuned for the download, and keep coming back&#8212;there will be more documentation, language files, point releases etc. over the coming months!</p>
+
+<p><strong>Many thanks</strong> to all the contributors for this release&#8212;the community owes you one!</p>
+
+<p><strong>Update</strong>: the file is now <a href="http://openntf.org/projects/pmt.nsf/projectlookup/dominowiki">on OpenNTF</a>.</p>

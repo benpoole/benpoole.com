@@ -1,0 +1,14 @@
+---
+title: "Stuff"
+timestamp: 2003-06-10T20:34:41+01:00
+tags: Notes and Domino
+category: "Fun"
+---
+<p>Heh heh, <abbr title="Laughing My Arse Off">LMAO</abbr> at the <a href="http://radio.weblogs.com/0001011/blogparody.htm">Simple Guide to the A-list Bloggers</a>, a link provided by <a href="http://www.notesgirl.com/NotesGirl/NotesGirl.nsf/blogs/06102003095401AMLSCMVZ.htm">Libby today</a>. Very good, especially the one about <a href="http://www.scripting.com">Dave Winer</a>. Chortle.</p>
+
+<p>A couple of other things in passing:</p>
+<p>1) <abbr title="Cascading Style Sheets">CSS</abbr> for the Notes client discussions<br />
+Yes please! Although many people out there appear to go along with unthinking statements like "the Notes client is dead" (maybe in your organisation pal, but I know plenty of places where it's alive and kicking), developing standards support in the Notes client <em>as well as</em> in Domino can only be a good thing, surely? Isn't it supposed to be an "either /or" world rather than just a browser world?</p>
+
+<p>2) File upload controls<br />
+As if to prove the point about fat vs. thin clients, I finally got around to really taking a look at the <a href="http://www.w3.org/TR/html4/interact/forms.html#file-select">standard HTML file upload control</a> the other day. Imagine my joy at discovering that the "value" attribute is unsupported in just about every browser. Great. <a href="http://www.developer.be/forums/index.cfm/fuseaction/dsp_full_thread/fullthreadid/252/forumID/1.htm">I gather there are security implications</a>, but erf. It was the one aspect of the control we wanted to leverage recently. Alternatives include custom Java applets (urgh) and ActiveX controls (ditto). Sigh. What do people out there use? We actually just want to get a handle on a full file path, rather than actually upload the selected file, and I have some Java code that does this in three lines (yes! Just three lines of Java!). The only problem with the Java route is applying it to the web: an ugly great applet wrapper. Nasty.</p>

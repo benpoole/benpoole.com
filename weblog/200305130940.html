@@ -1,0 +1,11 @@
+---
+title: "More on Base64"
+timestamp: 2003-05-13T09:40:53+01:00
+tags: Blogging
+category: "Java"
+---
+<p>Some time ago <a href="/weblog/200302251259/" title="25 Feb 2003 (13:59) - Base64 encoders / decoders">I 'blogged about Base64 encoders / decoders in Java</a>. Well, it would appear that yet again, the <a href="http://jakarta.apache.org/commons/index.html">Jakarta Common project</a> has come up trumps. They've done the first official release of the Commons Codec, which includes Base64 encoder support. You can see more information at the <a href="http://jakarta.apache.org/commons/codec/index.html">Commons Codec page</a>. Excellent stuff. <em><a href="http://www.thauvin.net/blog/news.jsp?date=2003-05-12#031">(Via Erik's Weblog)</a></em></p>
+
+<p>Staying with Java for a mo-jo, as I mentioned the other day, I'm working on a Domino-based implementation of the <a href="http://www.movabletype.org/docs/mttrackback.html">TrackBack system</a>. Creating a "manual" TrackBack form and the accompanying process is pretty straightforward. The form inherits certain data from the "parent" weblog post, and then we have the user fill out the rest. Submitting the document means some Java runs over it, chugging off to the specified website, and checking for the relevant link. Easy. The far harder part is enabling "auto" TrackBack, i.e. allowing users to discover the relevant <abbr title="eXtensible Markup Language">XML</abbr> within a post and then having their weblog system "ping" your site. I'm assuming some kind of "listener" servlet is required for this, but I could be way off. So:</p>
+
+<p>Putting together the XML is easy. Putting together the manual TrackBack user interface is easy. Checking a link is easy. There's just one more part of the puzzle to fit... All suggestions welcome!</p>

@@ -1,0 +1,87 @@
+Nifty Fifty list from ftp://ftp.support.lotus.com/pub/comm/notes/workstn/template/index.html
+
+Last updated on Tuesday Aug 17 19:07:15 1999
+
+Name				Last mod.	Size	Description
+================================================================================
+agenda.zip			Nov 17 1998	15K		Things to Do db
+approval.zip		Jun 03 1998	16K		Requisition Approvals
+apptrack.zip		Nov 10 1998	93K		Application Tracking db
+bookrev.zip			Nov 10 1998	30K		Book Reviews db
+boston.zip			Nov 10 1998	58K		Boston Entertainment db
+bplan.zip			Nov 10 1998	21K		Budget Planning db
+buscard.zip			Feb 16 1999	15K		Business Card Request
+cal1992.zip			Nov 10 1998	57K		1992 Calendar db
+cal1994.zip			Apr 10 1998	35K		1994 Calendar Template
+cal1995.zip			Apr 24 1998	35K		1995 Calendar Template
+calltrak.zip		Feb 16 1999	43K		Call Tracking db
+calprnt2.zip		May 08 1998	239K	Calendar Print Utility
+cardcat.zip			Feb 16 1999	142K	Card Catalog
+clipart.zip			Nov 10 1998	2M		Clip Art Gallery db
+contract.zip		Nov 10 1998	37K		Contract Library
+corrdemo.zip		Nov 10 1998	165K	Correspondence db
+cs_doc.zip			Feb 16 1999	442K	CServ Documentation
+ctrack.zip			Feb 16 1999	78K		CServ Call Tracking Db
+datadict.zip		Feb 16 1999	41K		CServ Data Dictionary
+demoroom.zip		Nov 16 1998	25K		Demo Room Reservation db
+dispatch.zip		Nov 10 1998	69K		Call Dispatch db
+eco.zip				Nov 10 1998	26K		ECO: Engineering Change Orders
+emprec.zip			Nov 10 1998	22K		Employee Records db
+events.zip			Nov 10 1998	13K		Event Calendar db
+exbrief.zip			Nov 10 1998	80K		Executive Briefings db
+expense.zip			Nov 10 1998	36K		Expenses Reports
+finance.zip			Nov 11 1998	158K	Financial Research db
+formcat.zip			Nov 11 1998	58K		Formula Catalog db
+formrout.zip		Nov 11 1998	20K		Forms Routing db
+hrdocs.zip			Feb 16 1999	23K		Electronic Library
+iconcat.zip			Nov 11 1998	155K	Icon Catalog db
+irgevent.zip		Nov 11 1998	59K		IRG Event Calendar db
+jhansen.zip			Feb 16 1999	13K		Jim Hansen's Mail
+jobcand.zip			Nov 11 1998	18K		Job Candidates db
+jobpost.zip			Nov 11 1998	54K		Job Postings db
+keyacct.zip			Nov 16 1998	41K		Sales Management db
+library.zip			Nov 11 1998	42K		Library Tracking &
+lineitem.zip		Feb 16 1999	7K		Purchasing Item Tracking
+litigate.zip		Nov 12 1998	22K		Litigation db
+lookup.zip			Feb 16 1999	18K		Lookup Keyword Library
+lottech.zip			Nov 12 1998	169K	Lotus Technical library
+mail45it.zip		Apr 23 1998	523K	Updated Italian mail template
+meetmin.zip			Nov 12 1998	28K		Meeting Tracking db
+micronew.zip		Nov 12 1998	96K		Micro Computer Industry news
+monthfin.zip		Nov 12 1998	96K		Monthly Financals db
+multilin.zip		Oct 20 1998	15K		Displaying > 1 line in a view
+notebook.zip		Nov 10 1998	29K		Engineering Notebook db
+notenews.zip		Feb 16 1999	41K		Notes News
+patient.zip			Nov 16 1998	27K		Patient Treatment Signoff db
+pdprobs.zip			Feb 16 1999	38K		CServ Product Design Problems
+people.zip			Nov 12 1998	138K	People and Facilities db
+persmail.zip		Nov 12 1998	204K	Personalized Mail db
+phone.zip			Nov 12 1998	144K	Phone Book
+pres.zip			Nov 16 1998	17K		Presentations db
+prnames.zip			Jun 03 1998	53K		Pur Req Ex. N&A Book
+prodcat.zip			Jun 03 1998	53K		Product Catalog & Req
+race.zip			Nov 12 1998	46K		Race Results db
+realest.zip			Nov 16 1998	98K		Real Estate Management
+recipes.zip			Nov 16 1998	353K	Recipes db
+reloc.zip			Nov 16 1998	58K		Relocation Expenses
+routrack.zip		Nov 11 1998	27K		Routing Tracking db
+sched.zip			Nov 16 1998	131K	Reservation Scheduler db
+sellthru.zip		Nov 17 1998	96K		Sell-through Sales
+seybold.zip			Nov 16 1998	28K		Seybold Notes
+shotcomm.zip		Aug 31 1998	464K	Shotgun E-mail
+suggest.zip			Feb 16 1999	28K		CServ Cust Suggestions
+suppconf.zip		Feb 16 1999	23K		Support Conference
+suppctr.zip			Nov 10 1998	28K		Support Center Call
+Tracking
+sysinv.zip			Nov 16 1998	31K		System Equipment 
+teamcons.zip		Nov 13 1998	95K		Team Consolidate Template (to distribute 123 Workbook sheets)
+teamroom.zip		Sep 18 1998	1M		TeamRoom files
+technot.zip			Feb 16 1999	22K		CServ Knowledge Base
+techsvcs.zip		Nov 10 1998	46K		Tech Services Call 
+techtips.zip		Nov 17 1998	17K		Technotes and Tips db
+telemkt.zip			Nov 17 1998	30K		Telemarketing db
+temp_itl.zip		Aug 29 1998	931K	Updated templates for Italian Notes
+travauth.zip		Feb 16 1999	16K		Travel Authorization
+usergrp.zip			Nov 17 1998	34K		User Group Discussion db
+valugoal.zip		Nov 17 1998	20K		Values and Goals db
+wscust.zip			Feb 16 1999	28K		Wholesale Cust Tracking

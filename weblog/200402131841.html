@@ -1,0 +1,13 @@
+---
+title: "Go-getters"
+timestamp: 2004-02-13T18:41:24+00:00
+tags: 
+category: "Notes and Domino"
+---
+<p>OK, time for a <em>really</em> anal Notes coding question: do you use <code>Property Get</code> and <code>Property Set</code> in your custom Lotusscript classes at all?</p>
+
+<p>I find that I do, despite my <abbr title="Object Orientation">OO</abbr> heritage (what there is of it) actually being more along the lines of Java, with its <code>getHim()</code> ooh, <code>getHer()</code> methods. What I mean is, I only really got in to object oriented Lotusscript <em>after</em> I got into Java.</p>
+
+<p>It&#8217;s a weird one: I&#8217;m not convinced that the use of <code>Property</code> actually does much, beyond keeping one&#8217;s code consistent with The Lotusscript Way. For example, Notes programmers are used to seeing things like <code>NotesDocumentCollection.Count</code>, not <code>NotesDocumentCollection.getCount()</code>. A small distinction I know, but I told you I was being anal.</p>
+
+<p>So, any takers? Any more persuasive reasons for using <code>Property</code> beyond being nice to Domino people? Indeed, one could argue the reverse postion: maybe we should think about using more get / set methods as we move further down the Java line at the expense of Lotusscript? 😁</p>

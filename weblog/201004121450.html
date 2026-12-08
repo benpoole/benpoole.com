@@ -1,0 +1,7 @@
+---
+title: "Tiny Lotusscript tip (I know!)"
+timestamp: 2010-04-12T14:50:10+01:00
+tags: Programming
+category: "Notes and Domino"
+---
+<p>Well, bless my soul, you live and learn. Tonight I sat down to fix one remaining issue on a Lotus Notes client app I’ve been a-tweakin’. It was a head-scratcher, because I wanted to open a help document from another database using a “Help” button in a dialogue box. For reasons too tireseome to go into, I couldn’t use the nice simple <code>@Command([OpenHelpDocument])</code> so had to rely on a wee bit of custom Lotusscript. Now, it’s been some time since I did anything with Lotusscript’s <abbr title="User Interface">UI</abbr> classes, and I really can’t say I’ve missed ’em:</p> <pre><code> Dim ws As New NotesUIWorkspace<br> Call ws.EditDocument(False, doc, True, "") </code></pre> <p>&hellip; results in:</p> <pre>Notes Error - This operation is not allowed while a dialog box is displayed.</pre> <p>Bah, of course. This rings a vague bell. So, in a pouty fit of pique I did this:</p> <pre><code>Dim ws As New NotesUIWorkspace<br> Call ws.DialogBox("Some form", blah blah blah &hellip; </code></pre> <p>&hellip;and what do you know, it worked (even if the form you use for the dialog box isn’t in the database in which you’re working). So I’m still learning! To summarise: you can’t use <code>NotesUIWorkspace.EditDocument</code> from a dialogbox, but you <em>can</em> use <code>NotesUIWorkspace.DialogBox</code>. Of course :-)</p>

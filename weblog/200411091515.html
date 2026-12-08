@@ -1,0 +1,17 @@
+---
+title: "A new one on me"
+timestamp: 2004-11-09T15:15:50+00:00
+tags: 
+category: "Notes and Domino"
+---
+<p><img src="/img/tableformaterr.png" height="128" width="228" style="border: 0px; padding-right: 5px;" align="left" alt="Lotus Notes 'table format item' error" title="Lotus Notes 'table format item' error" />OK, so <a href="/weblog/200411090934/" title="Eclipse plug-ins and Notes">eventually all was well</a> (three downloads and three installation attempts later) and I got my machine up to Notes 6.5.3. Now the fun really starts... this error message is a new one on me.</p>
+
+<p>I have <a href="http://www.google.com/search?q=table+format+item+invalid">Googled</a>, I have searched the <a href="http://www-10.lotus.com/ldd/46dom.nsf/0/01514c2fab3a757885256bdd006cd5db" title="Notes/Domino 4 and 5 forum: table format item is invalid">Lotus developerWorks forums</a>, and I have checked out the Lotus Notes Knowledgebase... <em>nada</em>.</p>
+
+<p>So what does the error mean? Who knows, but if it helps anyone out there, I started getting the error as soon as I added a column to a view which showed document totals. By this I mean adding a number column to a view with the digit &#8220;1&#8221; as its formula, and the &#8220;Totals&#8221; column parameter set to &#8220;Total&#8221; with details hidden. This column was right-aligned, and the last column in the view. In building a test view, so far, so good. For what it&#8217;s worth, it would appear that setting the column data format to &#8220;number&#8221; is the clincher (it&#8217;s normally set to &#8220;General&#8221;). See how that works for you (in 6.5.3).</p>
+
+<p>Anyway, once this error occurs and the view&#8217;s been saved, you&#8217;re stuffed: you can&#8217;t edit the design of the view in question, nor can you open it. All the usual workspace / database compact tricks fall flat, as does re-signing the view.</p>
+
+<p>So that sucks. Domino spam, dodgy downloads, naff installers, and now this. Top that off with a <abbr title="Red Box of Death">RBoD</abbr> and today has not been a good day<sup>1</sup>. I think I shall now close Notes, and fire up <a href="http://eclipse.org">Eclipse</a>.</p>
+
+<p class="sub-note"><sup>1</sup> - apart from <a href="http://mozilla.org/products/firefox">Firefox 1.0</a> coming out that is!</p>

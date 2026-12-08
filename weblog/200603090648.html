@@ -1,0 +1,72 @@
+---
+title: "Show ’n’ tell III: Domino debugging"
+timestamp: 2006-03-09T06:48:23+00:00
+tags: 
+category: "Notes and Domino"
+---
+<p><img src="/img/showandtelllogo.jpg" height="151" width="174" style="border: 0; padding-right: .5em" align="left" alt="Show-n-tell Thursday logo" title="Show-n-tell Thursday logo" />At the risk of coming across <a href="http://www.jaffacake.net/dx/credit-whore?opendocument" title="Ben Rose: Show &amp; Tell Thursday - Credit Whore">like some kind of whore</a> (what the <strong>hell</strong> was that all about??) I herewith blight the interweb with another show-n-tell Thursday post! As with my others, it&#8217;s a pretty simple one. (a) because I am a simple soul and (b) well why not? Sometimes the old timers could do with looking at the simpler stuff, certainly I find that to be the case, and anyway hopefully some newer coders can pick up a trick or two as well.</p>
+
+<p>Anyway, on to this week&#8217;s tip / hint / load-of-bollocks / call-it-what-you-will:</p>
+
+<p>I still code occasionally (sometimes even at work!), and this is usually web development, often with Domino. The thing I love about Domino is the way you can build up dynamic pages so easily: regular readers will know what a fan I am of computed text. And then we have subforms&#8212;even computed subforms!&#8212;and we can mix in Lotusscript, Javascript, Java, agents, @formula, all that. &#8217;s great. But you need to keep a careful eye on it all, especially if you&#8217;re a chump like me.</p>
+
+<p>So, the last time I put together a reasonably big / fiddly web application in Domino, I tried something a little bit different, knocking up a simple debugging tool. So, if your typical Domino <abbr title="Uniform Resource Identifier">URI</abbr> looks like this: <samp>.../somepath/somedb.nsf/someview?open&amp;query=pants</samp>
+
+<p>... how about if you could just sling something like this in your address bar: <samp>.../somepath/somedb.nsf/someview?open&amp;query=pants&amp;debug=1</samp>, and lo, magically a panel appeared thus?</p>
+
+<p><img src="/img/debug-pane.png" height="219" width="458" style="border: 0; padding-right: 0.5em;" align="left" alt="Screenshot of custom Domino debug pane" title="Screenshot of custom Domino debug pane" /></p>
+
+<p>Quite handy eh? If you&#8217;re like me, you have all kinds of hidden fields and stuff, variables etc. (<abbr title="Common Gateway Interface">CGI</abbr> or otherwise) that you use as you go along in developing a site, and you might hide / unhide them to figure out what&#8217;s happening. Well, why not just stick &#8217;em in a purpose-made <code>&lt;div&gt;</code> and forget about them? Just wheel them all out when you need them. Simple, but effective.</p>
+
+<p>So here&#8217;s what the <code>&lt;div&gt;</code> looks like&#8212;feel free to stick it anywhere that makes sense in your site design. I create the debug pane as a subform, and then bring it in to relevant forms using this formula:</p>
+
+<code>@If(@UrlQueryString("debug") != ""; "$Debug"; "")</code>
+
+<p>(where <code>$Debug</code> is the name of the subform, and we add &#8220;&amp;debug=something&#8221; to the querystring to bring the pane up in the first place). How you actually populate the panel is up to you, but I&#8217;ll provide a couple of pointers in a bit. First up, some example code to style the debug pane. Then the pass-thru <abbr title="HyperText Markup Language">HTML</abbr> to render it:</p>
+
+<pre>
+#debug
+{
+	border: .1em solid #ff0033;
+	padding: 1em;
+	font-family: monospace;
+	font-size: 85%;
+	background-color: #eee;
+	color: #ff0033
+}
+
+[...]
+
+&lt;div id="debug"&gt;
+	&lt;h3&gt;Debug pane&lt;/h3&gt;
+	&lt;p&gt;You're logged in as '&lt;Computed Value&gt;'. You have &lt;Computed Value&gt; access.&lt;br&gt;
+	You also have the following ACL roles:&lt;br/&gt; &lt;Computed Value&gt;.&lt;/p&gt;
+	&lt;ul&gt;
+		&lt;li&gt;SERVER_NAME is '&lt;Computed Value&gt;'&lt;/li&gt;
+		&lt;li&gt;Query is '&lt;Computed Value&gt;'&lt;/li&gt;
+		&lt;li&gt;Cookie: '&lt;Computed Value&gt;'&lt;/li&gt;
+		&lt;li&gt;View: '&lt;Computed Value&gt;'&lt;/li&gt;
+		&lt;li&gt;Special lookup field: '&lt;Computed Value&gt;'&lt;/li&gt;
+		&lt;li&gt;View count: '&lt;Computed Value&gt;'&lt;/li&gt;
+		&lt;li&gt;Agent message(s): 'AGENT_MESSAGE_FIELD'&lt;/li&gt;
+	&lt;/ul&gt;
+	&lt;span style="position: relative; float: left;"&gt;
+		&lt;a href="&lt;Computed Value&gt;"&gt;Hide me&lt;/a&gt;
+	&lt;/span&gt;
+&lt;/div&gt;
+</pre>
+
+<p>On to the last piece of the puzzle for now, namely how to populate some of the computed values above. For a start, this formula will cover off the access pieces:</p>
+
+<pre>
+REM {This covers the current user's access level};
+var := @TextToNumber(@UserAccess(@DbName));
+@Select(var; "Depositor"; "reader"; "Author"; "Editor"; "Designer"; "Manager")
+
+REM {This lists their ACL roles};
+@Implode(@UserRoles; ", ")
+</pre>
+
+<p>The agent message field may be useful in your environment if it&#8217;s anything like ours, where we don&#8217;t have access to check whether an agent has been appropriately signed for staging / production environments. You could access such data from your debug pane, or, as in this case, you could introduce a field to the debug pane with a default message in it. You then simple code your Webqueryopen agent (or whatever) to overwrite this field with an appropriate log message if it runs. If the agent doesn&#8217;t run, your default message stays.</p>
+
+<p>There&#8217;s a lot of stuff you can add, but I like the basic technique: it&#8217;s simple, and easily extended. Stick it in your Domino toolbox, and you&#8217;re off!</p>

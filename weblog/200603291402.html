@@ -1,0 +1,28 @@
+---
+title: "Domino & the state of Java"
+timestamp: 2006-03-29T14:02:30+01:00
+tags: Notes and Domino, Programming
+category: "Java"
+---
+<p>Mikkel Heisterberg has had some great threads going on lately, all around the use of Java by Notes and Domino developers. Here are the main posts; be sure to check out the comments too:</p>
+
+<ul>
+<li><a href="http://blog.lekkim.heisterberg.dk/lekkimworld/2006/03/21/1142977003358.html">Is the lack of Java skills in the Notes/Domino developer community the Achilles&#8217; heel of IBM?</a></li>
+<li><a href="http://blog.lekkim.heisterberg.dk/lekkimworld/2006/03/29/1143622103500.html">Re: Is the lack of Java skills in the Notes/Domino developer community the Achilles&#8217; heel of IBM?</a></li>
+<li><a href="http://www.edbrill.com/ebrill/edbrill.nsf/dx/lekkimworld-is-the-lack-of-java-skills-in-the-notesdomino-developer-community-the-achilles-heel-of-ibm-">Ed Brill on Mikkel&#8217;s post</a></li>
+</ul>
+
+<p>Much of this was prompted by a post over on <a href="http://www.edbrill.com/ebrill/edbrill.nsf/dx/kapalienator.web-convergence-websphere--domino-?opendocument" title="Kapalienator.WEB: Convergence: Websphere &amp; Domino">Ed&#8217;s site</a> that I <a href="/weblog/200603082326/" title="This one could run and run...">mentioned a few weeks ago</a>. Whilst I entirely agree with Mikkel&#8217;s overall message:</p>
+
+<blockquote cite="http://blog.lekkim.heisterberg.dk/lekkimworld/2006/03/29/1143622103500.html">Instead of bitching and moaning I think we, as a community, should be thrilled and instead focus on the fact that IBM has seen this shift coming, and that Notes/Domino with the Hannover client is embracing the future and providing the tooling to leverage existing investments in other platforms. Lets embrace the future not hide away from it refusing to accept the change that is coming.</blockquote>
+
+<p>... I don&#8217;t think that this perceived &#8220;resistance&#8221; is down to the majority of Notes &amp; Domino developers parading around the place with their procedural Lotusscript, pausing only to insert heads in the sand. As I&#8217;ve said before, it all comes down to how well Java works for you, and what project opportunities come your way. As an aside, seeing as IBM have added Javascript to their <abbr title="Java Virtual Machine">JVM</abbr> for the new Workplace stuff, why not stick Lotusscript in there too? 😉</p>
+
+<p>When it comes to getting Lotusscript developers to learn Java, I&#8217;ve seen a number of people recommend that those developers write all their back-end agents in Java rather than LS, just to get the hang of things. Well, I have an issue with this on two counts:</p>
+
+<ol><li>this should <em>not</em> be done within a production environment. By all means tinker with re-writes in development, just to learn syntax, but don&#8217;t roll this stuff out!</li>
+<li>most people, understandably, take this as a sign that they should simply emulate Lotusscript coding patterns in Java: i.e. they stay procedural. Net gain? Nothing. You&#8217;re not learning Java that way, just learning to insert semi-colons and curly braces in your code (oh, OK, you get nicer error handling!)</li></ol>
+
+<p>With Hannover pending, the waters become a little muddied. There is understandable excitement around what IBM have done with the various bits and pieces that make up the traditional Notes client&#8212;for example, separating the back-end from the old Windows C <abbr title="User Interface">UI</abbr>, replacing the decrepit stuff with Eclipse components. What I still don&#8217;t have a feeling for is how this &#8220;deep&#8221; Java integration will stretch, if at all, into the back-end Notes object model. Despite the impressive efforts of Iris engineers working on the Java model in 4.6, I would say that in 2006 Domino needs a far steadier hand when it comes to Java.</p>
+
+<p>Will Hannover offer this?</p>

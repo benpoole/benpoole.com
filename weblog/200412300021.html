@@ -1,0 +1,15 @@
+---
+title: "Tinkering with RSS"
+timestamp: 2004-12-30T00:21:58+00:00
+tags: Programming
+category: "Notes and Domino"
+---
+<p>I&#8217;ve made some long overdue updates to the back-end design of this site, the most obvious ones (!) concerning my <abbr title="Rich Site Summary">RSS</abbr> feeds: with the exception of my articles feed (will do it soon), all the feeds have been upgraded to RSS 2.0. This seems to have gone OK, bar one tweak which may have to be reversed. Read on if you reall ywant to know...</p>
+
+<p><img src="/img/contenttype.png" height="84" width="299" style="border: 0px; padding-right: 5px;" align="left" alt="Screenshot of Domino Designer showing the content type options for pages" title="Screenshot of Domino Designer showing the content type options for pages" />As I&#8217;m sure many of you know, Notes 6.x allows the user to specify a content type for forms and pages. In my site design I use this option to correctly identify my stylesheet and Javascript resources (which are embedded within Page design elements in this Domino application).</p>
+
+<p>All well and good, so for a long time I did the same with my <abbr title="eXtensible Mark-up Language">XML</abbr> pages, with the content type set to <code>text/xml</code>. However, according to the FeedValidator, <a href="http://feedvalidator.org/docs/warning/EncodingMismatch.html">this isn&#8217;t really on</a>, and we should be looking to output our content thus: <code>application/rss+xml</code>. Hmm... Well, doing this solved an encoding warning in the validator, but has <em>apparently</em> caused another as far as Domino is concerned. Because my RSS feeds are comprised of Domino views embedded within pages, this means I can control how many entries are displayed at a time by limiting the number of rows shown in the embedded view. This setting appears to be disregarded by the server when the content type of the holding page is set to <code>application/rss+xml</code> (everything is OK with <code>text/xml</code>).</p>
+
+<p>How annoying is that? I shall report back with any solutions I discover in the never-ending quest for correctly-expressed web content in Domino...</p>
+
+<p><em>Update:</em> I wouldn&#8217;t bother with the optional RSS 2.0 tag <code>lastBuildDate</code> if I were you &#8212; obviously it changes every time something is added to the site, thus rendering <em>all</em> items unread each time (or at least it did for me).</p>

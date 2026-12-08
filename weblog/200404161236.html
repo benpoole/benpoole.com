@@ -1,0 +1,29 @@
+---
+title: "Old dog, new tricks"
+timestamp: 2004-04-16T12:36:52+01:00
+tags: 
+category: "Notes and Domino"
+---
+<p>Without wishing to sound like an arrogant twonk (but I suppose I will), I found myself somewhat disgruntled recently when I heard I would be required to code a Notes database. &#8220;Gah! Not another one!&#8221; No-one wants to be a <a href="http://www.spuggy.co.uk/2004_03_21_archive.htm#108032116862927339">Monkey-Programmer-Boy</a> after all. So, the thing had to be done, and life had to be made interesting. Here&#8217;s how I did it:</p>
+
+<ul><li><abbr title="Object Oriented Programming">OOP</abbr>. You <em>knew</em> I was going to mention that, didn&#8217;t you? 🙂 Yes, I decided to do some object oriented stuff with some of the more challenging (and not so challenging) Lotusscript. I&#8217;m really glad I did too... a <code>FormValidator</code> class made quick work of the application&#8217;s &#8212; frankly twisted &#8212; validation requirements.</li>
+<li>More OOP: I also got around to something I&#8217;ve been meaning to write for <em>ages</em>: a <code>LinkedArray</code> class. I&#8217;m not too keen on much of the in-built array functionality in Lotusscript (mainly referring to R5 here), so I finally did something about it. The end result is a nifty custom class that allows me to confidently tinker with arrays: check for duplicate elements, add elements, remove elements, insert elements, re-order them, and so on. Gr-r-r-rreat it is. I found myself using it all over the place, meaning far less spaghetti code.</li>
+<li>Test-based coding. Whilst creating the aforementioned classes I used simple agents right from the get-go to test each piece of code as I went along. This was a real revelation, and not too tedious to do. For example, code like this was handy for testing my <code>LinkedArray</code>, and adding the <code>asString</code> property was very useful (this simply expresses the array as a flat string with a specified delimiter):</li></ul>
+<pre><code>	Dim LA As New LinkedArray(Null)
+	Dim i As Integer
+
+	LA.add "Winkle"
+	LA.add "Fe"
+	LA.add "Fir"
+	LA.add "Fo"
+	LA.add "Fum"
+
+	Msgbox LA.asString(" ")
+
+	i = LA.getIndex("Fo")
+	Msgbox "i is " & i
+
+	LA.insert "Gah", 3
+	LA.makeUnique
+	Msgbox LA.asString(" ")
+</code></pre><p>I&#8217;ll write more about my experiences should anyone find this useful, but in the meantime, please feel free to chip in with your ideas!</p>

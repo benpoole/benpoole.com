@@ -1,0 +1,14 @@
+---
+title: "Do you use sudo?"
+timestamp: 2005-04-06T20:01:22+01:00
+tags: 
+category: "Apple"
+---
+<p>If you regularly use <samp>sudo</samp>, and you&#8217;re running OS X like me, you might want to take a look at this <a href="http://www.securityfocus.com/archive/1/395107/2005-04-03/2005-04-09/0">security advisory</a> detailed in the <a href="http://www.securityfocus.com/archive/1">BugTraq</a> mailing list archives up on the <a href="http://www.securityfocus.com/">SecurityFocus website</a>. The issue isn&#8217;t a big one, but as fixes are readily available, it would be daft to ignore it:</p>
+
+<blockquote cite="http://www.securityfocus.com/archive/1/395107/2005-04-03/2005-04-09/0">OSX can be root compromised by a trojan application. The trojan
+application does not require explicit user authentication to elevate its privileges to root, nor does the root account need to be enabled. The Trojan application must be run from an account that is in the admin group, which is the default for the first account created and the context in which most users run. Once executed, the trojan application must only wait until the user leverages the <samp>sudo</samp> utility, either at the command line or by another application that leverages sudo to elevate its privileges.</blockquote>
+
+<p>Basically, <samp>sudo</samp>, by default, allows a period of grace between operations before asking for your password again. Theoretically, a trojan could take advantage of this, assuming you&#8217;re nuts enough to execute such a file. The advisory linked-to above tells you how to sort this out, using the <samp>visudo</samp> tool (you&#8217;re best off using this rather than firing up <a href="http://www.codingmonkeys.de/subethaedit/edit.html#commandline" title="SubEthaEdit: 'see' tool"><samp>see</samp></a> or similar &#8212; you don&#8217;t want to go hosing your <samp>sudoers</samp> file!)</p>
+
+<p><em>Note:</em> the mail only talks about OS X. I presume other UNIX variants are OK...</p>

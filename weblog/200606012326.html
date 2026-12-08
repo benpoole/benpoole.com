@@ -1,0 +1,15 @@
+---
+title: "Show ’n’ tell X: another comment spam tip"
+timestamp: 2006-06-01T23:26:20+01:00
+tags: 
+category: "Notes and Domino"
+---
+<p><img src="/img/showandtelllogo.jpg" height="151" width="174" style="border: 0; padding-right: 0.5em;" align="left" alt="Show-n-tell Thursday logo" title="Show-n-tell Thursday logo" />as readers of various Domino-oriented weblogs know, there has been considerable discussion lately with regards comment spam, and how to deal with it. Over the past two weeks the amount of spam my hand-rolled site receives has <strong>really</strong> ramped up. Up until this afternoon, I was getting 300 - 400 spam attempts per day. Of these, approximately 1% were actually getting through as I introduced various checks to deal with them (documented here and elsewhere). So, not bad. However, I had another trick up my sleeve, which I finally put in place today. It&#8217;s a real doozy if you fancy doing the same:</p>
+
+<p>Change your comment form name.</p>
+
+<p>Ha ha! Yes, I&#8217;m serious. Many spam bots post programmatically using a <abbr title="Uniform Resource Locator">URL</abbr> that is known to work. Take that away, and these spammers have to play catch-up one more time.</p>
+
+<p>Putting through such a change is fairly drastic just to catch out some spammers, I admit. Probably not a go-er for those who use the standard templates. But for idiots like me, who &#8220;roll their own&#8221;, eminently do-able, <em>especially</em> if you use something like <a href="http://www.teamstudio.com/solutions/product-detail.html#error-configurator">Teamstudio Configurator</a> to track down and change all the form name references in your database.</p>
+
+<p>A more workable solution (that I may try and implement if I ever get time) is a <abbr title="Domino XML Language">DXL</abbr>-based solution that changes the form name throughout the database for you, at the click of a button. Should be pretty straightforward. Since I made the change, the number of spam attempts has fallen dramatically; let&#8217;s see if this remains the case (I realise I am <em>really</em> tempting fate with this post, but if it helps reduce spam for someone out there, good!)</p>

@@ -1,0 +1,11 @@
+---
+title: "Processing stuff"
+timestamp: 2004-07-15T12:19:42+01:00
+tags: 
+category: "Notes and Domino"
+---
+<p>Whilst perusing Rocky&#8217;s latest weblog entry, <a href="http://www.lotusgeek.com/SapphireOak/LotusGeekBlog.nsf/d6plinks/ROLR-62V5WJ">Large-scale doc processing in LotusScript - design considerations...</a>, I noted a link to an older complementary post on AndrewPollack&#8217;s site, <a href="http://www.thenorth.com/apblog4.nsf/Threaded/5F6A05E49BDB349285256EBC0054545B">A faster way to update data!</a> It&#8217;s awesome. Faced with comparing millions of rows of Oracle-sourced data, with a relative handful (60,000 documents) of Notes data, Andrew hit upon comparing hashed values: 32 bytes, no more no less, as opposed to the complete data set. This turned a Notes agent with a run-time of around twelve hours to something that whizzed through the data in <strong>less than four</strong>!</p>
+
+<p>Hats off to Mr. P. I would never have thought of such a thing. I am such a lowly vessel in the sea of programmer brilliance... 😉</p>
+
+<p>One other performance-enhancing tip that Andrew briefly mentions is that of the <code>NotesViewEntry</code> class. <a href="/weblog/200306241625/" title="NotesViewEntry">This has been mentioned before</a> on this very site, but I cannot emphasise its use enough: skimming a view&#8217;s index in Lotusscript is invariably quicker than delving into an actual <code>NotesDocument</code> object. Do it whenever you can (this index-skimming explains why <code>@DbLookup</code> and <code>@DbColumn</code> are speedier than things like <code>GetDocumentByKey</code>).</p>

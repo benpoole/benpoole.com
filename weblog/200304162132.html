@@ -1,0 +1,33 @@
+---
+title: "Why oh why"
+timestamp: 2003-04-16T21:32:28+01:00
+tags: Technology
+category: "Notes and Domino"
+---
+<p>Gah! Rant time. Yesterday, I found myself in the position of having to detach some PowerPoint files from a document to a specific location on users&#8217; hard drives, then have the code fire these documents up. Stage 1, the user&#8217;s home directory in Win2k / Win XP was easy. I dug out a wee API function (called <samp>GetUserName</samp> funnily enough) and Bob was my uncle in creating the path in which to detach the files. So far, so good. Stage (2): how best to launch the files? I tried <code>Shell</code> to no avail. I was trying to fire up PowerPoint, but also provide it with the path to the specific file. Now in Windows, you&#8217;d just use Run and type in something like:</p>
+
+<p><samp>powerpnt.exe c:\your path goes here\file.pps</samp></p>
+
+<p>No joy with <code>Shell</code> though. For one thing, it didn&#8217;t like an exe without an absolute path &#8212; fair enough &#8212; and for another I just could not pass in the file I wanted to open for love nor money. I was quoting and bracing here there and everywhere. Nope, couldn&#8217;t do it.</p>
+
+<p>I was just considering querying the registry to get a definite location for the exe when, <strong>ding!</strong> I figured I&#8217;d use <abbr title="Component Object Model">COM</abbr> instead. <code>Shell</code> was never the ideal choice, as our users could have PowerPoint installed in different locations (especially with our mixed environment). However, COM doesn&#8217;t care about the physical location of the exe. &#8220;Splendid,&#8221; I thought, &#8220;all I have to do is something like this:&#8221;</p>
+
+<p><code>Set appPP = CreateObject("PowerPoint.Application")</code></p>
+
+<p>Oh no, not so simple. You can&#8217;t have a generic object like &#8220;PowerPoint&#8221;. It has to have version with it (&#8220;Application.Powerpoint.9&#8221; for Office 2000, &#8220;Application.Powerpoint.10&#8221; for Office XP I worked out). How pants is that? Instantiating an Excel application object (for example) doesn&#8217;t require this. So, my code works, but it has to test for the version of PowerPoint installed, thus:</p>
+
+<p><code>
+<span class="comments">' // Assume Office 2000 is the default</span><br/>
+Dim appPP As Variant<br/>
+Set appPP = CreateObject("PowerPoint.Application.9")<br/>
+...<br/>
+<span class="comments">' // Raises an automation error in Office XP</span><br/>
+If Err = 208 Then<br/>
+&nbsp;&nbsp;&nbsp;Set appPP = CreateObject("PowerPoint.Application.10")<br/>
+&nbsp;&nbsp;&nbsp;Resume Next<br/>
+End If<br/>
+</code></p>
+
+<p>Urgh. What a crappy implementation. Anyone else come up with nicer ways of doing stuff like this they could share? OK, so the solution presented here works fine in our environment, but... it offends my aesthetic sensibilities!</p>
+
+<p><em>Further reading:</em> <a href="/weblog/200304242145/" title="Follow up to why oh why">Follow up to why oh why</a>.</p>

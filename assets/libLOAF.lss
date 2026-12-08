@@ -1,0 +1,20 @@
+Option Public
+Option Declare
+
+Sub LOAF()
+%REM
+//////////////////////////////////////////////////////////////////////
+Title:		sub LOAF()
+Project:	LOAF
+Author:		Ben Poole (http://www.benpoole.com)
+Purpose:	Lotusscript implementation of LOAF 
+			See http://postneo.com/projects/LOAF/ for more.
+Params:		-
+Returns:	-
+Testing:	Notes 5.0.11	WinXP Pro
+			Notes 6.0.3	WinXP Pro
+//////////////////////////////////////////////////////////////////////
+%ENDREM
+	Print "Pass"
+End Sub
+

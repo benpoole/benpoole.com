@@ -1,0 +1,36 @@
+---
+title: "Show ’n’ tell VII: automated printing"
+timestamp: 2006-04-25T09:32:39+01:00
+tags: 
+category: "Notes and Domino"
+---
+<p><img src="/img/showandtelllogo.jpg" height="151" width="174" style="border: 0; float: left; padding-right: 0.5em;" alt="Show-n-tell Thursday logo" title="Show-n-tell Thursday logo" />I am going to move on from the self-pitying posts now. Dark days behind me, dark days ahead. So, I shall seek solace in code on t&#8217;website 😁</p>
+
+<p>For today the &#8220;t&#8221; in <abbr title="Show-n-Tell Thursday">&#8220;SnTT&#8221;</abbr> will be for Tuesday rather than Thursday. Do not fret! I am in the red when it comes to my SnTT posts, so another will be forthcoming on the proper day. Today&#8217;s post is a simple one, but something that needs some attention. Every now and again, I receive an email or a post about the Holy Grail in Notes client programming: the manipulation of print settings. Back in the r4.x days, I used to use the technique I outline in my old article, <cite><a href="/bp.nsf/articles/"automateprinter">Automate printer settings (Landscape or Portrait sir?)</a></cite>. However, with Win2000 / WinXP, and the more recent releases of Notes, this is a non-starter. The code uses an old Win32 <abbr title="Application Programming Interface">API</abbr> call which doesn&#8217;t fly nowadays.</p>
+
+<p>So, how to address the thorny issue of dialog box manipulation in modern times? Notes still has a number of omissions when it comes to this sort of thing&#8212;especially when it comes to printing&#8212;so it&#8217;s down to hackers like you and I. Here&#8217;s the solution I use nowadays, <strong>but beware:</strong> I don&#8217;t actually like writing code like this. It&#8217;s pretty brittle, and there&#8217;s a lot of overhead in testing. Where you know your client base, i.e. the operating system and Notes client version, the risk is manageable. Where you&#8217;re releasing code for a wider audience, well, just take care.</p>
+
+<p>We go back to our old friend, <a href="/bp.nsf/articles/"sendkeys" title="Article: SendKeys in Lotusscript? Are you the devil?">SendKeys</a>, only this time, rather than using the old library highlighted in the afore-linked article, we use the Windows Shell Extension (WSE). By way of an example, here is some code that invokes a print dialog in Notes, and then manipulates it to print the current document in landscape, rather than portrait, mode:</p>
+
+<pre>	Dim WshShell As Variant
+	Dim i As Integer
+	
+	Set WshShell = CreateObject("WScript.Shell")
+	
+	' // Print (CTRL-P)
+	WshShell.SendKeys "^p"
+	' // Tab round 13 times to the "Page Setup" tab (!)
+	For i = 0 To 12
+		WshShell.SendKeys "{TAB}"
+	Next i
+	
+	' // Select the "Page Setup" tab (RIGHT ARROW KEY)
+	WshShell.SendKeys "{RIGHT}"
+	
+	' // Select "Landscape" (ALT-A) & then OK to print
+	WshShell.SendKeys "%a"
+	WshShell.SendKeys "{ENTER}"</pre>
+
+<p>As you can see, we are issuing specific keystrokes, and it&#8217;s for that reason I regard the code as being somewhat less than robust&#8212;you just don&#8217;t know how the dialog is going to change from workstation to workstation&#8212;the code above works flawlessly on my WinXP machine running Notes 6.5.2, but your mileage may well vary. The technique is still useful, and using WSE is certainly far less verbose than the <a href="/bp.nsf/articles/"sendkeys" title="Article: SendKeys in Lotusscript? Are you the devil?">SendKeys libraries of yore</a>!</p>
+
+<p>For more on the <code>WSShell</code> object, google around: there are stacks of posts out there. If you do a lot of Lotusscript calls to Win32 APIs you should check it out. For example, registry tweaks are far simpler via the WSE.</p>

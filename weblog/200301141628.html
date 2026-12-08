@@ -1,0 +1,15 @@
+---
+title: "IE5 (Win) yes, Mozilla no! Gasp!"
+timestamp: 2003-01-14T16:28:32+00:00
+tags: 
+category: "Technology"
+---
+<p><strong><em>Solved!</em> My <code>name</code> attribute wasn't computing properly...</strong></p>
+
+<p>I'm playing around with the structure of the site. I can now do multiple blog entries for one day, something I've been meaning to implement for a while, and I also decided to look at my permalink code again. Now, I've discovered something that works in IE5.5 on Windows, but <strong>not</strong> in Mozilla. Yes!</p>
+
+<p>Consider this <abbr title="Uniform Resource Locator">URL</abbr> fragment:</p>
+
+<p><samp>...vwBlogsCat?openView&amp;RestrictToCategory=01-2003#200301091500</samp></p>
+
+<p>The idea is that this <abbr title="Uniform Resource Locator">URL</abbr> has an anchor in it, and that the page will thereore jump to a specific blog entry &#8212; in this instance, the entry for the 9<sup>th</sup> January at 3pm. IE does this. Mozilla does not. Given that Mozilla is far more standards compliant than IE, which is quite lenient with regards sloppy code, it has to be something wrong I've done with my <a href="http://www.w3.org/TR/html4/struct/links.html#didx-anchor" title="W3.org HTML 4.01 specification: 12.1 Introduction to links & anchors">anchor links</a>, but I'm blowed if I can think what. Something to return to I guess...</p>

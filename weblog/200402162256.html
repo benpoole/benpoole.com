@@ -1,0 +1,16 @@
+---
+title: "Runtimes"
+timestamp: 2004-02-16T22:56:00+00:00
+tags: 
+category: "Technology"
+---
+<p>A few weeks back, Joel Spolsky wrote a timely piece entitled <a href="http://www.joelonsoftware.com/articles/PleaseLinker.html">Please Sir, May I Have A Linker?</a> bemoaning the current state of affairs with .NET, in its requirement for an installed runtime.</p>
+
+<blockquote cite="http://www.joelonsoftware.com/articles/PleaseLinker.html">
+Runtimes are a problem, much like DLLs, because you can get into trouble when application version 1 was designed to work with runtime version 1, and then runtime version 2 comes out, and suddenly application version 1 doesn't work right for some unpredictable reason.</blockquote>
+
+<p>Now this really makes sense, especially with regards something like .NET: Microsoft have a habit of releasing patches and tweaks like there&#8217;s no tomorrow after all. Anyway, today I downloaded a wee app that was supposed to install an add-on to my WinXP task bar. But this is what I got upon running the setup executable:</p>
+
+<p><img src="/img/rubbish.png" height="119" width="617" alt=".NET version error" title=".NET version error" /></p>
+
+<p>Note the wording: <cite>&#8220; ...this <strong>setup</strong> requires...&#8221;</cite> &#8212; the .NET installer is the culprit here, nothing to do with the damn application!</p>

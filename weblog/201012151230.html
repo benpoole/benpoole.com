@@ -1,0 +1,28 @@
+---
+title: "XPages experiences: number 1 (updated)"
+timestamp: 2010-12-15T12:30:26+00:00
+tags: 
+category: "Notes and Domino"
+---
+<p>It has been my good fortune to finally do some XPages development &#8220;in anger&#8221; recently, and it pleased me. As a development environment, Domino Designer has certainly come on a chunk since the dark old days of version 7.x. It&#8217;s not all good news of course: there are a lot of bugs in there, <abbr title="Domino Designer on Eclipse">DDE</abbr> doesn&#8217;t always behave as one would expect, and some stuff simply isn&#8217;t implemented yet, but certainly IBM Lotus are going in the right direction. I tend to concur with the view that this could be <a href="http://www.duffbert.com/duffbert/blog.nsf/d6plinks/TADF-8BY3PA" title="Link to Thomas Duff, &#8220;Why I don&#8217;t think XPages will make a difference in turning the tide&hellip;&#8221;">too little too late</a>, but time will tell, and for now I&#8217;m enjoying the work.</p>
+
+<p>Anyway, on to the good &#8217;n&#8217; bad:</p>
+
+<dl>
+<dd>@Formula-style server-side Javascript</dd><dt>This rocks. I like very much. If you know the Domino Java <abbr title="Application Programming Interface">API</abbr> or the Lotusscript object model, then you will pick up XPages&#8217; <abbr title="Server Side JavaScript">SSJS</abbr> object model and syntax very quickly. Code migration should be relatively painless too, if that&#8217;s what you want</dt>
+<dd>Pretty much everything is computable</dd>
+<dt>It was always a frustration from Notes 5 on that not all things in Notes could be calculated at run-time. Some stuff just had to be hard-coded. Not any more! Just about everything has that magic blue caret that lets you use code to set values. Hurrah!</dt>
+
+<dd>java.lang.IllegalArgument</dd>
+<dt>This bloody error comes up way too much in Domino Designer (closing and re-opening DDE seems to sort it). And it means very little. The user is urged to examine his or her workspace logs, but they rarely shed any light. If the user can&#8217;t do anything about the error being presented, then they shouldn&#8217;t be seeing it, as far as I&#8217;m concerned.
+<dd>CLFAD0221E and CLFAD0246E <abbr title="Java Virtual Machine">JVM</abbr> errors resulting in HTTP 500 for users</dd>
+<dt>These are the run-time errors I have really grown to hate. Underlying them is a <code>NullPointerException</code> in the low-level XPages servlet engine. They crop up when previewing XPages in 8.5.2, and I gather the issue is <a href="http://www-01.ibm.com/support/docview.wss?uid=swg21450870" title="IBM Support: xPages applications intermittently fail to display">fixed in fix-pack 1</a>. It&#8217;s a nasty regression, and renders certain types of XPages useless. I don&#8217;t know a full set of steps to reproduce, but in my case I am using an XPage in &#8220;headless&#8220; or &#8220;agent&#8221; mode, whereby some SSJS is used to spit out a stream of <abbr title="eXtensible Markup Language">XML</abbr>. Other developers have reported issues with <code>POST</code> requests in web pages, especially when using rich text and file upload controls. <abbr title="Your Mileage May Vary">YMMV</abbr>. For me, the work-around is to code on the server (running 8.5.1) or to down-grade DDE to 8.5.1. Alternatively, you could try the tips outlined in <a href="http://www-10.lotus.com/ldd/nd85forum.nsf/0/d11df1512913cf47852577a6005f2b76" title="Xpages Rich Text Editor Problems">this Lotus Developer Domain thread</a>).</dt>
+</dl>
+
+<p>So, overall I would say that DDE is a solid start. Lots more work for all of us though!</p>
+
+<p><i>Update, 17 December 2010:</i> 8.5.2 <abbr title="Fix Pack">FP</abbr>1 has been released, and <a href="http://www-10.lotus.com/ldd/r5fixlist.nsf/0/c9009c721faf4d17852577d8006ab4f7" title="Link to Notes / Domino fix list, &#8220;8.5.2 FP1 Preliminary Fix List&#8221;">amongst other things</a> the JVM / HTTP error 500 issue above is fixed (<abbr title="Software Problem Report">SPR</abbr> is PHAN89ZB5T):</p>
+
+<blockquote cite="http://www-10.lotus.com/ldd/r5fixlist.nsf/0/c9009c721faf4d17852577d8006ab4f7">If a network read error occurs during an http post, the initialization of internal java objects does not complete and a java thread local is not set/reset correctly. This causes all subsequent xpage requests that are processed by that thread to fail and return an http error 500 to the client. Code was added to detect this case and reset the thread local so that subsequent xpages requests do not fail. This regression was introduced in 8.5.2.</blockquote>
+
+<p>Good news!</p>

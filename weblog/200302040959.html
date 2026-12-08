@@ -1,0 +1,19 @@
+---
+title: "Cacheability"
+timestamp: 2003-02-04T09:59:30+00:00
+tags: Java
+category: "Technology"
+---
+<p>Now this is fairly techie, so forgive me if you were looking for some Domino stuff. I will post some soon, promise!</p>
+
+<p>Anyway, I was reading <a href="http://www.russellbeattie.com/notebook">Russell's site</a> today and he had an interesting post all about caching one's website. <a href="http://www.russellbeattie.com/notebook/20030204.html#105425">You can read it here</a>. In a round-about way, this blog entry led me to an excellent <a href="http://www.mnot.net/cache_docs/" title="Caching Tutorial for Web Authors and Webmasters">caching tutorial</a> written by <a href="http://www.mnot.net/">Mark Nottingham</a>. For example, did you know that meta tags are pretty feeble when it comes to controlling your site's refresh rate?</p>
+
+<blockquote cite="http://www.mnot.net/cache_docs/#META">
+Meta tags are easy to use, but aren't very effective. That's because they're usually only honored by browser caches (which actually read the <abbr title="HyperText Markup Language">HTML</abbr>), not proxy caches (which almost never read the <abbr title="HyperText Markup Language">HTML</abbr> in the document). While it may be tempting to slap a <code>Pragma: no-cache</code> meta tag on a home page, it won't necessarily cause it to be kept fresh, if it goes through a shared cache.
+</blockquote>
+
+<p>Russell's particular issue related to <abbr title="Java Server Page">JSP</abbr> sessions being switched on by default. This is <strong>so</strong> easy to do... I've done it myself. So, if you're coding some <abbr title="Java Server Page">JSP</abbr> stuff ask yourself this: do I need sessions enabled? If not, check that they're switched off in your page directive:</p>
+
+<p><code>
+&lt;% @page import="... <strong>session="false"</strong>... %&gt;
+</code></p>

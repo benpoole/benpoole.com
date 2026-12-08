@@ -1,0 +1,38 @@
+---
+title: "More wiki"
+timestamp: 2004-05-07T18:09:22+01:00
+tags: Programming
+category: "Notes and Domino"
+---
+<p>Ah yes, my &#8220;train project&#8221;... well, I have become somewhat disheartened twiddling around in <a href="/weblog/200405032257/" title="Extra-curricular activity">BeeWiki</a>, and may have to knock it on the head. The database has some nice pages and functionality, but one potential show-stopper &#8212; which initially I thought I could overcome &#8212; has kicked me in the nadgers:</p>
+
+<p>The key issue with BeeWiki is that it uses a Java agent to render its content. This agent in turn uses the <a href="http://www.cacas.org/java/gnu/regexp/">gnu.regexp package</a> (<samp>java.util.regexp</samp> comes with J2SE 1.4.x so no joy there for Notes 5 / 6), and as a result, any code using said package is classed as Java that needs signing by an ID capable of running unrestricted agents. This makes it impractical for most Domino shops, even though regexp processing is a pretty benign activity. I tell you, it&#8217;s at times like this I find myself going off Domino...!</p>
+
+<p>Anyway, back to wiki-style regexp processing. I have cobbled together a load of Javascript, invoked via <code>onLoad()</code>, which renders wiki markup to <abbr title="HyperText Markup Language">HTML</abbr>. So far my fledgeling Javascript can do the following:</p>
+
+<ul><li>Convert text tagged <samp>~some text~</samp> to <samp>&lt;em&gt;some text&lt;/em&gt;</samp></li>
+<li>Convert text tagged <samp> #some text#</samp> to <samp>&lt;strong&gt;some text&lt;/strong&gt;</samp></li>
+<li>Convert text tagged <samp>_some text_</samp> to an <samp>&lt;h3&gt;</samp> header</li>
+<li>Convert <abbr title="Uniform Resource Locator">URL</abbr>s into links</li>
+<li>Convert so-called WikiText (i.e. two or more proper case words mashed-together) to links</li>
+<li>Wrap text tagged <samp>*some text</samp> thus: <samp>&lt;li&gt;some text&lt;/li&gt;</samp> tags</li></ul>
+
+<p>The more problematic element of all this is converting line feed and carriage return characters to paragraph tags <em>in the appropriate places</em>, especially when combined with my list tag. Ho hum, I may soldier on for a bit more with that &#8212; or p&#8217;raps implement it all in @formula! 😁</p>
+
+<p>One of the pieces of code I&#8217;m more proud of is a computed (using @formula) Javascript <code>onLoad()</code> event in a <samp>$$ReturnGeneralError</samp> form, to intercept clicks on WikiLinks which haven&#8217;t yet been created.</p>
+
+<p>What do I mean by that? Well, in a wiki, WikiLinks get created automagically, but there aren&#8217;t necessarily underlying pages for those links at the time of their creation. The wiki deals with this by making the link either an actual link to the page, or a link to <em>create</em> said page. For on-the-fly rendering in Domino (without Java) this is a little tricky, because working with WikiLinks means that a URL fragment like this:</p>
+
+<code>http://server/path.nsf/Pages/WikiPage?Open</code>
+
+<p>gives a 404 if that page hasn&#8217;t yet been created. So, my Javascript routine intercepts this, and changes the <code>window.location</code> to something like this:</p>
+
+<code>http://server/path.nsf/WikiFormName?OpenForm&amp;Title=WikiPage</code>
+
+<p>It works really well, although there is of course one <em>caveat</em>: ideally the system shouldn&#8217;t try to re-direct to a page creation URL like this when the 404 error generated is for something entirely unrelated!</p>
+
+<p>Crikey, this post is rambling stream of consciousness. I doubt it&#8217;s even remotely useful. Oh well. I will be posting the relevant code snippets somewhere on this site soon. In fact, I have quite a few things to post here &#8212; my LinkedArray and FormValidator classes, plus an article I wrote for the soon-to-be-gone <a href="http://www.e-promag.com"><cite>e-Pro Magazine</cite></a> for example. Sigh. A wee wiki would be perfect for all of that... Bah!</p>
+
+<p>I guess the next train project is a regular expression class for Lotusscript... or has <a href="http://www.swapcode.com/rosefern/newhome.nsf/page/index.html" title="John Marshall: ddcTagTemplate">someone already done it</a>? <abbr title="Laugh Out Loud">LOL</abbr>!</p>
+
+<p><em>Further reading:</em> <a href="http://www.notestips.com/80256B3A007F2692/1/NAMO5RNV2S#15">Mike Golding: Processing HTML using Regular Expressions</a>.</p>

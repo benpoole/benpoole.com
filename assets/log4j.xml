@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE log4j:configuration SYSTEM "log4j.dtd">
+
+<log4j:configuration>
+	<!-- Example log4j file from benpoole.com -->
+
+	<!-- APPENDER: standard stuff to chuck messages at your console -->
+	<appender name="stdout" class="org.apache.log4j.ConsoleAppender">
+		<layout class="org.apache.log4j.PatternLayout">
+			<param name="ConversionPattern" value="%d{ABSOLUTE} 
+      %5p %c{1}:%L - %m%n" />
+		</layout>
+	</appender>
+
+
+	<!-- EXAMPLE: filter out messages from Hibernate -->
+	<logger name="org.hibernate" additivity="false">
+		<level value="error" />
+		<appender-ref ref="stdout" />
+	</logger>
+
+	<!--
+		ROOT LOGGER from which all others inherit. This is set to log all
+		messages at DEBUG level and higher. It does this using the 'stdout'
+		appender, which is configured above
+	-->
+	<root>
+		<priority value="debug"></priority>
+		<appender-ref ref="stdout" />
+	</root>
+</log4j:configuration>

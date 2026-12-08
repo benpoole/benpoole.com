@@ -1,0 +1,19 @@
+---
+title: "Guh"
+timestamp: 2004-10-05T14:04:07+01:00
+tags: 
+category: "Notes and Domino"
+---
+<p><img src="/img/Grrr.png" height="128" width="118" style="border: 0px; padding-right: 5px;" align="left" alt="The latest in a long line of random IBM Lotus Notes error messages." title="The latest in a long line of random IBM Lotus Notes error messages." /></p>
+
+<p>Well, this error message pretty much sums up the past few weeks:</p>
+
+<p>Recently, I have spent loads of time trouble-shooting, debugging and generally fire-fighting (no, not <a href="http://www.thenorth.com/apblog4.nsf/0/39E88E6B110574B885256EC2006297D4" title="About Andrew Pollack">Andrew&#8217;s kind of fire-fighting</a>), and I am heartily sick of it. I haven&#8217;t had Domino Designer open this much for a long time. I don&#8217;t wish to be mean about Notes, but at the moment I could really do without it. I have a lot of stuff to be getting on with, but sorting out other people&#8217;s Notes issues always seem to get in the way. In fact, my skills have rusted to the extent that I na&iuml;vely thought that <code>NotesItem.Text</code> could be used with impunity in some code the other day. If you&#8217;re still listening (bear with me, it&#8217;s a catharsis 😉) , allow me to explain...</p>
+
+<p>I&#8217;ve written a log.nsf parser that grabs mail routing documents from the log and does stuff with them. For some reason, the main field in the logging forms is a single value text one, which is a royal pain in the arse when it comes to distilling some sense from this big ole&#8217; blob of textual data. My solution was to &#8220;explode&#8221; the contents of this field and go from there. Which is fine, but we weren&#8217;t getting as many documents out of this field as expected. Why? Because I used <code>NotesItem.Text</code> to extract the content of the field in the first place. Silly me. Notes likes to truncate this value in a pretty arbitrary way. Looking up <code>NotesItem.Text</code> in Domino Designer help, I found this:</p>
+
+<blockquote>Multiple values in a list are separated by semicolons in the returned string. If an item&#8217;s value is large, the returned string may be truncated.</blockquote>
+
+<p>How helpful. Define &#8220;large&#8221;: are we up against the same limits as with normal strings in Lotusscript (i.e. 32,000 bytes for string literals, 2GB for text content), or what?? Well, in this case, Notes saw fit to truncate the value at 14,682 bytes. Of course.</p>
+
+<p>Anyway, for anyone still reading, extracting the string like so works just fine: <code>NotesDocument.GetItemValue("ITEM NAME HERE")(0)</code>. Bah.</p>

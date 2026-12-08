@@ -1,0 +1,30 @@
+---
+title: "A wee CSS / JS tip"
+timestamp: 2008-10-10T03:23:05+01:00
+tags: 
+category: "Programming"
+---
+<p>You live and learn. I thought I knew quite a lot about <abbr title="Cascading Style Sheets">CSS</abbr> but I found out something new a few weeks back.</p>
+
+<p>Whilst doing some CSS and Javascript work to make an IE-only site play nice with WebKit and Gecko (urgh), I discovered that there is another CSS <code>display</code> attribute, in addition to the usual <code>none</code>, <code>inline</code> and <code>block</code>. We also have <code>display: table-row;</code></p>
+
+<p>This is quite an important one, if you want to avoid weird display issues in browsers other than IE6. If you use Javascript functions to hide and reveal page elements, you&#8217;ll want to change your code to cater for the <code>table-row</code> attribute type (this only applies of course, if your dynamic elements are in <abbr title="HyperText Markup Language">HTML</abbr> tables).</p>
+
+<p>Most hide / reveal functions out there just toggle the attribute between <code>none</code> and <code>block</code>, but this is not enough. Your carefully laid-out table will freak in any sensible browser if you apply <code>display: block;</code> to one or more table rows.</p>
+
+<p>(Note that I&#8217;m setting aside arguments about using HTML tables in the first place&#8212;they do have their place you know, so long as you&#8217;re not using them for layout purposes 😛)</p>
+
+<p>Be warned however, that IE6 knows nothing about this attribute, so you still need to use <code>display: inline;</code> (or whatever) for older versions of Internet Exploder. In the Javascript function provided, I do the simple <code>document.all</code> test for IE to work with this, but you may want to use your own browser sniffer here.</p>
+
+<p>Anyway, here&#8217;s the example function for hiding / revealing a table row. A suggested improvement? Instead of having a function specific to table row elements, have a generic show / hide function which is clever enough to test a given element&#8212;if said element is a table row, do the <code>table-row</code> thing, otherwise <code>block</code> or <code>inline</code>&#8212;you get the idea.</p>
+
+<pre>function showHideTableRow(el)
+{
+  var styleType = "table-row";
+  // Different for IE
+  if(document.all) styleType = "block";
+  tr = document.getElementById(el);
+  tr.style.display = (tr.style.display=="none" ? styleType : "none");
+}</pre>
+
+<p>By the way, you can read more about this attribute in a thread on the <a href="http://www.velocityreviews.com/forums/t160487-firefox-and-stylequotdisplayblockquot-on-table-row.html" title="HTML - Firefox and style='display:block' on table row">Velocity Reviews forum</a>.</p>

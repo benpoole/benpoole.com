@@ -1,0 +1,30 @@
+---
+title: "This J2EE thing"
+timestamp: 2005-09-14T21:45:39+01:00
+tags: Programming
+category: "Java"
+---
+<p><img src="/img/maven.png" height="99" width="368" style="border: 0px; padding-right: 5px;" align="left" alt="Screenshot of Maven in action" title="Screenshot of Maven in action" />Finally, I think J2EE is really starting to kick off and mature to the point that nobs like me can use it. I've been knocking out some wee (read: very small, very basic) Java web apps for a little while at work now. Beyond the odd knicker-wettingly stupid scope error in one of my servlets, it&#8217;s been going quite well. I&#8217;m enjoying the environment (the oft-mentioned <a href="http://www.myeclipseide.com">MyEclipse</a>), and I&#8217;m now even starting to show off &#8212; which brings me to build tools. Specifically, <a href="http://maven.apache.org">Maven</a>.</p>
+
+<p>Now, when I was even wetter behind the ears than I am now, in my copious reading around t&#8217;internet, I saw some derogatory comments about Maven. Not having a scooby&#8217;s about this tool meant that I thought nothing more of it, and moved on to the next article. However, now that I&#8217;ve started to use this beast, I fail to see what the whingeing was about: Maven is actually pretty darn clever.</p>
+
+<p><em>But Ben, I&#8217;m on tenterhooks: what is this thing called &#8220;Maven&#8221;?</em> I hear one of you ask. Well, pull up a chair and I shall tell you what I know (it won&#8217;t take long)...</p>
+
+<p>Maven is often mentioned in the same breath as <a href="http://ant.apache.org/">Ant</a>. Which kind of makes sense. Kind of. Ant is a build tool, and a very capable, extensible and well-known one at that. So why do we need another build tool? Well, Maven positions itself as more of a <em>project management</em> tool, and so the approach is somewhat different. In Ant we have the concept of &#8220;targets&#8221;, specific tasks that need to be defined in a <samp>build.xml</samp> file, and then executed by the tool. For example, using carefully crafted targets we can create <abbr title="Web Application aRchive">WAR</abbr> files, deploy them, perform various tricks, it&#8217;s all there. This approach is said to be &#8220;imperative&#8221; which my Latin studies immediately indicate to me that it&#8217;s very specific, and task-driven. Maven, on the other hand, takes a more &#8220;declarative&#8221; approach: there are certain things that need to be accomplished over the course of a project, so let&#8217;s set those out, and then do &#8217;em. Subtly different, and aimed at a far larger group than us developers. Rather than focus on the specifics of assembling an application, Maven adopts a &#8220;Project Object Model&#8221; (POM) for its structure.</p>
+
+<p>Let&#8217;s illustrate this with an example. You&#8217;re starting a new web application. You need to create the relevant project structure in your <abbr title="Integrated Development Environment">IDE</abbr> of choice. You need to document it. You need to write test code, and then write your application code around that. You need to cut WAR files every now and again for interim builds (which need to be announced to an internal mailing list and website). Documentation needs to be updated. You need to work with your chosen source repository, be it <a href="http://subversion.tigris.org/">Subversion</a>, <a href="http://www.nongnu.org/cvs/">CVS</a>, or whatever. You need to run all your tests, report on test / code coverage, report on progress in general, and so on and so forth. Enter Maven, with its concept of &#8220;goals&#8221;. Specify a bunch of goals, and let Maven do its thing: it automatically downloads and caches code plug-ins for each behaviour, reports on what it&#8217;s up to, and generally runs a tight ship.</p>
+
+<p>I&#8217;m impressed.</p>
+
+<p><em>Further reading</em></p>
+
+<ul>
+<li>(particularly recommended) <a href="http://www.oreilly.com/catalog/mavenadn/chapter/">Maven jumpstart</a></li>
+<li><a href="http://maven.apache.org/about/whatismaven.html">What is Maven?</a></li>
+<li><a href="http://maven.apache.org/start/quick-start.html">Quickstart - Building a project with Maven</a></li>
+<li><a href="http://maven.apache.org/start/ten-minute-test.html">The ten minute test - creating a project with Maven 1.0</a></li>
+<li><a href="http://www-128.ibm.com/developerworks/java/library/j-maven/">Project management: Maven makes it easy</a></li>
+<li><a href="http://maven.apache.org/start/maven-for-ant-users.html">Maven for Ant users</a></li>
+</ul>
+
+<p><abbr title="By The Way">BTW</abbr>, if you liked this post, you might also be interested in <a href="http://www.spuggy.co.uk/2005_09_11_archive.htm#112646359763088158">Spuggy&#8217;s one about AppFuse!</a></p>

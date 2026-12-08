@@ -1,0 +1,198 @@
+// HTML and Atom templates. Plain template literals: no templating language to learn.
+import { escapeHtml as e, escapeXml as x, formatDate } from './util.js';
+
+export function layout(site, { title, description, body, current }) {
+  const pageTitle = title ? `${title} — ${site.title}` : site.title;
+  const nav = [
+    ['/', 'Home'],
+    ['/weblog/', 'Weblog'],
+    ['https://www.linkedin.com/in/benedict-poole', 'LinkedIn'],
+    ['https://ldcvia.com/', 'LDC Via'],
+    ['https://github.com/benpoole/', 'Github'],
+  ]
+    .map(([href, label]) => (href === current ? label : `<a href="${href}">${label}</a>`))
+    .join(' &bull;\n      ');
+
+  return `<!DOCTYPE html>
+<html lang="en-gb">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>${e(pageTitle)}</title>
+    <link rel="shortcut icon" type="image/png" href="/favicon.png" />
+    <link rel="stylesheet" type="text/css" href="/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,600;1,400;1,600&family=PT+Serif:ital,wght@0,400;0,600;1,400;1,600&display=swap"
+    />
+    <link rel="alternate" type="application/atom+xml" title="${e(site.title)} — ${e(site.weblogTitle)}" href="/weblog/feed.xml" />
+    <meta name="description" content="${e(description || site.description)}" />
+    <meta name="author" content="${e(site.author)}" />
+    <meta name="theme-color" content="hsl(212, 70%, 40%)" />
+  </head>
+
+  <body>
+    <header>
+      <span id="linky-loodle"><a href="${e(site.url)}/">${e(site.title)}</a></span>
+      <p id="tagline">Software developer &middot; East Anglia</p>
+    </header>
+
+    <nav aria-label="Site navigation">
+      ${nav}
+    </nav>
+
+    <main>
+      <div class="inner">
+${body}
+      </div>
+    </main>
+
+    <footer>
+      <div class="inner">&copy; ${new Date().getFullYear()} ${e(site.author)}</div>
+    </footer>
+  </body>
+</html>
+`;
+}
+
+export function postMeta(site, post) {
+  const tags = post.tags.length
+    ? ` &middot; ${post.tags.map((t) => `<a href="/weblog/tags/${t.slug}/" rel="tag">${e(t.name)}</a>`).join(', ')}`
+    : '';
+  return `<div class="post-meta">
+            <a href="${post.url}"><time datetime="${post.date.toISOString()}">${formatDate(post.date, site.timeZone)}</time></a>
+            &middot; <a href="/weblog/categories/${post.category.slug}/">${e(post.category.name)}</a>${tags}
+          </div>`;
+}
+
+function article(site, post, heading) {
+  const title =
+    heading === 'h1'
+      ? `<h1>${e(post.title)}</h1>`
+      : `<h2><a href="${post.url}">${e(post.title)}</a></h2>`;
+  return `        <article class="post">
+          ${title}
+          <div class="post-body">
+${post.html}
+          </div>
+          ${postMeta(site, post)}
+        </article>`;
+}
+
+const browseLinks = `<p class="post-meta">
+          <a href="/weblog/">All posts</a> &middot; <a href="/weblog/tags/">Tags</a> &middot;
+          <a href="/weblog/categories/">Categories</a> &middot; <a href="/weblog/feed.xml">Feed</a>
+        </p>`;
+
+function postList(site, posts) {
+  return `<ul>
+${posts
+  .map(
+    (p) =>
+      `          <li><a href="${p.url}">${e(p.title)}</a> <span class="post-meta">${formatDate(p.date, site.timeZone)}</span></li>`,
+  )
+  .join('\n')}
+        </ul>`;
+}
+
+export function postPage(site, post, { newer, older }) {
+  const pager = [
+    newer && `Newer: <a href="${newer.url}">${e(newer.title)}</a>`,
+    older && `Older: <a href="${older.url}">${e(older.title)}</a>`,
+  ].filter(Boolean);
+  const body = `${article(site, post, 'h1')}
+        ${pager.length ? `<p>${pager.join('<br />\n          ')}</p>` : ''}
+        ${browseLinks}`;
+  return layout(site, { title: post.title, description: post.description, body });
+}
+
+export function indexPage(site, posts) {
+  const full = posts.slice(0, site.indexFullPosts);
+  const rest = posts.slice(site.indexFullPosts);
+  const body = `${browseLinks}
+${full.map((p) => article(site, p, 'h2')).join('\n\n')}
+${rest.length ? `        <h3>Older posts</h3>\n        ${postList(site, rest)}` : ''}
+${posts.length ? '' : '        <p>No posts yet.</p>'}`;
+  return layout(site, { title: site.weblogTitle, body, current: '/weblog/' });
+}
+
+/** Index of all tags or all categories. */
+export function groupIndexPage(site, { heading, base, groups }) {
+  const items = groups
+    .map((g) => `          <li><a href="/weblog/${base}/${g.slug}/">${e(g.name)}</a> (${g.posts.length})</li>`)
+    .join('\n');
+  const body = `        <h1>${heading}</h1>
+        <ul>
+${items}
+        </ul>
+        ${browseLinks}`;
+  return layout(site, { title: heading, body });
+}
+
+/** Posts within one tag or category. */
+export function groupPage(site, { heading, group }) {
+  const body = `        <h1>${heading} &#8220;${e(group.name)}&#8221;</h1>
+        ${postList(site, group.posts)}
+        ${browseLinks}`;
+  return layout(site, { title: `${heading} “${group.name}”`, body });
+}
+
+export function atomFeed(site, posts) {
+  const abs = (path) => site.url + path;
+  const updated = (posts[0]?.date ?? new Date()).toISOString();
+  const entries = posts
+    .map(
+      (p) => `  <entry>
+    <title>${x(p.title)}</title>
+    <link href="${abs(p.url)}" />
+    <id>${abs(p.url)}</id>
+    <published>${p.date.toISOString()}</published>
+    <updated>${p.date.toISOString()}</updated>
+    <category term="${x(p.category.name)}" />
+${p.tags.map((t) => `    <category term="${x(t.name)}" />`).join('\n')}
+    <content type="html" xml:base="${abs(p.url)}">${x(p.html)}</content>
+  </entry>`,
+    )
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>${x(site.title)} — ${x(site.weblogTitle)}</title>
+  <subtitle>${x(site.description)}</subtitle>
+  <link href="${abs('/weblog/feed.xml')}" rel="self" type="application/atom+xml" />
+  <link href="${abs('/weblog/')}" rel="alternate" type="text/html" />
+  <id>${abs('/weblog/')}</id>
+  <updated>${updated}</updated>
+  <author><name>${x(site.author)}</name></author>
+${entries}
+</feed>
+`;
+}
+
+/**
+ * Replaces the old single-page weblog.html. Old links look like weblog.html#<anchor>;
+ * the fragment never reaches the server, so the mapping has to happen in the browser.
+ */
+export function legacyRedirectPage(posts) {
+  const map = Object.fromEntries(posts.map((p) => [p.legacyId, p.url]));
+  return `<!DOCTYPE html>
+<html lang="en-gb">
+  <head>
+    <meta charset="utf-8" />
+    <title>The weblog has moved</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="/weblog/" />
+    <script>
+      var posts = ${JSON.stringify(map)};
+      location.replace(posts[location.hash.slice(1)] || "/weblog/");
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/weblog/" /></noscript>
+  </head>
+  <body>
+    <p>The weblog has moved to <a href="/weblog/">/weblog/</a>.</p>
+  </body>
+</html>
+`;
+}

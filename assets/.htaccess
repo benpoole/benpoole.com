@@ -1,0 +1,10 @@
+# Downloadable resources linked from weblog posts.
+# Show source and config files as text in the browser rather than forcing a download.
+# Requires the server to allow overrides here (AllowOverride FileInfo).
+
+AddType text/plain .java .lss .txt
+AddType application/xml .xml
+AddCharset utf-8 .java .lss .txt .xml
+
+# The zip is a genuine download (a Notes database).
+AddType application/zip .zip

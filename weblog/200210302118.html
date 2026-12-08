@@ -1,0 +1,17 @@
+---
+title: "Search fixed? Again??"
+timestamp: 2002-10-30T21:18:22+00:00
+tags: Notes and Domino, Fun
+category: "Technology"
+---
+<p>I've been having more trouble with the search code on this site, and finally pinpointed the issue tonight... If anyone's remotely interested, here goes:</p>
+
+<p>Errors abounded only when searching from the front page, i.e. when the browser address bar read "http://benpoole.com". That gave me my clue &#8212; the code putting the search <abbr title="Uniform Resource Locator">URL</abbr> together was obviously failing. It was failing because it used a Javascript function to parse the <abbr title="Uniform Resource Locator">URL</abbr>, assuming that the characters ".nsf" appeared somewhere in the original <code>document.location</code> object. Which of course in this instance, it didn't.</p>
+
+<p>The solution? I dropped the URL function in favour of something far more simple: computed text in the Javascript "page" design element which appends the correct URL fragment to the site's usual <code>base href</code> URL.
+
+<p>Other stuff... my <abbr title="Java Server Page">JSP</abbr>s are pretty much done, and I have the much-promised article about my experiences there coming up soon. I'll also briefly cover using Tomcat as a JSP container with Domino, and why I think there are very few occasions one would actually want to do that (!)...</p>
+
+<p><cite>Further reading:</cite> the original <a href="http://www.codestore.net/A55692/store.nsf/unid/DOMM-4X9LG3">simple search code</a> can be found over at Jake's <a href="http://www.codestore.net">Codestore site</a>.</p>
+
+<p>Finally, <a href="http://zdnet.com.com/2100-1106-963606.html">this is funny.</a> I hope these guys get somewhere!</p>

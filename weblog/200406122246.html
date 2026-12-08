@@ -1,0 +1,22 @@
+---
+title: "6.5.2 on the Mac"
+timestamp: 2004-06-12T22:46:35+01:00
+tags: 
+category: "Notes and Domino"
+---
+<p><img src="/img/Notes6.png" height="143" width="143" style="border: 0px; padding-right: 5px;" align="left" alt="IBM Lotus Notes 6 logo" title="IBM Lotus Notes 6 logo" />I&#8217;m performing a clean install of Notes 6.5.2 on my Mac (OS X 10.3.4) as I type. So far so good, although why the damn installer <em>still</em> feels the need to quit all other running applications before it can do anything is anyone&#8217;s guess &#8212; such behaviour from a new house guest is just so... rude!</p>
+
+<p>Ahem, anyway, installation was successful, and was very quick: precisely the time it took to type the paragraph above in fact. The client configuration wizardry went without a hitch (but see point #3 below), and I&#8217;ve been able to connect to my DDN server OK. So, all in all, looks goof! Now for some testing. But first, I&#8217;ll provide some basic tips for anyone looking to do the same on their Mac:</p>
+
+<p>I&#8217;ve installed various versions of Notes 6.x on various versions of OS X. Almost without exception they&#8217;ve all worked. However, I&#8217;ve always performed these steps:</p>
+
+<ol><li>Removed all evidence of previous Notes installations: not only the application folder and contents, but also all prefs and plist files from  <samp>~/Library</samp></li>
+<li>Ensured that my account has full permissions over the Notes ID file I wish to use (copied from my Windoze machine)</li>
+<li>The client configuration wizard: this is where things consistently go awry. To avoid random errors at the ID file selection stage (&#8220;You are not authorized to perform that operation&#8221; usually &#8212; when attempting to connect to my server), I always elect to set up Notes as a stand-alone installation. Kicking off the client <strong>re</strong>configuration wizard then goes OK, and that takes care of server connections etc.</li>
+</ol>
+
+<p>So, the process goes pretty smoothly for me, but only because I&#8217;m aware of the pitfalls. The Mac is still very much the second-class citizen when it comes to Notes, but at least we have a client, and at least it runs better than R5. Why the hell we still get reams of Java-related extensions and JAR files though, I&#8217;ll never know: we still can&#8217;t run Java in Notes on the Mac. Which is <strong>rubbish!</strong></p>
+
+<p><del>Finally... <a href="/weblog/200302132040/" title="Notes 6.01 and the Mac">fonts are OK</a> <strong>by default</strong> at last!!!</del></p>
+
+<p><em>Previously... </em><a href="/weblog/200311201151/">Notes 6.5 on OS X</a>.</p>

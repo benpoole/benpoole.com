@@ -1,0 +1,43 @@
+---
+title: "Thoughts on handling pesky errors"
+timestamp: 2008-12-12T11:52:00+00:00
+tags: Notes and Domino
+category: "Programming"
+---
+<p>Whilst writing oodles of Java over the past few months, an old favourite&#8212;error handling&#8212;has come to the fore yet again: checked and unchecked exceptions, when to throw an error, when to log, when not to log, and so on and so forth. The upshot of such noodlesome navel-gazing is that any reasonable collection of code should have a carefully-thought out strategy for dealing with errors. And thinking about it more, of course Lotusscript is no exception.</p>
+
+<p>(Hah! Do you see what I did there?)</p>
+
+<h4>Error Handling 101</h4>
+
+<p>Long-time readers will know that I look at errors and their handling quite a lot. I&#8217;ve certainly written about it before, even did a <em>proper article</em> once, which covered it a little (alas, for the sadly defunct <cite>ePro magazine</cite>). But one mistake I&#8217;ve found I used to make is to do something like this in every significant Lotusscript code sub / function I wrote:</p>
+
+<pre>
+Sub foo()
+    On Error Goto oops
+
+    ' Some code here
+    Exit Sub
+
+oops:
+    Call Messagebox("ERROR: " & Error$ & " in line " & Erl, 0, "Oops"
+    Exit Sub
+End Sub
+</pre>
+
+<p>Hmmm. Not actually very useful, and actually oh-so-typical. Why is this example deficient? Well, how much time do you have? Not all errors are equal. Why cast off to an error handler which exits when all you&#8217;re hitting is a transient issue (e.g. missing data in a document loop)? Why throw errors indiscriminately at end-users? What do they care? Why throw up every piddling error regardless of its impact on the application? Consider context: this example is OK (if naff) in a Notes client, but what about web apps? It wouldn&#8217;t be very useful, and would spoil the line of your (otherwise beautiful) web site. Who looks at <samp>log.nsf</samp> on a regular basis for <code>MsgBox</code> calls anyway?!</p>
+
+<p>Feh, you get the idea. So, here&#8217;s a snippet of drop-in code for your error-handlers which might make developers think about their errors a little more:</p>
+
+<pre>
+oops:
+    ' Just hurl the nasty error up that there stack
+    Error Err, Error$ & " (" & Getthreadinfo(LSI_THREAD_PROC) & ", line " & Erl & ")"
+    Exit Sub
+</pre>
+
+<p>Controversial eh? You read it right: just throw the damn error up the stack. Capture it where it matters, and deal with it appropriately (if at all). If you need to log it, do so in the invoking routine, not at the detailed level. Don&#8217;t worry about having a proper trace to the origin of the error, the <code>GetThreadInfo</code> call above helps there (remember to include <samp>lsconst.lss</samp>).</p>
+
+<p>If an error in a subroutine means the main routine cannot continue, well OK, that serious and you might even want to tell the user as much. But don&#8217;t rely on that. <strong>Users who hit errors tend to shrug and move on</strong>: they will not necessarily tell you something&#8217;s wrong, so be proactive. Ensure your code notifies whoever needs to know, or at least monitor your <a href="http://openntf.org/projects/pmt.nsf/projectlookup/openlog" title="OpenLog at OpenNTF.org">logging system of choice</a>. Most importantly, <strong>handle the error</strong>, and remember that <strong>handling is not the same as reporting</strong>.</p>
+
+<p>OK, so this is a tiny look at an important topic: please chip in with your thoughts. Having seen a lot of dysfunctional code (with and without error handling) over the years&#8212;some of it not even mine&#8212;I&#8217;m conscious that this is an area which needs some real thought, exploration, discussion and collaboration, so have at it.</p>

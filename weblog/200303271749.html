@@ -1,0 +1,15 @@
+---
+title: "Documenting code"
+timestamp: 2003-03-27T17:49:01+00:00
+tags: 
+category: "Programming"
+---
+<p>A good post about <a href="http://www.artima.com/weblogs/viewpost.jsp?thread=4183">why we put up with poor code documentation</a>, found via <a href="http://www.thauvin.net/blog">Erik</a>. The post has <a href="http://www.artima.com/forums/flat.jsp?forum=106&amp;thread=4183&amp;reply=true">some really good comments</a> against it, and I would draw your attention to this one especially:</p>
+
+<blockquote cite="http://www.artima.com/forums/flat.jsp?forum=106&amp;thread=4183&amp;reply=true">The act of *explicitly* writing out your thoughts forces a mental state that is quite different from when you just mull things over and then go code. Comments are as valuable to the person writing them as the people reading them.</blockquote>
+
+<p>I am nodding frantically at this; I've found it really helps to <strong>write your documentation first</strong>. I have a pretty standard "header" I put in my Lotusscript programs, <a href="0/F90883322C4E0D0280256C8300525FF8 " title="Starting with Lotusscript (Part 2): documenting your code">covered in an article I wrote a while back</a>, and it really helps me to fill out the "purpose" section before I write a line of code. Why? It keeps focus on what it is I'm trying to achieve. After all, one of the biggest issues with programs is not whether they do something, but whether they do the thing they were intended to do...</p>
+
+<p>As someone else states in the comments, it also seems pretty pointless to painstakingly document what arguments each function, sub-routine or method requires. The code tells the programmer that already. An obvious point, but one lost on many people, including me (I don't do it any more, honest!)</p>
+
+<p>To conclude, I find that there are just two things that are really helpful in documentation, beyond the usual author and change history details: (1) purpose &#8212; what does the damn thing <em>do</em>? &#8212; and (2) dependencies. If I change something, will I break something else (assuming I'm coding grubby little interfaces that I change at will)?</p>

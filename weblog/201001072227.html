@@ -1,0 +1,30 @@
+---
+title: "Easy change logs"
+timestamp: 2010-01-07T22:27:49+00:00
+tags: Notes and Domino, Programming
+category: "Java"
+---
+<p>Developers! Tired of status meetings? Fed up with regular requests for progress reports, change logs, version notes? What you need is an Automated Solution&reg;!</p>
+
+<p>The hard reality of the corporate coding way of life is that various people always want to know what you&#8217;re doing, what you&#8217;ve fixed, what changes are in what release, and so on and so forth. When it comes to Domino development, this is where a tool like <a href="http://teamstudio.com/new/products/ciao.html">Teamstudio&#8217;s CIAO!</a> comes in to play. If you&#8217;re diligent about providing check-out comments, and you tag up a version within CIAO! every time you do a build for your deployment / admin. team, you already have the wherewithal to produce complete change logs, with next to no effort. How? Simply make use of this menu option:</p>
+
+<p><img src="/img/ciao.png" height="234" width="433" style="border: 0;" alt="Screenshot: CIAO! change report in action" title="Screenshot: CIAO! change report in action"></p>
+
+<p>Smashing stuff; can&#8217;t recommend CIAO! highly enough, even just for this sort of thing, never mind all the versioning / team development splendour.</p>
+
+<p>But what about non-NSF code? What about all the stuff that you may ram into different version control systems? Well, I&#8217;m living in Eclipse at the moment, and as the project utilises the skills of a whole panoply of developers, <abbr title="Concurrent Versions System">CVS</abbr> is a must for us. Every time we do a significant release of a component (our project encompasses two different&#8212;but related&#8212;modules in CVS), we have to provide some form of change log. And casting your mind back to the exact change you made to fix some bug, three weeks previous is tricky to say the least. What you need is some kind of tool for producing your change logs.</p>
+
+<p>I have found such a thing. Moreover, it is <em>really</em> simple to use, is open-source, and it&#8217;s free. Allow me to introduce you to <a href="http://cvschangelogb.sourceforge.net">CVS Log Change Builder</a>. CVS Log Change Builder is a simple soul in that it just comprises a single Perl script.</p>
+<p>That&#8217;s it, no executables or other bits of nonsense, just a beautifully simple tool (assuming you have a CVS client on your path).</p>
+
+<p>OK, how do you use it? Well, first up you need to edit it to point at your CVS server like so:</p>
+
+<pre>my $CvsRoot=':pserver:USERNAME@CVS_SERVER_NAME:/CVS';</pre>
+
+<p>Once that&#8217;s done, copy the Perl script to the check-out root of the module you wish to report upon, and run the script. Here&#8217;s one typical use for it:</p>
+
+<pre>perl cvschangelogbuilder.pl -output=buildhtmlreport</pre>
+
+<p>&hellip; note that the script can take a wee while to run (and may prompt to save your CVS password in a .cvspass file the first time round also), but once it&#8217;s finished, you should have a lovely shiny report. In the example command above, we&#8217;re electing to output as a manager-friendly <abbr title="HyperText Markup Language">HTML</abbr> file. Everything&#8217;s there: who checked in what and when, how many lines of code you got (always an <a href="http://nedbatchelder.com/blog/200309/lines_of_code_per_month.html" title="Link to &#8220;Ned Batchelder: Lines of code per month&#8221;">important metric</a>, right?), pretty colours, the lot.</p>
+
+<p>Job&#8217;s a good &#8217;un!</p>

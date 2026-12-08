@@ -1,0 +1,56 @@
+---
+title: "IBM rantery"
+timestamp: 2005-07-01T21:08:32+01:00
+tags: 
+category: "Java"
+---
+<p>Well it&#8217;s about time. Haven&#8217;t done a big ole&#8217; IBM rant in ages. This has been a long week (at least 63 hours, probably more): it started Sunday night, when I engaged in a little light Java development (ha!). I eventually retired at 2am (Monday), and was up again four hours later, fresh as a daisy for my morning chores and the commute in to London.</p>
+
+<p>* cough *</p>
+
+<p>My current project is nearing the end, but there&#8217;s been some frantic coding and troubleshooting on my part, with copious nuggets of precious guidance and information from one of my learned colleagues (thanks Steve!) who knows his (Java) beans, plus our resident Websfear guru (thanks Ric!). &#8220;But this is all nice fluffy stuff, where&#8217;s the rant!&#8221; I hear you shout! Well, check this out: a Sametime session created this very day. Steve and I were talking through my code, specifically a piece which generates a key and then uses that key to encrypt data. We were talking around the standard Java Cryptology Extension (JCE) stuff that Sun offer. Anyway, with a nod to <a href="http://jonvon.net">jonvon</a>, and apologies for the out-and-out geekery, here is a transcript of the ST chat: </p>
+
+<pre>
+M&#8217;colleague	It&#8217;s now not liking the random number generator in
+RNG_ALGORITHM. You&#8217;ve got SHA1PRNG? Shouldn&#8217;t it be DESede something?
+
+Me (muppet)	DESEde is the short name for the triple des algorithm... but
+you have to "seed" SecureRandom with an algorithm that implements the
+Pseudo Random Number Generator algorithm (!) Or PRNG for short... SHA1PRNG
+is the normal one that gets used. So then I read the Java Crypto reference,
+and SHA1PRNG is the only algorithm listed for use in this regard
+
+M&#8217;colleague	sorry - I wasn&#8217;t reading the line properly with the brackets.
+That&#8217;s right. I know that&#8217;s not a valid excuse this side of midnight
+
+Me (muppet)	No mate, I take all questions: it ensures I&#8217;ve actually
+thought everything through... ;o)
+Or not. Either way, it means we hopefully find the issue!
+
+M&#8217;colleague	sha1prng isn&#8217;t available in my version of <abbr title="WebSphere Application Server">WAS</abbr> as it&#8217;s part
+of the Sun JDK. We&#8217;ll have to check to see if it&#8217;s available in the
+version we deploy to (it&#8217;s a slightly later version to the one I&#8217;ve got)
+
+Me (muppet)	OK... eek, that seems like a bit of a stopper.
+BTW, the stuff about algorithms is in the docs, but there&#8217;s an online version here:
+<a href="http://java.sun.com/j2se/1.4.2/docs/guide/security/CryptoSpec.html">http://java.sun.com/j2se/1.4.2/docs/guide/security/CryptoSpec.html</a>
+Appendix A covers the algorithms available for different purposes and it says "SHA1PRNG"
+is the name of the random number algorithm *PROVIDED BY THE SUN PROVIDER*
+So I need to see what the IBM impl has. It will work in my dev environment because
+the IBM stuff augments the pre-existing Sun stuff whereas Websfear is entirely IBM JVM.
+
+M'colleague	I use the init with no provider so it uses &#8220;a system-provided source
+of randomness&#8221;.
+
+Me (muppet)	Here we go: IBM&#8217;s is called &#8220;IBM SHA1PRNG&#8221;
+
+M&#8217;colleague	I&#8217;ll try that
+
+Me (muppet)	Jaysus, why do they have to brand their feckin algorithms?!?
+
+M&#8217;colleague	at least it&#8217;s not &#8220;IBM Rational Websphere SHA1PRNG&#8221;
+
+Me (muppet)	LOL. Give it time
+</pre>
+
+<p>

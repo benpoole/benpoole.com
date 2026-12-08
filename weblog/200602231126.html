@@ -1,0 +1,33 @@
+---
+title: "Show ’n’ tell II: Domino content types trick"
+timestamp: 2006-02-23T11:26:55+00:00
+tags: 
+category: "Notes and Domino"
+---
+<p><img src="/img/showandtelllogo.jpg" height="151" width="174" style="border: 0; padding-right: 0.5em;" align="left" alt="Show-n-tell Thursday logo" title="Show-n-tell Thursday logo" />Here&#8217;s a little nugget that may be of interest. I&#8217;m currently working on the next release of <a href="http://openntf.org/projects/pmt.nsf/projectlookup/dominowiki">DominoWiki</a>, and one of the bugs I really wanted to fix is related to the way in which &#8220;resource documents&#8221; (<abbr title="Cascading Style Sheet">CSS</abbr> files, <abbr title="eXtensible Markup Language">XML</abbr> files, Javascript, etc.) are rendered&#8212;namely, with incorrect MIME types. It would be fantastic if we could change the content types of individual documents when rendered by Domino, but we can&#8217;t: content type (and character set) are attributes which get set at the form level.</p>
+
+<p>In assessing how to address this for DominoWiki, I looked at a few work-arounds (for security reasons you can&#8217;t change some headers with <code>@SetHttpHeader</code>), including buggering about with dollar-fields, screwing with form design programmatically, <abbr title="Domino XML">DXL</abbr>, etc.</p>
+
+<p>All to no avail. I wanted something simple, and something pretty robust. Everything I tried was quite brittle, or had an unacceptable overhead. For example, I was contemplating rendering the content of the resource documents via an agent, but given DominoWiki&#8217;s heavy use of a Webqueryopen agent to convert wiki mark-up into <abbr title="HyperText Markup Language">HTML</abbr> already, I didn&#8217;t really fancy that (although one of the project chefs, Paul, put together some elegant code to do just this).</p>
+
+<p>So, the solution I settled-upon is the subject of this show-and-tell post. Here goes:</p>
+
+<p>In the Notes client, I have a &#8220;Resource&#8221; form. This has a drop-down list which allows for the selection of an appropriate MIME type for that document. The list contains all the stuff you&#8217;d expect: <code>text/html</code>, <code>text/plain</code>, <code>application/ecmascript</code>, and so on and so forth. A rich text field in the document stores the actual content&#8212;code, XML, whatever.</p>
+
+<p>In rendering to the web, I use a different form, or more accurately, form<strong>s</strong>. Yep, I use an old favourite: view form formulas! The code is very straightforward, and looks like this:</p>
+
+<pre>@If(
+	MimeType="text/css"; "rsrcCSS";
+	MimeType="text/javascript"; "rsrcJS";
+	MimeType="text/xml"; "rsrcXML";
+	MimeType="application/ecmascript"; "rsrcECMA";
+	MimeType="application/javascript"; "rsrcAppJS";
+	MimeType="application/xhtml+xml"; "rsrcAppXML";
+	MimeType="application/xml"; "rsrcAppXML";
+	MimeType="text/plain"; "rsrcPlain";
+	"Resource"
+)</pre>
+
+<p>For each MIME type, I took a copy of the web version of my Resource form, and changed its content type value. So, in the code above, if the content type has been set to <code>text/javascript</code>, the resource data is rendered to the web using a form called &#8220;rsrcJS&#8221;, which in turn has a defined content type that matches the required MIME setting in the resource document. Simple! I could have been flashier with the code, and just named the forms the same as their MIME type, thus removing the need for as long an <code>@If</code> statement as above, but hey, let&#8217;s make this friendly.</p>
+
+This seems like a bit of a kludge, but it works really well, produces compliant output, and shouldn&#8217;t need to be altered much&#8212;as you can see in the formula, I cover all the main content types you&#8217;d want to use in such a solution. Rather than it being an out-and-out hack, for me it approaches &#8220;righteous hack&#8221; and I can sleep at night. 🙂</p>

@@ -1,0 +1,20 @@
+---
+title: "Errors & exceptions"
+timestamp: 2003-10-14T10:59:28+01:00
+tags: 
+category: "Programming"
+---
+<p>OK, so I know I'm a newbie at this object oriented thang, but I remember when I first learned about exceptions in Java, and how they work. As someone who was getting pretty tired of <code>On Error Goto lblErrs...</code>, it struck a chord let me tell you! Why clutter your code with error handlers and logic based on what error is thrown? The concept in Java, that exceptions are instances of / sub-classes of the core <code>java.lang.Exception</code> class makes real sense. De-couple your error handling from your code! Yes!</p>
+
+<p>For me this works, I like it. I nodded all the way through <a href="http://www.nedbatchelder.com/blog">Ned's</a> article <a href="http://www.nedbatchelder.com/text/exceptions-vs-status.html">Exceptions vs. status returns</a> even though I don't have the programming legacy he has (i.e. dealing with status returns in C or C++).</p>
+
+<p>I was amazed therefore to see Joel Spolsky's article, <a href="http://www.joelonsoftware.com/items/2003/10/13.html">Exceptions</a>, in which he promotes the use of status returns in one's code, rather than exceptions. Indeed, he likens throwing and handling exceptions to the  <a href="http://www.cs.utexas.edu/users/EWD/" title="In Pursuit of Simplicity: the manuscripts of Edsger W. Dijkstra">dark old days of "Goto"</a>. Which is kind of strong... 😉:</p>
+
+<blockquote cite="http://www.joelonsoftware.com/items/2003/10/13.html">
+The reasoning is that I consider exceptions to be no better than "goto's", considered harmful since the 1960s, in that they create an abrupt jump from one point of code to another. In fact they are significantly worse than goto's:<ol><li>They are invisible in the source code. Looking at a block of code, including functions which may or may not throw exceptions, there is no way to see which exceptions might be thrown and from where. This means that even careful code inspection doesn't reveal potential bugs.</li><li>They create too many possible exit points for a function. To write correct code, you really have to think about every possible code path through your function. Every time you call a function that can raise an exception and don't catch it on the spot, you create opportunities for surprise bugs caused by functions that terminated abruptly, leaving data in an inconsistent state, or other code paths that you didn't think about.</li></ol></blockquote>
+
+<p>With regards point one: yes, exception <em>handling</em> (not the exception itself) is indeed invisible to your code. That's the point innit? Now to point two: in Java, if I code something that could go wrong, my LS background tends to kick in I must admit. I find myself performing basic tests or asserts with regards an object or variable's state, before continuing with my code. My bad? Perhaps. But for stuff that can throw an exception, I wrap it in a <code>try... catch</code> block. Isn't that what they're there for? I am somewhat bemused.</p>
+
+<p><em>Further reading:</em><br/>
+<ul><li><a href="http://fishbowl.pastiche.org/2003/10/14/taking_exception_to_joel_spolsky">Charles Miller: Taking exception to Joel Spolsky</li>
+<li><a href="http://www.nedbatchelder.com/blog/200310.html#e20031013T222251">Ned Batchelder: Joel on exceptions</a></li></ul></p>

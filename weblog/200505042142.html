@@ -1,0 +1,37 @@
+---
+title: "Debugging ciphers and the like"
+timestamp: 2005-05-04T21:42:20+01:00
+tags: 
+category: "Java"
+---
+<p>Phew, what a day of hacking, tweaking and general trouble-shooting. I&#8217;m going to post this particular experience if nothing else than for preservation in <a href="http://www.google.com">Google</a>, as it took me quite a while to resolve this issue, even with the help of that very search engine.</p>
+
+<p>At the moment, I have a requirement at work to sign and encrypt data using various algorithms, and I have plumped for doing this, in my local development environment at least, with the venerable <a href="http://www.bouncycastle.org">Bouncy Castle</a> crypto package. The Bouncy Castle stuff is rightly popular, and is thoroughly documented. Example code is provided, and the site contains a lot of additional <a href="http://www.bouncycastle.org/resources.html">resources</a> for the developer just starting out with all this stuff... But that&#8217;s not why I&#8217;m posting of course. I&#8217;m posting so that some of the pain I endured today might be avoided!</p>
+
+<p>Due to the nature of crypto classes, the relevant jar files tend to be signed, and there&#8217;s usually one other requirement. If you don&#8217;t meet this requirement, then get used to seeing something like this in your Java console:</p>
+
+<p><samp>java.lang.SecurityException: Unsupported keysize or algorithm parameters</samp></p>
+
+<p>This kind of exception crops up if you&#8217;re doing something with security and / or crypto-related classes, and haven&#8217;t <em>quite</em> got your environment right. This isn&#8217;t limited to Bouncy Castle either: JavaMail and various other third-party crypto packages can make you suffer too.</p>
+
+<p>If you search the web for more detail on this error &#8212; including the Bouncy Castle <a href="http://www.bouncycastle.org/mailing_lists.html">mailing list archives</a> &#8212; you will encounter, again and again, people telling you to ensure you&#8217;ve installed the unrestricted policy files for the Sun Java Cryptography Extensions (JCE).</p>
+
+<p>Problem solved you&#8217;d think. Well, there&#8217;s one thing very little of the documentation tells you: when you download and install the Sun JCE unrestricted stuff (a small download, usually at the bottom of the page which features the <abbr title="Java Development Kit">JDK</abbr> downloads): <strong>you need to ensure that you install the policies in the correct Java Runtime Environment (JRE)</strong>.</p>
+
+<p>I know what you&#8217;re thinking: &#8220;Duh, of course you do&#8221;. But the Sun pages all talk about installing this stuff to <samp>%JAVA_HOME%\jre\lib\security</samp> on Windows. That is, the JRE that comes as part of your standard install when you fire up the full Java Development Kit. However, what the docs <em>don&#8217;t</em> tell you is that you might want to check whether you have another JRE under <samp>c:\windows\program files</samp> set as your default. Doh! If you&#8217;ve installed the two policy files and are still getting nowhere, check!</p>
+
+<p>Gah. Anyway, as part of the tinkering I was doing today, repeatedly running (and failing) the tests that come with the Bouncy Castle packages, I knocked up a test class to assess exactly what ciphers I had properly installed on my PC. Here&#8217;s a typical output from the class when only the basic &#8220;strong&#8221; JCE policies are in place (these come as standard with the recent Sun JDKs):</p>
+
+<pre>There are 6 ciphers in total
+PBEWITHMD5ANDTRIPLEDES
+DESEDE
+AES
+PBEWITHMD5ANDDES
+BLOWFISH
+DES</pre>
+
+<p>Set up the Bouncy Castle stuff too (for example), and you should see over eighty ciphers become available, assuming you&#8217;ve successfully negotiated the dual JRE issue. To see what I mean, you can download the class right here:</p>
+
+<p><a href="/assets/TestCiphers.java">TestCiphers.java</a>.</p>
+
+<p>Enjoy.</p>

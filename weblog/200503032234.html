@@ -1,0 +1,64 @@
+---
+title: "CSS kerfuffle"
+timestamp: 2005-03-03T22:34:42+00:00
+tags: Programming
+category: "Notes and Domino"
+---
+<p>I am in recovery. As I sit here on the sofa, <cite><a href="http://www.imdb.com/title/tt0107048/">Groundhog Day</a></cite> on the TV in the background (brilliant film, one of my favourites), doing some work, I ponder the past couple of days. Heck, the past couple of <em>weeks</em>. In short, they have been particularly manic &#8212; in quite a good way I suppose. I&#8217;ve been working on a new web application in &#8212; what else? &#8212; Domino. I have no real tips for Domino <em>per se</em>, but I have learned couple of things that it may be useful to share with you, dear techie reader... 😉</p>
+
+<p>Internet Explorer sucks. It really, <em>really</em> does. There you are, cruising away with a nice layout, some nifty wee design tricks, general all-round <abbr title="Cascading Style Sheet">CSS</abbr> goodness, and <strong>BAM</strong> Internet Exploder goes and buggers it all up. I develop in <a href="http://www.mozilla.org/products/firefox/">Firefox</a>, with its standards support, excellent <a href="http://www.chrispederick.com/work/firefox/webdeveloper/">web developer</a> plug-in, and of course the splendid Javascript debugger and <abbr title="Document Object Model">DOM</abbr> inspector.</p>
+
+<p><em>Pause while Phil Connors tries to save the old man&#8217;s life. Gets me every time.</em></p>
+
+<p>Where was I? Oh yes, IE. So, what have I had to use in this new app I&#8217;m working on? Well, there are some <a href="http://www.quirksmode.org/css/condcom.html" title="quirksmode: Conditional comments">conditional comments</a> embedded in one part of the site. Then there&#8217;s my wee work-around for a particular instance of the <a href="http://www.positioniseverything.net/explorer/peekaboo.html" title="Exporer Exposed! IE6 Peekaboo Bug">peek-a-boo bug</a>, and it really blows that in 2005 the latest version of Internet Explorer <em>still</em> doesn&#8217;t know a damn thing about child selectors. Grrrr.</p>
+
+<p>OK, stay with me here. I have finished my pointless rant, let&#8217;s step through a couple of the things I did, in case they will be of help to others out there!</p>
+
+<h4>Peek-a-boo Bug</h4>
+<p>This is a nasty one. The peek-a-boo bug is all about dodgy screen re-drawing in Exploder. Typically this occurs when you&#8217;re dealing with list entities rendered over some kind of graphical / CSS-driven background. In the site I was rendering a list within a simple <code>div</code> with a border all around it. As the mouse hovers over the links, the borders start to disappear, and come back in random sequences when the page is refreshed. A huge pain. The fix? A really simple one. In the CSS for the entity surrounding the list (in my case, the bordered <code>div</code>), ensure you&#8217;ve set a <code>line-height</code> attribute (1.2em worked well for me). That&#8217;s it! I believe others have had success with adding <code>position: relative</code> to the <code>ul</code>, <code>ol</code> or <code>dl</code> entities you may be using. Didn&#8217;t work for me, but <abbr title="Your Mileage May Vary">YMMV</abbr>.</p>
+
+<p><em>Phil wakes up for the nth time to <cite>I Got You Babe</cite>. This time, Rita is in his bed, and <strong>it&#8217;s tomorrow!</strong> Woo hoo!</em></p>
+
+<h4>Conditional Comments</h4>
+<p>OK, next up. You can only embed conditional comments in your HTML body, they don&#8217;t work in separate stylesheets. They only work in recent versions of IE on Windows, all other browsers will ignore them. Here&#8217;s what a typical set look like (with obligatory shouty Poole narrative):</p>
+
+<pre>
+&lt;!-- There now follows a conditional comment. Only for IE5.x + --&gt;
+&lt;!-- This is to resolve an IE-specific positioning CSS bug --&gt;
+&lt;!-- See the stylesheet for more under '#sidebar' --&gt;
+&lt;!-- I feel so... DIRTY --&gt;
+&lt;!--[if IE]&gt;
+&lt;style&gt;
+	#sidebar {margin-top: 0.1em;}
+&lt;/style&gt;
+&lt;![endif]--&gt;
+</pre>
+
+<p>Grim, isn&#8217;t it? But hey, it works, and you get the idea.</p>
+
+<h4>Child / Pseudo-Class Selectors</h4>
+<p>Stylesheet code like this can be really handy. I <em>really</em> wanted to use this today:</p>
+
+<pre>
+#a-great-list-thing li {
+	border-left: 0.01em solid #fff;
+}
+
+#a-great-list-thing ul>li:first-child {
+	border-left: none;
+}
+</pre>
+
+<p>I wanted to add a padded left-hand border to the left of each item in a (horizontally-presented) list, thus mimicing a pipe character between each item. However, I wanted to skip this styling for the first item: that would look odd. The code above provides an elegant(ish) solution to this, but guess what? It doesn&#8217;t work in IE: IE can use selectors, but not <em>child</em> selectors. No great work-around this time I&#8217;m afraid. For me, the fix lay in Domino: the list in question is being generated dynamically in the Domino application &#8212; there can be one item in the list, there can be ten. Some jiggery-pokery with <code>@Subset</code> and <code>@ReplaceSubString</code> (this site is in R5) sorted this out for me (how I yearned for a simple ND6-style loop. Sigh).</p>
+
+<h4>Nice navigation</h4>
+<p>To round up on a high (well, a high for me anyway!), today I cracked another styling issue: that of providing pleasant, rounded tabs for the site navigation, when the menu options are defined dynamically as in-line lists. You can&#8217;t do rounded things in raw CSS for all browsers, you have to use graphics (Gecko relies on <code>-moz-border-radius</code> directives, but that&#8217;s no good for mainstream use). By far the best cross-browser solution I have come across is contained in the article <cite><a href="http://www.alistapart.com/articles/slidingdoors/">Sliding Doors of CSS</a></cite> by Douglas Bowman over at <a href="http://www.alistapart.com">A List Apart</a>. Read, tweak, and you&#8217;re done. An excellent (and elegant) solution to the problem.</p>
+
+<h4>Further reading:</h4>
+
+<ul><li><a href="http://www.positioniseverything.net/explorer.html">Explorer Exposed!</a> (a great resource &#8212; loads of IE bugs and work-arounds detailed there).</li>
+<li><a href="http://www.w3.org/TR/REC-CSS2/selector.html#first-child">:first-child pseudo-class</a></li>
+<li><a href="http://www.hicksdesign.co.uk/journal/546/">IE Whitespace Bug</a></li>
+<li><a href="http://www.alistapart.com/">A List Apart</a>. Such a great site for solving those pernikety CSS things.</li></ul>
+
+<p>But, you know, it&#8217;s all just a <em>hack</em>. It feels so <em>wrong</em> 🙂</p>

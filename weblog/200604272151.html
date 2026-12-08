@@ -1,0 +1,20 @@
+---
+title: "Show ’n’ tell VIII: string lengths & Java"
+timestamp: 2006-04-27T21:51:26+01:00
+tags: Java
+category: "Notes and Domino"
+---
+<p>Whilst clearing out my &#8220;to post&#8221; folder, I found this snippet, and figured it to be an ideal candidate for <abbr title="Show-n-Tell Thursday">SnTT</abbr>. Hopefully some follicles will be saved as a result of this posting.</p>
+
+<p>As the actress said to the bishop, it&#8217;s all about length. String lengths to be precise. If you&#8217;re extracting text from a field, there&#8217;s a cut-off in Notes, both in Lotusscript and in Java. You may find that some limits are documented in Domino Designer Help (indeed, for all I know, this specific tip could be in the help too, but a cursory check just now drew a blank). Put bluntly, there&#8217;s a right way and a wrong way to extract the complete content of a field full of text in excess of 32KB - 64KB. Here&#8217;s how you do it:</p>
+
+<pre><code class="comments">// Won't work; cuts off</code>
+String thisBreaks = doc.getItemValueString(SOME_FIELD_NAME);
+	
+<code class="comments">// Complete String, even if &gt; 64KB</code>
+Item itm = doc.getFirstItem(SOME_FIELD_NAME);
+String thisWorks = itm.getValueString();</pre>
+
+<p>Useful? I should cocoa!</p>
+
+<p class="footnote"><strong>Note:</strong> for tips on strings in Lotusscript, search Designer help for a document entitled <cite>Limits on string data representation in LotusScript</cite>.</p>

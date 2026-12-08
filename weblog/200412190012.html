@@ -1,0 +1,11 @@
+---
+title: "A great use for LS2J"
+timestamp: 2004-12-19T00:12:42+00:00
+tags: Java
+category: "Notes and Domino"
+---
+<p>For some time I&#8217;ve tinkered with the Lotusscript Java wrapper code (known as &#8220;LS2J&#8221;) in Notes 6.x, but have, until now, been somewhat non-plussed by it. The idea is a cool one, but genuinely useful code a little harder to discern, and the actual low-level implementation is somewhat iffy in places (just search the <a href="http://www.ibm.com/developerworks/lotus/community">developerWorks Lotus forums</a> for &#8220;LS2J&#8221; to see what I mean!).</p>
+
+<p>Having said all that, the perfect use for LS2J has been brought to my attention by none other than <a href="http://www.nsftools.com/blog">Julian</a> in his excellent LS2J examples database (go <a href="http://www.nsftools.com/tips/NotesTips.htm#ls2jexamples">get it</a> now!)</p>
+
+<p>A while back I posted some stuff about the forthcoming version of <a href="http://www.openntf.org/projects/pmt.nsf/ProjectLookup/dominowiki">OpenWiki</a> on the <a href="http://www.openntf.org">OpenNTF site</a>. Sadly real work took over, and I just didn&#8217;t get a chance to do any coding. Well, this weekend that changed. I&#8217;ve broken the back of it: I&#8217;ve completely re-written the wiki parser so that it uses regular expressions, and LS2J; Julian&#8217;s code made this possible. I now have a base custom Lotusscript class which utilises the power of the <a href="http://jakarta.apache.org/oro/index.html">Apache Jakarta ORO</a> regexp libraries to format and present wiki mark-up. So far so good, and I hope to unveil the new OpenWiki early in the New Year. Leveraging great code like this rocks... 😁</p>

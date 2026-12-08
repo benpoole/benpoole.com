@@ -1,0 +1,30 @@
+---
+title: "StringBuffer re-visited"
+timestamp: 2003-09-02T21:55:34+01:00
+tags: 
+category: "Java"
+---
+<p><a href="/weblog/200211281033/" title="28 Nov 2002 (10:33) - Miscellany">Some time back</a>, I mentioned a tip I picked up about using <code>StringBuffer</code> rather than endlessly concatenating <code>String</code> objects thus:</p>
+
+<pre>
+    String newString = "widgets" + 4 + "cola" + "general mincery";
+</pre>
+
+<p>All very well, and given that <code>String</code> is an object, makes perfect sense. <strong>But</strong> actually reading the API documentation about <code>StringBuffer</code> the other day yielded this wee nugget of information:</p>
+
+<blockquote>String buffers are used by the compiler to implement the binary string concatenation operator +. For example, the code:
+<br/>
+<pre>
+     x = "a" + 4 + "c"
+</pre>
+
+<p>is compiled to the equivalent of:</p>
+
+<pre>
+    x = new StringBuffer().append("a").append(4).append("c")
+        .toString()
+</pre>
+
+which creates a new string buffer (initially empty), appends the string representation of each operand to the string buffer in turn, and then converts the contents of the string buffer to a string. Overall, this avoids creating many temporary strings.</blockquote>
+
+<p>So now I'm not so sure about the validity of the original tip (bar saving the compiler some work). Anyone else care to chip in?</p>

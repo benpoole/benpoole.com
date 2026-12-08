@@ -1,0 +1,18 @@
+---
+title: "Who writes these APIs anyway?"
+timestamp: 2008-01-28T21:34:52+00:00
+tags: 
+category: "Notes and Domino"
+---
+<p><strong>Argh</strong>.</p>
+
+<p>I have been faffing around for much of the evening with a simple wrapper class to invoke <abbr title="Open DataBase Connectivity">ODBC</abbr> calls from a Lotus Notes application to a SQL Server 2005 Express database. The ODBC connection is registered and working, the database is happy, and so now it&#8217;s time for code:</p>
+
+<p><img src="/img/lsdoerror.png" height="102" width="431" style="border: 0;" alt="Helpful error message courtesy of Lotus ODBC LSX" title="Helpful error message courtesy of Lotus ODBC LSX" /></p>
+
+<p>Well that&#8217;s helpful.</p>
+
+<p>Trying to extract the actual error message via <code>ResultSet.GetErrorMessage()</code> doesn&#8217;t do much. I either get the error above, or <samp>NO ERROR</samp>. All I&#8217;m doing is retrieving a ResultSet (a few table rows) and then attempting to add a new row. The code consistently fails on the final <code>ResultSet.UpdateRow</code> call. The <code>AddRow</code> calls are fine. The user account has owner privileges against the table in question, the SQL is valid and works when applied directly to the database, and so on. I&#8217;m going to lose the last of my hair soon. This stuff is supposed to be <strong>easy</strong> and Lord knows I&#8217;ve done it enough times with other databases. Maybe the ODBC LSX doesn&#8217;t like SQL Server Express 2005? Who knows?</p>
+
+<p><i>Update #1</i>: tsk, you want something doing properly, do it yourself: <code>INSERT</code>ing raw SQL instead of relying on LS:DO&#8217;s abstractions seemed to do the trick.</p>
+<p><i>Update #2</i>: Nothing like Stanley Clarke&#8217;s <cite>Life Is Just A Game</cite> as a way of getting a sense of urgency into your coding. 🙂</p>

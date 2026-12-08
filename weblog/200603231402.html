@@ -1,0 +1,34 @@
+---
+title: "Show ’n’ tell V: database properties"
+timestamp: 2006-03-23T14:02:33+00:00
+tags: 
+category: "Notes and Domino"
+---
+<p><img src="/img/showandtelllogo.jpg" height="151" width="174" style="border: 0; padding-right: 0.5em;" align="left" alt="Show-n-tell Thursday logo" title="Show-n-tell Thursday logo" />For this week&#8217;s show &#8217;n&#8217; tell I opted to re-visit an existing tip from way back, and expand upon it. The tip itself isn&#8217;t actually on benpoole.com (although it is referenced in my old article, <cite><a href="/bp.nsf/articles/"issueswithr5">Issues with code in R5</a></cite>), it&#8217;s on the <a href="http://www-10.lotus.com/ldd/46dom.nsf/0/b2baba7cd57b832585256af60051b8f9?OpenDocument" title="developerWorks Lotus Notes/Domino 4 and 5 Forum: R5 Database launch properties loss fix">developerWorks Lotus forum</a>.</p>
+
+<p>My original developerWorks post was a code snippet to restore a database&#8217;s launch properties (in some versions of R5, a Notes client crash would cause launch properties to be lost, and users might not have the right level of access to put them back manually). But this stuff has wider possibilities and is equally valid in later versions of Notes. Let me explain.</p>
+
+<p>There are stacks of database properties that developers like to tinker with programmatically. But if you don&#8217;t do the C <abbr title="Application Programming Interface">API</abbr>, only a subset of these properties are available via Lotusscript or Java. As new releases of Notes are made, IBM usually make more of these attributes available to programmers, but there&#8217;s still a bit of a hole (and some settings may only be read-only).</p>
+
+<p>As such, this is rather a &#8220;niche&#8221; tip, but there we go. Onwards. The trick with this is to gain access in your code to the <abbr title="Notes Storage Facility">NSF</abbr>&#8217;s &#8220;icon&#8221; note. This is achieved easily:</p>
+
+<pre><code>	Dim session As New NotesSession
+	Dim db As NotesDatabase
+	Dim doc As NotesDocument
+
+	Set db = session.CurrentDatabase
+	' // This is the "icon" note
+	Set doc = db.GetDocumentByID("FFFF0010")</code></pre>
+
+<p>Super. Now to add to the <samp>$Flags</samp> attribute of that note:</p>
+<pre><code>	' // YOUR_FLAG = flag value you want to set
+	' // per the list you can download in this tip
+	doc.~$Flags = doc.~$Flags(0) & YOUR_FLAG
+	doc.Save True, False</code></pre>
+<p>So far so good, but what flag settings do what? Well, thanks to a number of people on the developerWorks forums, various lists are out there. I have attempted to put these all together, and you can <a href="/assets/DbFlags.txt">grab it here</a>. I haven&#8217;t tested the whole list, so if there are any errors, omissions, etc., then let me know.</p>
+
+<p>Anyway, how about a simple example: say your administrator wants to enable <a href="http://en.wikipedia.org/wiki/LZW" title="Wikipedia page on LZW compression">LZW compression</a> on a bunch of databases. Easy. Write an agent to loop through your specified directories, and add <samp>Z</samp> to each database icon&#8217;s <samp>$Flags</samp> field. Job done!</p>
+
+<p>NOTE: you may need to tinker with other values in your database icon note. For example, say you switch on soft deletions using the <samp>$Flags</samp> setting &#8220;4&#8221;: you now need to specifiy what the soft deletion period should be. In this example, this value is written to a separate $ field in the icon design note, called <samp>$SoftDeleteExpireHours</samp> (I appreciate that this is a somewhat spurious example given that you can tweak these attributes via the <samp>NotesDatabase</samp> class nowadays).</p>
+
+<p>To find out other $ field names (e.g. the name of relevant design element in the various database launch properties), look in the attached flags list or check out an example database using <a href="http://www-10.lotus.com/ldd/sandbox.nsf/0/2791869f4e1d3fa385256f2c00432973?OpenDocument" title="NotesPeek beta for ND6">NotesPeek</a> (look for the &#8220;Database Icon&#8221; design element).</p>

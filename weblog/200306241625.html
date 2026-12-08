@@ -1,0 +1,25 @@
+---
+title: "NotesViewEntry"
+timestamp: 2003-06-24T16:25:13+01:00
+tags: 
+category: "Notes and Domino"
+---
+<p>Check out this example in the R5 Domino Designer help file for <code>NotesViewEntry</code>:</p>
+<pre><code>Set view = db.GetView("By Category")
+Set entry = view.GetEntryByKey("Breed")
+If entry.IsCategory Then...</code></pre>
+
+<p>All well and good, but this doesn&#8217;t make it clear that if you derive your <code>NotesViewEntry</code> object another way, the <code>IsCategory</code> property won&#8217;t necessarily work! How have others fared with this kind of stuff? It was only yesterday I discovered that in some new code I&#8217;m doing, <code>IsCategory</code> always returned <samp>False</samp> unless I instantiated the <code>NotesViewEntry</code> object via the <code>NotesViewNavigator</code> class (this is in Notes 5.0.11). Doh. So, I <em>was</em> doing this:</p>
+
+<pre><code>Set vwLookup = db.GetView("Whatever")
+Set entry = vwLookup.GetFirstEntry
+Do While entry.isCategory...</code></pre>
+
+<p>Nuh-uh. Only <em>this</em> will do:</p>
+
+<pre><code>Set vwLookup = db.GetView("Whatever")
+Set viewNav = vwLookup.CreateViewNav
+Set entry = viewNav.GetFirst()
+Do While entry.isCategory...</code></pre>
+
+<p>Ah, Notes development is a subtle art, no? So many ways to skin a rabbit. Oh well, I just hope this helps someone <a href="http://www.google.com/search?hl=en&amp;ie=UTF-8&amp;oe=UTF-8&amp;q=notesviewentry">Google-ing</a> someday... 😁</p>

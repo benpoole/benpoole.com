@@ -1,0 +1,22 @@
+---
+title: "Notes 6.5 on OS X"
+timestamp: 2003-11-20T11:51:40+00:00
+tags: Apple
+category: "Notes and Domino"
+---
+<p>Finally did it: got Notes 6 running on OS X again. Some time back, I had Notes 6.00 running quite happily on my old iMac with OS X 10.2. I was foolish however, and tried to get 6.03 up and running on the machine. No dice. The installer would run, and the Notes set-up process would kick in as expected, but then... nada. The thing would crash, and there was no resurrecting it. I tried trashing the Notes preferences file, plists, you name it. So I left well alone, removed all trace of Notes from my Mac, and carried on with things.</p>
+
+<p>Until today. For some reason, I decided to give things another go, and it all went swimmingly. Here&#8217;s what I did, in the hope that this may assist others attempting the same. I am now running OS X 10.2.8 and Notes 6.5.</p>
+
+<ul>
+<li>First, I checked my <samp>~/Library</samp> folder and related directories for any trace of previous Notes installations (prefs files and the like). If you have anything, delete it!</li>
+<li>Next up, I downloaded the 6.5 trial client from <a href="http://www-10.lotus.com/ldd/down.nsf">the LDD downloads area</a>. Don&#8217;t bother with the <a href="http://www-15.lotus.com/ldd/products/.cmd/cs/.ce/155/.s/307/_th/302/_lpid.301/307/_lp.301/0/_s.155/307">product pages</a> up on the IBM / LDD sites &#8212; despite repeated notification to the webmaster <em>et al</em> they haven&#8217;t fixed the broken Macintosh download link.</li>
+<li>I got hold of my <a href="http://dominodeveloper.net/?PC5JGJFV">DDN</a> ID file and stuck it in the <samp>Data</samp> directory.</li>
+<li>I fixed permissions on said ID file. <strong>This is important</strong>. I copied the ID across from my Windoze machine, which meant its permissions were all wrong (related to the PC&#8217;s OS X account and not mine). I updated the file ownership details once the ID was on my Mac. This seems to be the crucial element in getting Notes running properly, and I guess I&#8217;m a dunce for not realising that sooner.</li>
+<li>I fired up the Notes installer, and let it do its thing. Hmmm... why does the installer force all your other apps to quit? No need for that! Oh well.</li>
+<li>Once installed, I loaded Notes and followed the configuration wizard through. I decided <strong>not</strong> to connect to a Domino box or anything like that, just acted as if I had a disconnected installation. <abbr title="Your mileage may vary">YMMV</abbr> with this, but I find I have more control over things when I do it this way.</li>
+<li>I opened up the up local address book and set up location documents etc. (A virgin name and address book is a must I think).</li>
+<li>I ran the client re-configuration wizard from the <samp>Notes</samp> menu in order to establish a TCP/IP port and connection to my DDN server. I don&#8217;t use Notes mail, so this is pretty straightforward.</li>
+<li>All done! I could connect to this site and what have you, no worries.</li>
+</ul>
+<p>One last step: as a Mac Notes user, of course, <a href="/bp.nsf/articles/"notes6mac" title="Notes 6 on the Mac">one has to sort out those damn fonts!!</a></p>

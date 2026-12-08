@@ -1,0 +1,7 @@
+---
+title: "Showing & telling about Exceptions"
+timestamp: 2006-04-07T15:15:48+01:00
+tags: Notes and Domino
+category: "Java"
+---
+<p>OK, let’s make this a “kinda” <a href="http://technorati.com/tag/show-n-tell+thursday">Show-n-tell Thursday</a> post. I think this is timely given the <a href="http://blog.lekkim.heisterberg.dk/" title="Mikkel Heisterberg's site, with lots of talk about Java in Domino">current talk around using Java in Domino</a>. Today, a new article popped up in my newsreader from the <a href="http://www.java.net/">java.net</a> site. It’s a good ’un:</p> <p><a href="http://today.java.net/pub/a/today/2006/04/06/exception-handling-antipatterns.html">Exception-Handling Antipatterns</a>.</p> <p>It took a while for me to get my head around exceptions. In fact, it didn’t really all click until last summer, when I found myself putting together a reasonably complex application (nothing to do with Domino) in Websphere. I ended up cutting some package-specific Exception classes, and they worked really well once I’d figured out how many I needed and when to throw them. Once you “get” exceptions, you will be amazed at how much cleaner your code is—don’t shy away from coding your own Exception classes if that’s what it takes! There isn’t that much to ’em, honest, and by golly, it’s great using exceptions after having to type out things like <code>On Error Goto ErrHandler</code>...</p>

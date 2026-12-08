@@ -1,0 +1,19 @@
+---
+title: "Repeat after me..."
+timestamp: 2003-07-04T18:46:43+01:00
+tags: Programming
+category: "Notes and Domino"
+---
+<p>Global variables and objects <string>suck</string>!</p>
+
+<p>Oh, I thought I'd come up with a legit. scenario for declaring a couple of global string variables in some Lotusscript I've been working on. How wrong I was. Bad move, very very bad. I should have stuck with my original theory, that one should never use the buggers<sup>1</sup>. I'm not being a total stick in the mud, others seem to agree with me. For example, <a href="http://www.thenorth.com" title="Northern Collaborative Technologies">Andrew Pollack</a>, who gave a very good talk on advanced Lotusscript techniques and approaches at <cite>The VIEW's</cite> techie conference in Amsterdam <a href="/bp.nsf/articles/"dominoconferenceview2002" title="Article: Domino conference - The VIEW 2002">last October</a>. In fact, whilst I'm on about this, here's a link to his presentation: <a href="http://www.thenorth.com/northern.nsf/html/reusepres">Advanced Lotusscript - Performance &amp; Reusability</a></p>
+
+<p>The whys and wherefores of this dogmatic stance of mine I have also covered as part of a longer draft I sent to <a href="http://www.e-promag.com/">e-Pro magazine</a> back in April. I don't know if that will see the light of day as an article though, so maybe I'll ask if I can reproduce it here someday.</p>
+
+<p><strong>Anyway</strong>, back to the code. Ironically, these particular string variables were supposed to help me identify erroneous code. I was using them to track <code>Lsi_info</code> details within a scheduled agent linked to two script libraries (containing thirteen separate routines between them). Much scope for calamity I'm sure you'll agree, and by jiminy I hit it: how can you possibly debug iffy code when your <code>NotesLog</code> doesn't even come close to reflecting reality (i.e. not giving the correct name of the buggy routines). Gah! I'm such a doofus. Keep your scope as tight as possible I say, unless you have a brain the size of Mars to remember everything that's changing.</p>
+
+<p>Tchcoh. So, please feel free to weigh in with your own tales of silliness, if only to make me feel better.</p>
+
+<p>A belated happy 4th to my readers in the US of A, and to everyone else, a good weekend!</p>
+
+<p><em>1 - OK, disclaimer. I have been known to use globals for standard error messages / <abbr title="User Interface">UI</abbr> text and such. But they're always expressed as <em>constants</em>, so that's low-risk eh!</em></p>

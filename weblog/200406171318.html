@@ -1,0 +1,24 @@
+---
+title: "Subverting stuff"
+timestamp: 2004-06-17T13:18:54+01:00
+tags: Apple, Technology
+category: "Programming"
+---
+<p><img src="/img/SubversionLogo.png" height="64" width="88" style="border: 0px; padding-right: 5px;" align="left" alt="Subversion logo" title="Subversion logo" />I spent part of the day yesterday installing <a href="http://subversion.tigris.org">Subversion</a>, the heir-apparent to <a href="http://www.cvshome.org">Concurrent Versions System (CVS)</a>. After a couple of screwed-up installs, it went OK. We&#8217;re now running the svnserve executable on a Win2000 server, with WinXP clients. I haven&#8217;t tested things like the <a href="http://eclipse.org">Eclipse</a> plug-in <a href="http://subclipse.tigris.org">Subclipse</a> but will soon.</p>
+
+<p>A lot of people seem to be seriously looking at the tool now. Here are my quick tips for getting the system up and running on Windoze:</p>
+
+<ul><li>Download the set-up installer from the <a href="http://subversion.tigris.org">Subversion site</a>. I installed 1.0.5 yesterday, which fixes some security issues.</li>
+<li>Run the installer, accepting the defaults. You will now have a load of stuff in <samp>/program files/subversion</samp> with all the executables in the <samp> bin</samp> directory.</li>
+<li>You may need to install a Microsoft run-time file (<samp>msvp60.dll</samp>) if you&#8217;re proposing to run Subversion on Win2k &#8212; at least, I had to. The download for this can be found on the <a href="http://download.microsoft.com/download/vc60pro/Update/1/W9XNT4/EN-US/VC6RedistSetup_enu.exe">MSDN site here</a>. Be sure to run the initial executable, and then the various files it results in. You may also have to edit your machine&#8217;s <var>Path</var> environment variable to point to the DLL location.</li>
+<li>OK, the installation is done. Time to create a repository. Think about how you&#8217;re going to name / structure the repository, but don&#8217;t worry too much: moving directories etc. is a lot easier than in CVS. Create the folder structure on your hard disk, and then issue the following command via your favoured <abbr title="Command Line Interface">CLI</abbr>:<br/>
+<code>svnadmin create &lt;PATH TO YOUR REPOSITORY&gt;</code></li>
+<li>Now you&#8217;re set. If you want to set up security for your repository, navigate to the <samp>conf</samp> sub-directory and edit the <samp>svnconf.conf</samp> file. I set anon-access to &#8220;none&#8221;, and auth-access to &#8220;write&#8221;, with some user names and passwords detailed in a separate config file in the <samp>conf</samp> directory. Works fine over the standard svn protocol.</li></ul>
+
+<p>Next up is to investigate the Apache / WebDAV integration. Like I say, Subclipse will be tested, but in the meantime I am using <a href="http://tortoisesvn.tigris.org">TortoiseSVN</a> &#8212; with its excellent Win32 shell integration &#8212; as a Subversion client for now.</p>
+
+<p>The nearest equivalent to TortoiseSVN on the Mac is the <a href="http://scplugin.tigris.org">SCPlugin</a> tool. This integrates Subversion with the Finder. Now, whilst commenting on <a href="http://www.gusmueller.com/blog/archives/2004/6/15.html#1084">Gus Mueller&#8217;s account</a> of setting up Subversion in his Mac environment, I started to think out loud: how might one incorporate Subversion in <a href="http://www.apple.com/macosx/featuresources/xcode/">Xcode</a> (Xcode already has CVS integration)? Well, we have the <a href="http://developer.apple.com/wwdc/">Apple World Wide Developers Conference (WWDC)</a> coming up in less than two weeks, with a number of tracks on Xcode. I don&#8217;t think it&#8217;s beyond the realms of possibility that version 1.5 will go gold at the conference. This snippet from <a href="http://www.thinksecret.com/news/xcode15.html" title="Apple seeds Xcode 1.5 beta">Think Secret</a> hints heavily (my emphasis):</p>
+
+<blockquote cite="http://www.thinksecret.com/news/xcode15.html">In release notes, Apple said that Xcode 1.5 will include updates to user interface, inspectors, building, code sense, CodeWarrior project importing, debugging, documentation, file editing, <strong>and source code management</strong>.</blockquote>
+
+<p>We shall have to wait and see!</p>

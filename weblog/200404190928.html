@@ -1,0 +1,15 @@
+---
+title: "Getting over that wall"
+timestamp: 2004-04-19T09:28:43+01:00
+tags: Notes and Domino
+category: "Java"
+---
+<p>I wish I&#8217;d known about <a href="http://onjava.com">O&#8217;Reilly&#8217;s onJava.com</a> some time ago when I  had to code a Java agent to parse <abbr title="eXtensible Markup Language">XML</abbr> into Lotus Notes. If you&#8217;re starting out with XML parsing in Java, you could do a lot worse than reading this article, even though it&#8217;s a couple of years old now:</p>
+
+<p><a href="http://www.onjava.com/pub/a/onjava/2002/06/26/xml.html">Simple XML Parsing with SAX and DOM</a>.</p>
+
+<p>When I came to do this stuff, I hit a huge wall. I just wanted a simple &#8220;how-to&#8221;, taking some basic XML and parsing out each <code>&lt;whatever&gt;</code> node into a <code>Document</code> object in Notes. Now, thanks to Domino Designer Help and the new classes available, this is pretty straightforward in Java or Lotusscript in Notes 6.x.</p>
+
+<p>But we use R5. What a palaver! There are so many ways to slice and dice XML-parsing that I went down a number of (X)paths before opting for <code>org.w3c.dom.Document</code> and <code>org.xml.sax.Parser</code> objects. One source I found particularly useful was the <a href="http://www.javaalmanac.com/" title="Java Almanac">companion site</a> to <a href="http://www.amazon.co.uk/exec/obidos/ASIN/0201752808/benpoolecom-21">The Java Developers Almanac</a> book. The almanac site is great: loads of wee snippets just to get you started.</p>
+
+<p>Incidentally, it looks like the files I&#8217;ll be parsing soon are going to be <strong>huge</strong>, so I guess I&#8217;d better keep an eye out for memory leaks. If you&#8217;re in the same boat, check out <a href="http://www.e-md.co.za/web/colin.nsf/plink/040418-2328" title="More Java oddities">Colin&#8217;s recent post</a> in addition to Julian&#8217;s excellent notes on <code>recycle()</code> and the like &#8212; <a href="http://www.nsftools.com/blog/blog-02-2004.htm#02-20-04">More Thoughts About recycle()</a>&#8212; both could be life-savers!</p>

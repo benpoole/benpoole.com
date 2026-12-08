@@ -1,0 +1,19 @@
+---
+title: "Elmer Fudd"
+timestamp: 2002-11-19T08:19:12+00:00
+tags: Technology
+category: "Fun"
+---
+<p>How is it that <a href="http://www.google.com/intl/xx-elmer/">this link</a> passed me by until today? Hmmm... Via <a href="http://www.readinged.com/">ReadingEd.com</a>.</p>
+
+<p>Bugger me, this <abbr title="Resource Description Framework Site Summary">RSS</abbr> lark is pernickety... I want it to take the full content of my 'blog in the <code>&lt;description&gt;</code> tag, and just the "abstract" field content for articles... but what a palaver. Malformed <abbr title="eXtensible Markup Language">XML</abbr> all over the place trying to sure no rogue tags got in there. Originally, I simply had my RSS view do this to any HTML content it came across (excuse the spaces. I don't want the HTML parsing to screw it up, but you get the idea!):</p>
+
+<p><code><pre>
+strTo := "&quot;" : " &gt;" : " &lt;" : " &apos;" : "  &amp; ";<br/>
+strFrom := "\"" : ">" : "<" : "'" : "&";<br/>
+@ReplaceSubstring(FIELD_NAME; strFrom; strTo);
+</pre></code></p>
+
+<p>... where <code>FIELD_NAME</code> was the content field I was a-twiddling with. But oh no, it wasn't having any of that...Every now and again, a blog with a perfectly OK URL in it would freak the whole thing out. Solution?</p>
+
+<p>Shove it all in a <code>CDATA</code> island. I wonder if that's allowed?</p>

@@ -1,0 +1,15 @@
+---
+title: "Domino web forms"
+timestamp: 2003-11-12T21:36:38+00:00
+tags: 
+category: "Notes and Domino"
+---
+<p>Chris Toohey has posted <a href="http://www.dominoguru.com/dominoguru/home.nsf/weblogs/95252268F0DA2EC185256DDC00186A2B" title="Domino Web Forms... can they be W3C compliant?!?!?!">about iffy Domino-generated <abbr title="HyperText Markup Language">HTML</abbr> forms</a>:</p>
+
+<blockquote cite="http://www.dominoguru.com/dominoguru/home.nsf/0/95252268F0DA2EC185256DDC00186A2B">Basically, I&#8217;m sick and tired of having Domino do the markup for me. I&#8217;ve been able to change this everywhere except for the forms. If you want to submit content via the web, you&#8217;re sorta stuck...</blockquote>
+
+<p>Not sure if I&#8217;m understanding you correctly Chris, but you <em>can</em> do your own forms, no problem! For example, this very site uses home-grown forms, and the hack is pretty simple: before embarking on the pass-thru HTML for your form, close off the default Domino-generated one.</p>
+
+<p>That&#8217;s it.</p>
+
+<p>Gotchas? Well, you need to bear in mind that <code>document.forms[0]</code> is already used up.</p>

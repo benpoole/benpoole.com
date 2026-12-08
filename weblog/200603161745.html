@@ -1,0 +1,18 @@
+---
+title: "Show ’n’ tell IV: looking up rich text"
+timestamp: 2006-03-16T17:45:13+00:00
+tags: 
+category: "Notes and Domino"
+---
+<p><img src="/img/showandtelllogo.jpg" height="151" width="174" style="border: 0; padding-right: 0.5em;" align="left" alt="Show-n-tell Thursday logo" title="Show-n-tell Thursday logo" />Rich text and <code>@DbLookup</code>. Incompatible with each other? Not so.</p>
+
+<p>This tip is ancient: Notes old-timers will know it. However, I&#8217;m often surprised at how few people have come across it, so seeing as I used it again very recently (the forthcoming new version of <a href="http://openntf.org/projects/pmt.nsf/projectlookup/dominowiki">DominoWiki</a> of course!), I figured I would present it here for your delectation and delight.</p>
+
+<p>Accepted wisdom has it that <code>@DbLookup</code> and <code>@DbColumn</code> can&#8217;t make use of rich text fields. But they can. All you need do is write some formula in the normal way, ensuring that the field in question is not referenced in the look-up view directly (i.e. in a column&#8212;but then why would you be doing that anyway? <a href="/bp.nsf/articles/"tip003displaygraphicsinviews" title="Oh yes they can! Tip #3: displaying graphics in Notes client views">Ordinarily views can&#8217;t present non-summary data</a>). Here&#8217;s an example. I have a configuration document that contains a rich text field. This field is called <samp>Header</samp> and has a custom mail header in it&#8212;embedded graphics and what-have-you. My application makes use of the Personal Stationery form to send out custom mails. This form also has a field in it called <samp>Header</samp>. So why not define some formula in its <samp>Default Value</samp> event to pull through that centrally-defined email header:</p>
+
+<pre>	lu := @DbLookup("Notes" : "Cache"; ""; "vwConfig"; "frmConfig"; "Header");
+	@If(@IsError(lu) | lu=""; ""; lu)</pre>
+
+<p>Simple! Note the look-up view and key values used above, with the field being the piece we want. Obviously you will need to tailor this. Also, apologies for the R5-style error-trapping around the look-up: old habits die hard!</p>
+
+<p><strong>A final word of caution</strong>. Look-up formulae have a limit (around 64Kb). If you decide to feed through a lot of rich text&#8212;very easily done, especially if you&#8217;re dealing with imported graphics&#8212;expect the solution to break as you hit that limit.</p>

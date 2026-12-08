@@ -1,0 +1,29 @@
+---
+title: "The future & J2EE"
+timestamp: 2003-11-23T22:58:06+00:00
+tags: Notes and Domino
+category: "Java"
+---
+<p>There&#8217;s been plenty written about the future of Notes: Workplace, Websphere, J2EE being the way forward, etc., etc., etc. I&#8217;m not as curmudgeonly as <a href="http://www.thenorth.com/apblog2.nsf/0/4722FBE66AB669C085256D93001A7E53" title="Andrew Pollack: What's wrong with Java - taken from an earlier post">others</a> on the subject of Java (just kidding Andrew, I know you like it really), but it&#8217;s by no means the perfect language (you&#8217;re a fool if you think you can find such a thing). I follow a pragmatic school of thought that says find something, learn it, and make it work for you. That&#8217;s not to say I don&#8217;t have the odd <a href="/bp.nsf/articles/"youmedominojsp" title="You, me, Domino and JSP">whinge</a> along the way, but of course J2EE != Java, and the former is a nasty beast at times.</p>
+
+<p>From the general furore surrounding J2EE &#8212; particularly in Domino circles &#8212; it&#8217;s refreshing to read Charles Miller&#8217;s take on <a href="http://fishbowl.pastiche.org/2003/11/24/jar_file_hell" title="JAR file hell">one particular aspect of the platform that drives him nuts</a>:</p>
+
+<blockquote cite="http://fishbowl.pastiche.org/2003/11/24/jar_file_hell">It seems it&#8217;s impossible, these days, to write a decent-sized Java application without becoming reliant on fifty different library Jar files... On one hand, this is great. It&#8217;s great that Java has such a vibrant culture... It also makes for frustratingly fragile applications."</blockquote>
+
+<p>For many Domino developers starting out with Java, I think it&#8217;s amazingly difficult to build something rock-solid. We come from a world of <abbr title="Rapid Application Development">RAD</abbr>, which is remarkably forgiving, even if we don&#8217;t always think so. As a <a href="http://www-10.lotus.com/ldd/nd6forum.nsf/0/082071D6470FAF2185256DE20071F6F7">recent poster on the LDD</a> said, &#8220;<quote>Does x = x+1 have to be this hard in Java?</quote>&#8221;</p>
+
+<p>Returning to Charles&#8217; point, what to do? J2EE isn&#8217;t going away, and the current state of play so admirably encapsulated by his post is here to stay too.</p>
+
+<p>So here&#8217;s my outlandish notion, as an arrogant newcomer full of piss and vinegar:</p>
+
+<p>Code re-use is all well and good... it&#8217;s a definite plus-point for <abbr title="Object Oriented Programming">OOP</abbr>, and I&#8217;ve spouted about it most fulsomely in an as yet-to-be-published &#8212; possibly never &#8212; article for <a href="http://www.e-promag.com/">e-Pro Magazine</a>.</p>
+
+<p>I believe in the concept passionately, yet it&#8217;s really one particular element of code re-use that I like to focus upon: take an <strong>idea</strong>, be it a single routine or whole application construct, and code it as elegantly and as (reasonably) loosely as possible. Whether you use someone else&#8217;s library or roll yer own is largely irrelevant, just so long as the application &#8212; and your approach to it as a coder &#8212; are not compromised unreasonably.</p>
+
+<p>If your approach is to take one or two lovely ideas expressed well in an otherwise cumbersome open-source JAR file, then do it. Take the code, and bend it to your own nefarious will. If you&#8217;ve read about a nice-sounding pattern in a book, code to it.</p>
+
+<p>Sure, you could scour the &#8217;net for Yet Another Library to import, but I would argue that for 90% of these occasions, by the time you&#8217;ve found some code, tweaked the source formatting to your liking (be honest, you do this don&#8217;t you? Please say you do...), re-named some variables and removed some of the irrelevant stuff, you may as well have started from scratch with something of your own (OK, p&#8217;raps nicking a few ideas on the way).</p>
+
+<p>What think ye? Am I evil beyond all hope of salvation? Or just a silly arse?</p>
+
+<p><em>Update:</em> Doh! Doing some surfing today, and what do I find? A good post about JAR file organisation and so forth courtesy of <a href="http://www.spuggy.co.uk/">Richard Spence</a> (<abbr title="Also Known As">AKA</abbr> &#8220;Spuggy&#8221; I believe!) Look for the post entitled <a href="http://www.spuggy.co.uk/2003_11_23_archive.htm#106958388669482980">J2EE: Of packages and script libraries</a> &#8212; <del>his permalinks are broken.</del> Link now works!</p>

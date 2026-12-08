@@ -1,0 +1,17 @@
+---
+title: "The wiki"
+timestamp: 2005-01-16T22:17:47+00:00
+tags: Java
+category: "Notes and Domino"
+---
+<p>As <a href="http://vowe.net/archives/005502.html#comments" title="Comments to vowe.net post, Lotusphere Wiki up and running">many of you know</a>, the wiki has died. I suspect massive memory leaks courtesy of LS2J. Of course, it&#8217;s pretty tricky to troubleshoot issues like this on a server which isn&#8217;t yours! Occasionally a page will load, but usually the rendering fails, and all the user is left with is the subject of the page in question.</p>
+
+<p>I make use of a Web Query Open agent to create a new <samp>WikiPage</samp> object in a custom Lotusscript library. This class does all the heavy lifting, including referencing some ORO regexp code in <a href="htp://www.nsftools.com">Julian&#8217;s</a> excellent script library (see his <a href="http://www.nsftools.com/tips/NotesTips.htm#ls2jexamples">LS2J examples database</a>). This ran happily for three days before dying yesterday afternoon.</p>
+
+<p>My suspicions of a leak are bolstered by the fact that I get this error message when I try to trigger a test agent (this time pure Java) on the server:</p>
+
+<p><samp>HTTP Web Server: Lotus Notes Exception - JVM: Attempt to retrieve Java agent attachments failed.</samp>
+
+<p>I understand that this error can mean that your JVM&#8217;s heap size is trashed, which would make sense. The agent logs that <a href="http://dominodeveloper.net/?PC5JGJFV">Domino Developer Network</a> make available to its users aren&#8217;t showing anything untoward, and debug statements in the code are showing no issues... so there we are. Flummoxing. I&#8217;ve logged a support call, so we shall see.</p>
+
+<p>In the meantime, my apologies to uses of the Lotusphere wiki. Hopefully normal service will resume soon. You can edit your content as much as you like. You just can&#8217;t see it (!)</p>

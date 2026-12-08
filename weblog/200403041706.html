@@ -1,0 +1,28 @@
+---
+title: "Fixing stuff"
+timestamp: 2004-03-04T17:06:43+00:00
+tags: Notes and Domino
+category: "Blogging"
+---
+<p>See, this is why it&#8217;s cool to run a site like this. You post some code, and a second pair of eyes improves it or fixes it!</p>
+
+<p>Big belated thanks go to J&ouml;rg Weske for coming up with a solution to an issue some of you may have already noticed with the Lotusscript version of <a href="/bp.nsf/articles/"imageinfo">ImageInfo</a> on this site. This routine allows you to attach image files to a document, extracting colour depth and image dimension data from that file. I use it in the back-end for this very site, and every now and again noticed that the image dimensions were coming through incorrectly (especially for <abbr title="Portable Network Graphic">PNG</abbr>-format pictures).<p>
+
+<p>Being lazy I didn&#8217;t get around to investigating. However, J&ouml;rg Weske was kind enough to track down the bug in the system and share it with me. Over to J&ouml;rg:</p>
+
+<blockquote>I noticed that the function would not always return the correct height and width for a given image. After quite some time with the debugger, I think I identified the &#8212; admittedly rather obscure &#8212; source for the problem:
+<br/><br/>
+Inside the function <code>getImageProps</code>, when reading the binary image data into the array <var>varBinaryBuffer</var>, you are using the LotusScript function <code>InputB</code>. This function will return the binary data as a <strong>string</strong> which has then to be converted back to <strong>bytes</strong>. This is where the problem lies...</blockquote>
+
+<p>Great debugging from J&ouml;rg! It turns out that the <code>Asc</code> function acting on the <code>InputB</code> data returns the <em>locale-sensitive</em> ASCII character code for the first char in a string. When one feeds the <code>Asc</code> function with characters from <code>InputB</code> they don&#8217;t always correspond to the binary value of the actual file data. J&ouml;rg came up with an idea for a fix (in ND6 anyway) by declaring a new <code>Byte</code> variable and then doing something like this:</p>
+
+<pre><code>  Get #intFile, , readbyte
+  varBinaryBuffer(intIndex) = readbyte</code></pre>
+
+<p>... instead of this:</p>
+
+<pre><code>  varBinaryBuffer(intIndex) = Asc(Inputb(1, intFile))</code></pre>
+
+<p>J&ouml;rg goes on to say &#8220;Note that this assumes the file-pointer is at the start of the file when calling &#8216;Get&#8217; for the first time.&#8221; So, big thanks to my alert reader, and hopefully this will be of use to others out there.</p>
+
+<p><em>Update:</em> actually the solution seems to be even easier: I replaced the call to the <code>Asc</code> function with one to <code>Uni</code> which doesn&#8217;t appear to have the locale issue. Testing so far is coming up trumps. I&#8217;ve updated the code attachment in the article.</p>

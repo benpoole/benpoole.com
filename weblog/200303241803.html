@@ -1,0 +1,24 @@
+---
+title: "Spam and If"
+timestamp: 2003-03-24T18:03:09+00:00
+tags: Programming
+category: "Technology"
+---
+<p>Just saw <a href="http://news.bbc.co.uk/1/hi/uk/2880915.stm">this BBC story</a> about the possibility of spam being canned in two years. Yeah right. Tttthhhhhppppthp.</p>
+
+<p>OK, no more ranting and general obstreperousness. Time to get to some code. Whether it's bad practice to end up in this kind of scenario is a debate for another day, but I came up with a function today that was extremely useful. I had some legacy code with reams of <code>If foo=blah then bar=woo...</code> nonsense in it. Each <code>If</code> statement was taking up around 4 - 5 lines (plenty of <code>Else</code>s too...), and I got bored with it all. It looked plain <em>nasty</em>. This looks much better to my mind:</p>
+
+<p><code>strTmp = doIF(Isempty(doc.Field) ,"Gah!", doc.Field(0))</code></p>
+
+<p>The function is very simple, and like I say, is purely for brevity and ease of reading:</p>
+
+<pre><code>
+Function doIF(intEval As Integer, strThen As String,_
+strElse As String) As String
+   If intEval Then
+      doIF = strThen
+   Else
+      doIF = strElse
+   End If
+End Function
+</code></pre>
