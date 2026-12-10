@@ -130,30 +130,42 @@ em { font-style: italic }
 	font-size: 87%
 }
 
-.post { margin-bottom: 3em }
+.post { margin-bottom: 2.5em }
 
 .post-meta {
 	font-family: var(--header-font);
 	font-weight: 600
 }
+
 .post-meta, .post-meta a:link, .post-meta a:visited { color: var(--meta-text-color) }
 .post-meta a:hover { color: var(--link-color) }
 
-abbr, .rogue { cursor: help; border-bottom: 1px dotted; border-color: var(--color) }
+/* .rogue was for a post... :-D */
+abbr, .rogue { cursor: help; border-bottom: 0.1em dotted; border-color: var(--color) }
 .emphasis { font-weight: 600; font-style: italic }
 
 nav {
 	background-color: var(--nav-bg-color);
 	font-family: var(--header-font);
 	font-weight: 600;
-	padding-top: 1em;
-	padding-bottom: 0.25em;
-	margin-bottom: 0;
+	padding: 1em 0 .25em 0;
+	margin: 0;
 	text-align: center;
 	color: var(--nav-text-color)
 }
-nav a, nav a:link, nav a:visited { color: var(--nav-link-color); text-decoration: none }
-nav a:hover { color: var(--nav-link-hover-color) }
+nav a, nav a:link, nav a:visited,
+.meta-nav a, .meta-nav a:link, .meta-nav a:visited { color: var(--nav-link-color); text-decoration: none }
+nav a:hover, .meta-nav a:hover { color: var(--nav-link-hover-color) }
+
+/* NEW */
+.meta-nav {
+	font-family: var(--header-font);
+	font-weight: 600;
+	margin: 0;
+	padding: 0 0 .25em 0;
+	text-align: center;
+	color: var(--nav-text-color)
+}
 
 footer {
 	background-color: var(--footer-bg-color);

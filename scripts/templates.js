@@ -36,7 +36,7 @@ export function layout(site, { title, description, body, current }) {
   <body>
     <header>
       <span id="linky-loodle"><a href="${e(site.url)}/">${e(site.title)}</a></span>
-      <p id="tagline">Software developer &middot; East Anglia</p>
+      <p id="tagline">Software developer &bull; East Anglia</p>
     </header>
 
     <nav aria-label="Site navigation">
@@ -45,7 +45,7 @@ export function layout(site, { title, description, body, current }) {
 
     <main>
       <div class="inner">
-${body}
+        ${body}
       </div>
     </main>
 
@@ -59,11 +59,11 @@ ${body}
 
 export function postMeta(site, post) {
   const tags = post.tags.length
-    ? ` &middot; ${post.tags.map((t) => `<a href="/weblog/tags/${t.slug}/" rel="tag">${e(t.name)}</a>`).join(', ')}`
+    ? ` &bull; ${post.tags.map((t) => `<a href="/weblog/tags/${t.slug}/" rel="tag">${e(t.name)}</a>`).join(', ')}`
     : '';
   return `<div class="post-meta">
-            <a href="${post.url}"><time datetime="${post.date.toISOString()}">${formatDate(post.date, site.timeZone)}</time></a>
-            &middot; <a href="/weblog/categories/${post.category.slug}/">${e(post.category.name)}</a>${tags}
+            <time datetime="${post.date.toISOString()}">${formatDate(post.date, site.timeZone)}</time>
+            &bull; <a href="/weblog/categories/${post.category.slug}/">${e(post.category.name)}</a>${tags}
           </div>`;
 }
 
@@ -81,9 +81,8 @@ ${post.html}
         </article>`;
 }
 
-const browseLinks = `<p class="post-meta">
-          <a href="/weblog/">All posts</a> &middot; <a href="/weblog/tags/">Tags</a> &middot;
-          <a href="/weblog/categories/">Categories</a> &middot; <a href="/weblog/feed.xml">Feed</a>
+const browseLinks = `<p class="meta-nav">
+          <a href="/weblog/">All posts</a> &bull; <a href="/weblog/tags/">By tag</a> &bull; <a href="/weblog/categories/">By category</a> &bull; <a href="/weblog/feed.xml">Atom feed</a>
         </p>`;
 
 function postList(site, posts) {
@@ -172,8 +171,9 @@ ${entries}
 }
 
 /**
- * Replaces the old single-page weblog.html. Old links look like weblog.html#<anchor>;
- * the fragment never reaches the server, so the mapping has to happen in the browser.
+ * Replaces the old single-page weblog.html. Old links look like
+ * weblog.html#<anchor>; the fragment never reaches the server, so
+ * the mapping has to happen in the browser.
  */
 export function legacyRedirectPage(posts) {
   const map = Object.fromEntries(posts.map((p) => [p.legacyId, p.url]));
