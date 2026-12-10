@@ -1,0 +1,16 @@
+---
+title: "VMWare Fusion tip: drag n drop"
+timestamp: 2016-07-21T17:37:30+01:00
+tags: tips, vmware fusion
+category: Technology
+---
+<p>I have a recurring, not to mention infuriating, issue with Fusion which has existed since I started using the software in those heady beta days (2007?). To wit: drag n drop from the host to the guest OS just stops working for no apparent reason. Occasionally, this extends to copy and paste too. One way to address this is to restart the <abbr title="Virtual Machine">VM</abbr> (bah!) or when it gets really bad, repair the VMWare Tools installation. Nasty.</p>
+
+<p>When the problem happened again today, I decided to dig a little deeper, and found fragments of commands in various web pages / discussion fora. This pair of commands does the trick for me, so I’m posting here in the hope I find them again (this tip is for when using a Windows guest):</p>
+
+<ol>
+<li>Open the Windows command line as an administrator (important that) and issue this to blat VMWare Tools for now: <samp>taskkill /F /IM vmtoolsd.exe</samp></li>
+<li>Now issue this command (doesn’t need to be as an administrator): <samp>"C:\Program Files\VMware\VMware Tools\vmtoolsd.exe" -n vmusr</samp> (you may need to adjust this for your VMWare Tools installation, although that is the default location).</li>
+</ol>
+
+<p>And there you have it: basically a forced restart of the VMWare Tools layer.</p>
