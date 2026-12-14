@@ -62,8 +62,7 @@ export function postMeta(site, post) {
     ? ` &bull; ${post.tags.map((t) => `<a href="/weblog/tags/${t.slug}/" rel="tag">${e(t.name)}</a>`).join(', ')}`
     : '';
   return `<div class="post-meta">
-            <time datetime="${post.date.toISOString()}">${formatDate(post.date, site.timeZone)}</time>
-            &bull; <a href="/weblog/categories/${post.category.slug}/">${e(post.category.name)}</a>${tags}
+            <time datetime="${post.date.toISOString()}">${formatDate(post.date, site.timeZone)}</time>${tags}
           </div>`;
 }
 
