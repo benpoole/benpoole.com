@@ -107,6 +107,25 @@ function groupBy(posts, keysOf) {
   return [...groups.values()].sort((a, b) => a.name.localeCompare(b.name, 'en-GB', { sensitivity: 'base' }));
 }
 
+/** Posts grouped by year in the site's time zone, newest year first (posts stay newest-first). */
+function groupByYear(posts) {
+  const yearOf = new Intl.DateTimeFormat('en-GB', { timeZone: site.timeZone, year: 'numeric' });
+  const years = new Map();
+  for (const post of posts) {
+    const year = yearOf.format(post.date);
+    if (!years.has(year)) years.set(year, { year, posts: [] });
+    years.get(year).posts.push(post);
+  }
+  return [...years.values()];
+}
+
+/** The editable intro for the archive page: archive.html in the project root, minus its leading comment. */
+function loadArchiveIntro() {
+  const file = path.join(root, 'archive.html');
+  if (!fs.existsSync(file)) return '<h1>Archive</h1>';
+  return fs.readFileSync(file, 'utf8').replace(/^\s*<!--[\s\S]*?-->\s*/, '').trim();
+}
+
 function write(relPath, contents) {
   const file = path.join(outDir, relPath);
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -144,6 +163,7 @@ function build() {
   write('weblog/categories/index.html', tpl.groupIndexPage(site, { heading: 'Categories', base: 'categories', groups: categories }));
   for (const group of tags) write(`weblog/tags/${group.slug}/index.html`, tpl.groupPage(site, { heading: 'Tagged', group }));
   for (const group of categories) write(`weblog/categories/${group.slug}/index.html`, tpl.groupPage(site, { heading: 'Category', group }));
+  write('archive.html', tpl.archivePage(site, { intro: loadArchiveIntro(), years: groupByYear(posts) }));
   write('weblog/feed.xml', tpl.atomFeed(site, posts.slice(0, site.feedSize)));
   // The old single-page weblog: send weblog.html#<legacy_id> links to the post's new home.
   write('weblog.html', tpl.legacyRedirectPage(posts.filter((p) => p.legacyId)));

@@ -10,7 +10,7 @@ export default {
   postsDir: 'weblog', // source folder: one *.md or *.html file per post
   outDir: '_site', // build output: the complete site, ready to rsync
 
-  indexFullPosts: 10, // newest N posts shown in full on /weblog/; the rest are listed by title
+  indexFullPosts: 6, // newest N posts shown in full on /weblog/; older ones are on /archive.html
   feedSize: 20, // number of entries in /weblog/feed.xml
 
   // Files and folders from the project root copied verbatim into the build.

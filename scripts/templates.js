@@ -82,7 +82,7 @@ ${post.html}
 }
 
 const browseLinks = `<p class="meta-nav">
-          <a href="/weblog/">All posts</a> &bull; <a href="/weblog/tags/">By tag</a> &bull; <a href="/weblog/categories/">By category</a> &bull; <a href="/weblog/feed.xml">Atom feed</a>
+          <a href="/archive.html">All posts</a> &bull; <a href="/weblog/tags/">By tag</a> &bull; <a href="/weblog/categories/">By category</a> &bull; <a href="/weblog/feed.xml">Atom feed</a>
         </p>`;
 
 function postList(site, posts) {
@@ -109,12 +109,35 @@ export function postPage(site, post, { newer, older }) {
 
 export function indexPage(site, posts) {
   const full = posts.slice(0, site.indexFullPosts);
-  const rest = posts.slice(site.indexFullPosts);
+  const hasOlder = posts.length > full.length;
   const body = `${browseLinks}
 ${full.map((p) => article(site, p, 'h2')).join('\n\n')}
-${rest.length ? `        <h3>Older posts</h3>\n        ${postList(site, rest)}` : ''}
+${hasOlder ? '        <h3><a href="/archive.html">Older posts</a></h3>' : ''}
 ${posts.length ? '' : '        <p>No posts yet.</p>'}`;
   return layout(site, { title: site.weblogTitle, body, current: '/weblog/' });
+}
+
+/**
+ * Every post, grouped by year (newest first). `intro` is the HTML fragment from
+ * archive.html in the project root. Each year heading has id="<year>", so
+ * /archive.html#2014 jumps straight to 2014.
+ */
+export function archivePage(site, { intro, years }) {
+  const jump = years.map((y) => `<a href="#${y.year}">${y.year}</a>`).join(' &bull; ');
+  const sections = years
+    .map(
+      (y) => `        <section class="archive-year">
+          <h2 id="${y.year}"><a href="#${y.year}">${y.year}</a></h2>
+          ${postList(site, y.posts)}
+        </section>`,
+    )
+    .join('\n\n');
+  const body = `${intro}
+        ${years.length ? `<p class="meta-nav archive-jump">${jump}</p>` : '<p>No posts yet.</p>'}
+
+${sections}
+        ${browseLinks}`;
+  return layout(site, { title: 'Archive', body });
 }
 
 /** Index of all tags or all categories. */

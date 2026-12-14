@@ -202,3 +202,8 @@ iframe {
 	img { height: 60%; width: 60% }
 	#linky-loodle { display: block }
 }
+
+/* Archive page: year headings link to themselves (/archive.html#2014) */
+.archive-year h2 a:link, .archive-year h2 a:visited { color: var(--header-color); text-decoration: none }
+.archive-year h2 a:hover { color: var(--link-color) }
+.archive-jump { text-align: left; margin-bottom: 1em }
