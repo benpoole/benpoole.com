@@ -100,7 +100,8 @@ export function postPage(site, post, { newer, older }) {
     newer && `Newer: <a href="${newer.url}">${e(newer.title)}</a>`,
     older && `Older: <a href="${older.url}">${e(older.title)}</a>`,
   ].filter(Boolean);
-  const body = `${article(site, post, 'h1')}
+  const body = `        ${browseLinks}
+${article(site, post, 'h1')}
         ${pager.length ? `<p>${pager.join('<br />\n          ')}</p>` : ''}
         ${browseLinks}`;
   return layout(site, { title: post.title, description: post.description, body });
@@ -131,7 +132,8 @@ export function archivePage(site, { intro, years }) {
         </section>`,
     )
     .join('\n\n');
-  const body = `${intro}
+  const body = `        ${browseLinks}
+${intro}
         ${years.length ? `<p class="meta-nav archive-jump">${jump}</p>` : '<p>No posts yet.</p>'}
 
 ${sections}
@@ -144,7 +146,8 @@ export function groupIndexPage(site, { heading, base, groups }) {
   const items = groups
     .map((g) => `          <li><a href="/weblog/${base}/${g.slug}/">${e(g.name)}</a> (${g.posts.length})</li>`)
     .join('\n');
-  const body = `        <h1>${heading}</h1>
+  const body = `        ${browseLinks}
+        <h1>${heading}</h1>
         <ul>
 ${items}
         </ul>
@@ -154,7 +157,8 @@ ${items}
 
 /** Posts within one tag or category. */
 export function groupPage(site, { heading, group }) {
-  const body = `        <h1>${heading} &#8220;${e(group.name)}&#8221;</h1>
+  const body = `        ${browseLinks}
+        <h1>${heading} &#8220;${e(group.name)}&#8221;</h1>
         ${postList(site, group.posts)}
         ${browseLinks}`;
   return layout(site, { title: `${heading} “${group.name}”`, body });
