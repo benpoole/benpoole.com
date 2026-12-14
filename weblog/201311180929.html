@@ -1,0 +1,22 @@
+---
+title: "The JVM in 9.0.1"
+timestamp: 2013-11-18T09:29:17+01:00
+tags: xml, jvm, xslt, ibm, domino, security
+category: Technology
+---
+<p>With the release of version 9.0.1, IBM have updated the Domino JVM to release 6 SR14. This is important, because SR14 brings some new security requirements with it. You can read the detail in the relevant technote, <cite><a href="https://www-01.ibm.com/support/docview.wss?uid=swg21644918">Security Bulletin: IBM Notes &amp; Domino fixes for multiple vulnerabilities in IBM JRE</a></cite>. When I tried to run some code that uses <a href="https://xmlgraphics.apache.org/fop/">FOP</a> to render a PDF, I felt the impact of this change. Given that XML processing is a pretty  common requirement in Domino Java agents the world over, you may want to do some testing.</p>
+
+<p>Fortunately, for once there are no weird error messages involved. You get something pretty straightforward and “actionable”:</p>
+
+<pre class="prettyprint"><span class="nocode">Use of the extension element '&lt;element&gt;' is not allowed when Java security is 
+enabled. To override this, set the 
+com.ibm.xtq.processor.overrideSecureProcessing property to true. 
+This override only affects XSLT processing.</span></pre>
+
+<p>(Replace <samp>element</samp> with what ever extension your code uses—in my case this is a <a href="https://www.docx4java.org/">docx4j</a> PDF converter).</p>
+
+<p>So, as the error suggests, you need to modify system properties. There are a number of ways you can do this of course, depending on the platform and your organisation’s environment. Me, I tweaked the relevant property directly in the boot-strapping code for my agent:</p>
+
+<pre class="prettyprint"><span class="typ">System</span><span class="pun">.</span><span class="pln">setProperty</span><span class="pun">(</span><span class="str">"com.ibm.xtq.processor.overrideSecureProcessing"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"true"</span><span class="pun">);</span><span class="pln"><br><br></span><span class="com">// Then if you want to review system props, ensure they're set:</span><span class="pln"><br></span><span class="typ">Properties</span><span class="pln"> props </span><span class="pun">=</span><span class="pln"> </span><span class="typ">System</span><span class="pun">.</span><span class="pln">getProperties</span><span class="pun">();</span><span class="pln"><br></span><span class="typ">System</span><span class="pun">.</span><span class="kwd">out</span><span class="pun">.</span><span class="pln">println</span><span class="pun">(</span><span class="str">"System properties now: "</span><span class="pln"> </span><span class="pun">+</span><span class="pln"> props</span><span class="pun">.</span><span class="pln">toString</span><span class="pun">(),</span><span class="pln"> </span><span class="lit">1</span><span class="pun">);</span></pre>
+
+<p>Read more: <a href="https://docs.oracle.com/javase/tutorial/essential/environment/sysprop.html">Java system properties tutorial</a>.</p>
