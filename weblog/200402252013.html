@@ -2,7 +2,7 @@
 title: "Well I never"
 timestamp: 2004-02-25T20:13:39+00:00
 tags: 
-category: "Notes and Domino"
+category: "Technology"
 ---
 <p>During the course of testing <a href="/weblog/200402232136/" title="Ch-ch-ch-changes">the recent site tweaks</a>, I learned something new about the Domino <abbr title="HyperText Transfer Protocol">HTTP</abbr> task &#8212; specifically, how the server renders embedded views on the web. It&#8217;s puzzled me for some time why <a href="http://www.google.com">Google</a> doesn&#8217;t seem to index individual weblog posts on this site (articles and the front page are fine), despite my best efforts with <samp>robots.txt</samp> and <code>meta</code> tags. Well, all is now clear. I swear I wasn&#8217;t aware of this before: if a view is rendered within a <code>$$ViewTemplate</code> form, Domino assumes that you don&#8217;t want the content indexed. In other words, this gets inserted at the top of your <abbr title="HyperText Markup Language">HTML</abbr>:</p>
 

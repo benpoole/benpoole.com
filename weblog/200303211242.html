@@ -2,7 +2,7 @@
 title: "What we take for granted"
 timestamp: 2003-03-21T12:42:39+00:00
 tags: Programming
-category: "Notes and Domino"
+category: "Technology"
 ---
 <p>As Notes developers, I think we sometimes take for granted a lot of the stuff the product offers us. For example, I was coding a Lotusscript agent yesterday in release 5, and my head was so stuck in "Java land" that I started looking at using a custom class or function for "exploding" a string. in other words, the script equivalent of the <code>StringTokenizer</code> Java class. What a doofus! Of course, Notes 6 offers the developer a function for this (<code>StrToken</code>) which I've used before... but then suddenly, after grabbing <a href="http://dev.kanngard.net/Permalinks/ID_20020605130520.html" title="dev.kanngard.net: StringTokenizer class in Lotusscript">Johan's excellent code</a>, I slapped myself upside the head, and did this:</p>
 <pre><code>
