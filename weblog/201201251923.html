@@ -1,0 +1,20 @@
+---
+title: "More on test-able code"
+timestamp: 2012-01-25
+tags: programming, testing, tips, miško hevery
+category: Technology
+---
+<p>Following on from <a href="/weblog/201201170736">my previous post</a>, I stumbled across a most excellent resource, Miško Hevery’s <a href="https://misko.hevery.com/code-reviewers-guide/">Guide: Writing Testable Code</a>. This is detailed, helpful and above all eminently readable—well worth running off and keeping.</p>
+
+<p>Hevery’s document contains a number of tips designed to make code more testable, but really it goes wider than that. Hevery picks out four basic flaws, gives examples of each, how to detect them (“warning signs” if you will), and of course, how to address them.</p>
+
+<p>The four flaws:</p>
+
+<ol>
+<li>“Constructor does real work” (don’t do any more than basic assignment, and certainly don’t do any static “initialisation” method calls)</li>
+<li>“Digging into collaborators” (avoid a deep chain of wrapper objects)</li>
+<li>“Brittle global state &amp; singletons” (globally-accessible elements can / will cause havoc when trying to test and debug)</li>
+<li>“Class does too much” (remember the classic principle of “single responsibility.” Also, spaghetti code is blummen’ hard to test)</li>
+</ol>
+
+<p>Read more… <a href="https://misko.hevery.com/code-reviewers-guide/">Guide: Writing Testable Code</a>.</p>

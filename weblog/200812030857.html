@@ -1,7 +1,7 @@
 ---
 title: "recycle() revisited"
 timestamp: 2008-12-03T08:57:47+00:00
-tags: notes-domino, Programming
+tags: notes-domino, programming
 category: "Technology"
 ---
 <p>You know, this stuff just bears repeating. Again and again and again. If only for my own sanity&hellip;</p> <p>At a client site recently, a few of us were scratching heads with a thorny Domino Java issue a colleague was experiencing. Two separate Java agents, in separate databases (but on the same server) were “clashing” if they both ran at the same time. The issue had never come up in the dev. environment, because <em>of course</em> we only ever had one concurrent agent in the server settings (versus three in production. Oops).</p> <p>Our old friend <samp>Error cleaning up agent threads</samp> came back to haunt us, and we couldn’t figure out why for a while. But the long and short of it was our old friend <code>recycle()</code>, specifically, too much of a good thing.</p> <p><strong>Please remember</strong> that <abbr title="Flying Spaghetti Monster">FSM</abbr> kills a kitten every time Domino developers recycle either the <code>AgentContext</code> or <code>Session</code> objects. It’s just not worth it—and <a href="http://www.nsftools.com/blog/blog-02-2004.htm#02-20-04" title="Julian Robichaux: More Thoughts About recycle()">uncle Julian can tell you why</a> better than me.</p>

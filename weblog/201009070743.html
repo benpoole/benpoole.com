@@ -1,7 +1,7 @@
 ---
 title: "Java dates ’n’ Strings: oh noes"
 timestamp: 2010-09-07T07:43:25+01:00
-tags: Programming
+tags: programming
 category: "Technology"
 ---
 <p>Today’s Java <abbr title="What The Fuck">WTF</abbr>: parsing a two-digit year value from a time-date value expressed as a <code>String</code>. Meh, that’s not brittle or anything&hellip;</p> <pre> String tmp = someDoc.getItemValueString("someDateField");<br/> String arrTmp[] = tmp.split("/");<br/> int year = Integer.parseInt(arrTmp[2]); </pre> <p>That which is seen in one’s <abbr title="Integrated Development Environment">IDE</abbr> cannot be unseen. Don’t do this at home kids.</p>
