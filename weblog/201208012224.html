@@ -1,0 +1,13 @@
+---
+title: "Random code snippet: getting user’s documents / home directory"
+timestamp: 2012-08-01
+tags: programming, snippets, java, code
+category: Technology
+---
+<p>Occasionally I like to throw out random tips without any context or, indeed, much point beyond their inherent usefulness for anyone Googling or Binging. So, whatever, here is the latest:</p>
+
+<p>It is commonly-believed that grabbing the <code>user.dir</code> or <code>user.home</code> system properties in Java is good enough, when it comes to making use of a user’s documents folder. Well, they get you part of the way there (<a href="https://www.java.net/node/654577" title="java.net discussions: current user directory question">although they don’t necessarily mean what you think they mean</a>), but if you want a more resilient bit o’code, this may float your boat (note that this makes use of the <a href="https://en.wikipedia.org/wiki/Swing_(Java)" title="Link to Swing API page on Wikipedia">Swing <abbr title="Application Programming Interface">API</abbr></a>):</p>
+
+<pre class="prettyprint"><span class="kwd">return</span><span class="pln"> javax</span><span class="pun">.</span><span class="pln">swing</span><span class="pun">.</span><span class="pln">filechooser</span><span class="pun">.</span><span class="typ">FileSystemView</span><span class="pln"><br>&nbsp; </span><span class="pun">.</span><span class="pln">getFileSystemView</span><span class="pun">().</span><span class="pln">getDefaultDirectory</span><span class="pun">().</span><span class="pln">getAbsolutePath</span><span class="pun">();</span></pre>
+  
+<p>Less useful on OS X (just returns a reference to the user’s home directory so you may as well just carry on with <code>user.home</code>) but  good for Windows, where it returns a reference to the user’s “My Documents” folder—I think it’s internationalisation-friendly to boot.</p>

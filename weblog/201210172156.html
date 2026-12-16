@@ -1,0 +1,25 @@
+---
+title: "Quick XPage and rich text editor gotcha"
+timestamp: 2012-10-17
+tags: xpages, notes-domino, ckeditor, errors
+category: Technology
+---
+<p>A wee gotcha I encountered this week. Anyone who’s done Domino development is familiar with <abbr title="Uniform Resource Locator">URL</abbr>s that look like this:
+
+</p><pre class="prettyprint"><span class="str">/0/</span><span class="lit">83175A727DC5124200257A9A0025A7EE</span><span class="pun">?</span><span class="typ">EditDocument</span></pre>
+
+<p>of course, these have changed somewhat in vanilla XPages apps, and look something like this:</p>
+
+<pre class="prettyprint"><span class="pun">/</span><span class="pln">page</span><span class="pun">.</span><span class="pln">xsp</span><span class="pun">?</span><span class="pln">action</span><span class="pun">=</span><span class="pln">openDocument</span><span class="pun">&amp;</span><span class="pln">documentId</span><span class="pun">=</span><span class="lit">83175A727DC5124200257A9A0025A7EE</span></pre>
+
+<p>As you are no doubt aware, you can still the use the “original” URL style if you’re XPageifying (technical term) an existing app. For example, my app contains views which generate the old-style URLs, yet its documents now open in spiffy new XPages rather than using their old web forms. This is achieved by making use of a form property which has documents using the relevant form open in a specified Xpage instead.</p>
+
+<p>This is all well and good until it comes to using the in-built CKEditor to render rich text fields—specifically when dealing with image uploads (possibly files too, haven’t tried them). To reproduce the bug, open a document within an XPage with the CKEditor using the old Domino URL format. Then insert an image and save. This will work just fine when creating documents for the first time, but try editing said documents (again, via the old URL format—that’s important!) and inserting more images. The CKEditor image upload controls throw a hissy fit, resulting in server errors similar to this:</p>
+
+<pre class="prettyprint"><span class="pln">HTTP </span><span class="typ">Web</span><span class="pln"> </span><span class="typ">Server</span><span class="pun">:</span><span class="pln"> </span><span class="typ">Unknown</span><span class="pln"> </span><span class="typ">Command</span><span class="pln"> </span><span class="typ">Exception</span><span class="pln"><br></span><span class="pun">[</span><span class="str">/SomeNSF.nsf/</span><span class="lit">0</span><span class="pun">/</span><span class="typ">SomeUNID</span><span class="pun">?</span><span class="pln">$$axtarget</span><span class="pun">=</span><span class="pln">view</span><span class="pun">:</span><span class="pln">_id1</span><span class="pun">:</span><span class="pln">inputRichText1</span><span class="pun">&amp;</span><span class="pln">$$viewid</span><span class="pun">=</span><span class="pln"><br></span><span class="pun">!</span><span class="pln">dap2navke5</span><span class="pun">!&amp;</span><span class="pln">command</span><span class="pun">=</span><span class="typ">QuickUpload</span><span class="pun">&amp;</span><span class="pln">type</span><span class="pun">=</span><span class="typ">Images</span><span class="pun">&amp;</span><span class="typ">CKEditor</span><span class="pun">=</span><span class="pln"><br>view</span><span class="pun">%</span><span class="lit">3A</span><span class="pln">_id1</span><span class="pun">%</span><span class="lit">3AinputRichText1</span><span class="pun">&amp;</span><span class="typ">CKEditorFuncNum</span><span class="pun">=</span><span class="lit">0</span><span class="pun">]</span></pre>
+
+<p>Ugly innit? The tell-tale sign here is the lack of querystring in the generated URL, hence the error. If you edit the same document via the xsp URL route, no problems at all.</p>
+
+<p>I would contend that this is a bug given that Domino URLs are a supported feature of the server, but have no idea where it sits in terms of priority—or indeed whether IBM know about it at all, so be warned!</p>
+
+<p>(My thanks to <a href="https://mattwhite.me/">Matt</a> for his invaluable assistance earlier today).</p>

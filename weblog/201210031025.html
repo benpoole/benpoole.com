@@ -1,0 +1,37 @@
+---
+title: "Bring my Apache back!"
+timestamp: 2012-10-03
+tags: macos, apache, configuration, tips, mountain lion
+
+category: Technology
+---
+<p>Last night, whilst demo-ing some older sites I developed, I realised that something had changed on the ole’ Mac—I could no longer preview content in my ~/Sites directory using OS X’s in-built Apache 2 server. Furthermore, the web sharing preference&hellip; he gone!</p>
+
+<p>Never fear, Apache and OS X web sharing are still there: you just need to re-enable it all (gah!) So, here’s how to do it. First of all, fire up the trusty Terminal, and issue this command (replacing “&lt;USER&gt;” with your username, obvs):</p>
+
+<pre class="prettyprint">vi /etc/apache2/users/&lt;USER&gt;.conf</pre>
+
+<p>A new file will open, and after putting the file into “insert” mode (<samp>i</samp> in vi), paste in the following (again, replacing “USER” with the necessary):</p>
+
+<pre class="prettyprint">&lt;Directory "/Users/USER/Sites/"&gt;
+  Options Indexes Multiviews
+  AllowOverride AuthConfig Limit
+  Order allow,deny
+  Allow from all
+&lt;/Directory&gt;</pre>
+
+<p>Save and exit (<samp>esc</samp>, then <samp>:wq</samp> in vi) and start up Apache:</p>
+
+<pre class="prettyprint">sudo apachectl start</pre>
+
+<p>Note that this will only start up Apache for the current session. If you want it to run persistently, modify the relevant daemon setting like so:</p>
+
+<pre class="prettyprint">sudo defaults write /System/Library/LaunchDaemons/org.apache.httpd Disabled -bool false</pre>
+
+<p>Once Apache is up and running, you should now be able to hit web pages in the usual way, e.g. <samp>http://localhost/~USERNAME/somesite/index.html</samp>.</p>
+
+<p>If you’re still hitting problems (for example, I was getting 403 errors), these are probably permissions-related, and you need to alter permissions on the newly-created conf file from the step above (remember “USER”!):</p>
+
+<pre class="prettyprint">  sudo chown root:wheel /etc/apache2/users/USER.conf
+  sudo chmod 644 /etc/apache2/users/USER.conf
+</pre>
