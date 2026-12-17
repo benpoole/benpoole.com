@@ -184,7 +184,7 @@ ${p.tags.map((t) => `    <category term="${x(t.name)}" />`).join('\n')}
 
   return `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>${x(site.title)} — ${x(site.weblogTitle)}</title>
+  <title>${x(site.title)}: ${x(site.weblogTitle)}</title>
   <subtitle>${x(site.description)}</subtitle>
   <link href="${abs('/weblog/feed.xml')}" rel="self" type="application/atom+xml" />
   <link href="${abs('/weblog/')}" rel="alternate" type="text/html" />
