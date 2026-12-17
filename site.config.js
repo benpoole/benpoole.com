@@ -2,7 +2,7 @@
 export default {
   title: 'Ben Poole',
   weblogTitle: 'wunderkammer',
-  description: 'Ben Poole, a UK-based IT wrangler.',
+  description: 'The website for Ben Poole, a UK-based IT wrangler, and director of the application and migration consultancy, LDC Via Ltd.',
   url: 'https://benpoole.com', // no trailing slash; used for absolute links in the feed
   author: 'Ben Poole',
   timeZone: 'Europe/London', // used when displaying post dates

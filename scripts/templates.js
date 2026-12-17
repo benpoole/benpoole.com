@@ -2,13 +2,13 @@
 import { escapeHtml as e, escapeXml as x, formatDate } from './util.js';
 
 export function layout(site, { title, description, body, current }) {
-  const pageTitle = title ? `${title} — ${site.title}` : site.title;
+  const pageTitle = title ? `${site.title}: ${title}` : site.title;
   const nav = [
     ['/', 'Home'],
     ['/weblog/', 'Ramblings'],
     ['https://www.linkedin.com/in/benedict-poole', 'LinkedIn'],
     ['https://ldcvia.com/', 'LDC Via'],
-    ['https://github.com/benpoole/', 'Github'],
+    ['https://github.com/benpoole/', 'GitHub'],
   ]
     .map(([href, label]) => (href === current ? label : `<a href="${href}">${label}</a>`))
     .join(' &bull;\n      ');
@@ -81,7 +81,7 @@ ${post.html}
 }
 
 const browseLinks = `<p class="meta-nav">
-          <a href="/archive.html">All posts</a> &bull; <a href="/weblog/tags/">By tag</a> &bull; <a href="/weblog/categories/">By category</a> &bull; <a href="/weblog/feed.xml">Atom feed</a>
+          <a href="/archive.html">All posts</a> &bull; <a href="/weblog/tags/">By tag</a> &bull; <a href="/weblog/categories/">By category</a> &bull; <a href="/weblog/feed.xml">Feed</a>
         </p>`;
 
 function postList(site, posts) {
