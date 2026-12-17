@@ -26,14 +26,14 @@ Posts migrated from the old single-page `weblog.html` also carry `legacy_id: <ol
 | --- | --- |
 | `npm run build` | Build the working tree into `_site/` |
 | `npm run serve` | Build, then preview at http://localhost:8080/weblog/ |
-| `npm run deploy` | Build the **last commit** and rsync it to `DEPLOY_TARGET` |
-| `npm run hooks:install` | Deploy automatically after every commit on `main` |
+| `npm run new -- "Title"` | Create a new post file |
 
-Deploy settings live in `.deploy.env` (git-ignored):
+## Publishing
 
-```sh
-DEPLOY_TARGET="user@host:/path/to/webroot/"
-RSYNC_FLAGS=""   # e.g. "--delete" to remove files no longer in the build
-```
+The site is hosted on GitHub Pages. Every push to `main` runs `.github/workflows/pages.yml`, which builds the site from scratch and publishes `_site/`. Commits you haven't pushed are never published. You can also start a deploy by hand from the repo's **Actions** tab ("Deploy to GitHub Pages" → *Run workflow*).
+
+One-off setup on GitHub: **Settings → Pages → Source: GitHub Actions**, and set the custom domain (`benpoole.com`) on the same page. Links in the templates are root-relative (`/style.css`), so the site must be served from a domain root, not from a `github.io/<repo>/` subpath.
+
+## Configuration
 
 Site-wide settings (title, URL, which root files are copied) are in `site.config.js`; page markup is in `scripts/templates.js`.

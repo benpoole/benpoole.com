@@ -1,0 +1,85 @@
+---
+title: "More local Web SQL"
+timestamp: 2011-06-30
+tags: websql, html5, javascript
+category: Technology 
+---
+
+<p><a href="/weblog/201106222227" title="Off-line web apps: local Web SQL &amp; Javascript">In my last post on this topic</a>, we looked at how one might use Web SQL in a local web application, and I supplied some code which initialised a local database and pulled data from its lone table. All well and good, but what about the realities of using this data? Specifically, let us look at how one re-loads, edits and saves the data.</p>
+
+<p>“Eh?” I hear you ask. “Surely you just load up data in the normal way, and then, um, well put it somewhere…” <i>(reader tails off quietly, and there is a momentary embarrassed silence).</i> Yes, in my last post the provided code shows how to do a basic save and bulk load from the fabled <samp>winkles</samp> table, I grant you, but that in and of itself isn’t that much use. Sure, you can iterate query results and present them in a page, but what about <strong>editing</strong> said data? This is where the fun starts. You’re running a local web app remember: no web server, no box to which you may post forms for processing! But that won’t stop us, dear me no! I will show you how you can save a form within a web page to your database table, and then how you can load that data back into the same web page for editing and more saving. No server tricks! Splendid.</p>
+
+<p>First up, grab a shiny new Javascript source file from a new gist I created here: <a href="https://gist.github.com/1057251">Web SQL javascript</a> (it’s the JS we used <a href="/weblog/201106222227" title="Off-line web apps: local Web SQL &amp; Javascript">in my previous post</a>, broken out into its own source file, with some added goodies). The gist tells you what to call the file. Then, in the same directory, create a new HTML page and whack the following mark-up into it. It’s a simple HTML5 page, with a wee bit of Javascript injection, a tiny form, and that’s about it (<strong>note</strong>: as with my other examples, this page requires <a href="https://jquery.com/">jQuery</a> in addition to the supplied Javascript).</p>
+
+<pre class="prettyprint">&lt;!DOCTYPE HTML&gt;
+&lt;html&gt;
+ &lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;title&gt;Winkles! Form a line!&lt;/title&gt;
+ 
+  &lt;style type="text/css"&gt;
+   body {font-family: Helvetica, sans-serif; font-size: 100%; line-height: 1.4em}
+   input, button {width: 25em; font-size: 100%; padding: .25em}
+   label {display: block; margin-top: 1em}
+  &lt;/style&gt;
+ 
+  &lt;script type="text/javascript" src="jquery.js"&gt;&lt;/script&gt;
+  &lt;script type="text/javascript" src="winkling.js"&gt;&lt;/script&gt;
+  
+  &lt;script type="text/javascript"&gt;
+  $(function(){
+   var form = $("#winkle-form");
+   form.submit(function(event){
+    event.preventDefault();
+    var values = form.serializeJSON();
+    saveWinkle(values, function(){
+     alert($('#winklename').val() + "'s data has been saved, thanks.");
+     location.reload(true);
+    })
+   });
+
+   loadWinkles("", updatePageWithLinks);
+   $('#clear-btn').click(function(){resetWinkle();});
+  });
+  &lt;/script&gt;
+ &lt;/head&gt;
+
+ &lt;body&gt;
+  &lt;h1&gt;Winkles! Form a line!&lt;/h1&gt;
+  &lt;p&gt;Here’s where you enter some winkle-related data. And it gets saved. And you can load stuff too.&lt;/p&gt;
+  
+  &lt;form id="winkle-form" action="" method="POST"&gt;
+   &lt;label for="winklename"&gt;Your winkle’s name&lt;/label&gt;
+   &lt;input name="winklename" id="winklename" placeholder="Winkle's full name, e.g. 'Pansy Trueshell'"/&gt;
+   &lt;label for="location"&gt;Your winkle’s location&lt;/label&gt;
+   &lt;input name="location" id="location" placeholder="Type in a location here, e.g. 'Ayrshire'" /&gt;
+   &lt;input type="hidden" name="id" id="id" /&gt;
+   &lt;p&gt;&lt;input type="submit" value="Save Winkle" /&gt;&lt;input type="button" id="clear-btn" value="Clear form" /&gt;&lt;/p&gt;
+  &lt;/form&gt;
+  
+  &lt;h2&gt;Previously-saved winkles&lt;/h2&gt;
+  &lt;p&gt;Tap or click on a link below to load that winkle’s data into the form above:&lt;/p&gt;
+  &lt;ul id="winkle-list"&gt;&lt;/ul&gt;
+ &lt;/body&gt;
+&lt;/html&gt;</pre>
+
+<p>All done. Now for some testing in your browser! As with my previous local SQL example, there are a couple of gotchas to bear in mind when previewing this stuff locally:</p>
+
+<ol>
+<li>Don’t preview with the <code>file://</code> protocol, you will hit strange security exceptions in your browser. Use a proper web server, something that can serve up as <code>http://</code>. (I use OS X, so I preview in the bundled local Apache 2 installation, which is handy).</li>
+
+<li>I have only tested this code in Chrome and Safari. It <em>should</em> work in Opera, but I make no warranties for it working anywhere (and it most certainly will <strong>not</strong> run in Internet Explorer <span class="smiley wink">;-)</span>).</li>
+<li>There’s no validation: it is entirely possible for you to save empty winkle data (shocker).</li>
+</ol>
+
+<p>Let’s look at the code in this web page. First, we override the form’s default <code>onSubmit</code> action so that it doesn’t actually try to <code>POST</code> anywhere, it just triggers <code>saveWinkle()</code>, a function which grabs all the data in the form (yes, all two fields of it. Well, OK, all <em>three</em> fields, what with the hidden one), saves it to the <samp>winkles</samp> table, and then kicks off a callback function (a grand term for a simple <code>alert</code> call, I think you will agree). Easy-peasy.</p>
+
+<p>Where things get a little more interesting is with the other bits of Javascript you see triggered when the page is ready. The first function, <code>loadWinkles()</code> comprises some Web SQL Javascript which <code>SELECT</code>s every winkle in the table, and then passes the <code>SQLResultSet</code> over to a callback, <code>updatePageWithLinks</code>. That function iterates the resultset, and writes the data out to the bottom of the web page (the <code>winkle-list</code> unordered list to be precise). Now, this code is all familiar from my previous post. Where things diverge is in what that function writes out: it’s not plain text as before, it’s a list of <em>links</em>.</p>
+
+<p>(Oh yes, I also add a <code>click</code> event to a form reset button, but that’s not very interesting, so I shan’t talk about it).</p>
+
+<p>If you take a look at <code>updatePageWithLinks</code> in the Javascript source provided, you will see that the links are written out to the page with reference to a new function, <code>loadMe</code>. This takes a single parameter, which is the relevant winkle’s database record “id”, so that <code>loadMe</code> knows which winkle’s details to load up.</p>
+
+<p><code>loadMe</code>, surprise surprise, is callback-mungous, like a lot of the other code here. First, it triggers a routine to perform the <code>SELECT</code> and pull back the relevant record. Then this SQL result is passed over to a small function called <code>loadFormWithData</code>… and you can guess what that does.</p>
+
+<p>There you have it. Loading and saving data to and from a web page, no server required. Now, I grant you, this form injection stuff all seems a bit fiddly. Why not use querystring parameters and the like to pass round the record ID required? Well, that’s where you hit one of the limitations of local web applications: as soon as you start involving things like href hashes, or querystrings, your web client will assume a server is involved. And if you’re running off-line (remember how <a href="/weblog/201106151740" title="Offline web apps: the cache (serious this time)">this series of posts started!</a>), that’s a no-no, and your browser will forget all about appcaches and the like, and will attempt to contact the (potentially unreachable) server. Doh!</p>

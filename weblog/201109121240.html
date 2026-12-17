@@ -1,0 +1,29 @@
+---
+title: "Netgear ReadyNAS & OS X: fixing printing"
+timestamp: 2011-09-12
+tags: readynas, cups, maco, netgear, tips
+category: Technology
+---
+<p>I’ve used my trusty <a href="https://www.readynas.com/?cat=4">Netgear ReadyNAS</a> for several years now, it’s super. When OS X Lion came out, Apple twiddled with <abbr title="Apple Filing Protocol">AFP</abbr> in the network stack, which meant that using many <abbr title="Network Attached Storage">NAS</abbr> implementations (Netgear’s included) as <a href="https://en.wikipedia.org/wiki/Time_Machine_(Mac_OS)" title="Link to Wikipedia page on Apple’s Time Machine utility">Time Machine</a> targets no longer worked.</p>
+
+<p>To their credit, Netgear had beta firmware releases out in no time, which addressed this issue. However, one side effect seemed to be that for those of us who also use the ReadyNAS as a print server (it’s a Linux box basically, so you get <a href="https://www.cups.org/">CUPS</a> for free), printing was b0rked. Bonjour detection of the printer was still OK, one could send print jobs to it, but something went awry along the way and OS X reported <samp>Unable to get printer status</samp>. Hmm.</p>
+
+<p>A very helpful chap by the name of <a href="https://www.christianfries.com/">Dr. Christian Fries</a> posted some steps on the official ReadyNAS forums to address this printing issue. I can report that whilst this tip did not work for me with the beta firmware releases, bizarrely it does now that the firmware is production-ready (I’m using the newly-released 4.1.8 for my SPARC-based NV+).</p>
+
+<p>Here I reproduce Dr. Fries’ tip with some notes of my own, and I’ve also added a screenshot of the end result in CUPS (this is all assuming you’re on OS X <abbr title="By The Way">BTW</abbr>!)</p>
+
+<ol>
+<li>Set up the printer as you would normally (it should just appear when you add a printer in system preferences (assuming you advertise ReadyNAS print queues over Bonjour). My device is a Canon PIXMA iP4500. It comes with reasonable drivers, but they won’t work if you use the printer on the network via a NAS. Instead, once you’ve opted to add your printer, choose the drop-down option to “Select Printer Software…” thus: <img class="feature-image" src="/img/gutenprint.png" width="738" height="554" alt="Adding my PIXMA iP4500 printer in OS X, using the Gutenburg drivers" style="display: block; margin: 1em 0 1em 0">… and then select the relevant Gutenberg driver for your printer (they cover pretty much everything out there). You should have Gutenberg drivers installed already, but you can always grab the latest versions at the <a href="https://gimp-print.sourceforge.net/">Gutenberg site</a>.</li>
+<li>Open <a href="https://127.0.0.1:631/">http://127.0.0.1:631</a> in your web browser. This is the CUPS page, the printing subsystem of OS X (you may need to alter the IP address or host, depending on your set-up).</li>
+<li>Select “Administration” and then “Manage Printers”. Select the non-functioning ReadyNAS print queue.</li>
+<li>Now choose “Modify Printer” from the “Administration” drop-down that appears below the print queue name.</li>
+<li>On the resulting screen, look for the heading “Other Network Printers” and click the “Windows printer via spoolss” radio button. Click “Continue” and you should then see a screen requesting a connection string…</li>
+<li>… this connection string should be in this format: <samp>smb://YOUR_NAS/YOUR_QUEUE</samp>, where <samp>YOUR_NAS</samp> is either the host name or private IP address of your ReadyNAS as it appears in the Finder (e.g. <samp>readynas.local</samp> or <samp>192.168.1.1</samp>) and <samp>YOUR_QUEUE</samp> is the name of your printer as it appears in the ReadyNAS FrontView screen (note that you don’t need to include port numbers or extra bits like <samp>IPP</samp> as you might expect; just use the path as expressed here).</li>
+<li>Done!</li>
+</ol>
+
+<p>OK, so this is how my printer looks in CUPS (where <samp>iP4500_serie</samp> is the name of the queue in FrontView):</p>
+
+<p><img class="feature-image" src="/img/printer.png" width="968" height="289" alt="My CUPS screen showing ReadyNAS print queue"></p>
+
+<p>Read the original post - <a href="https://www.readynas.com/forum/viewtopic.php?f=17&amp;t=55225&amp;p=320842#p319716">ReadyNAS forums: Re: Problems printing with 4.1.18</a></p>

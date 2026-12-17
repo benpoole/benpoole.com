@@ -1,0 +1,21 @@
+---
+title: "On Karl-Henry’s frustrations…"
+timestamp: 2011-03-31
+tags: dde, lotusscript, bugs, shared actions, compiler, notes-domino
+category: Technology
+---
+<p>In a weird synchronicity, Karl-Henry Martinsson <a href="https://www.bleedyellow.com/blogs/texasswede/entry/domino_designer_frustrations" title="Link to Karl-Henry Martinsson, “Domino Designer Frustrations”">has just posted about some frustrations</a> he’s been having with Domino Designer (I haven’t added the “Eclipse” bit to the end of “Domino Designer” because (a) I know <a href="https://www.mvgirl.net/">Maureen</a> doesn’t like it <span class="smiley smile">:-)</span>, and (b) because <strong>this issue affects Designer 7 too</strong>). So how does one get to this sad state of affairs?</p>
+
+<p>The dutiful developer performs a “compile all” in their database, and is shocked to see a whole load of <samp>Lotusscript Error - Syntax Error</samp> reports in the compiler window. Whilst the compiler is probably pointing to a load of forms in one’s app (yeah, that’s helpful), <strong>the issue is actually with the shared action design element</strong>. You know, that bastard anomaly of a design note in Designer, whereby things that look like multiple design elements (shared action buttons)… aren’t (I hates it so I does, hates the shared actions element. Can you tell?)</p>
+
+<p>I encountered this very issue earlier this week in a Notes client application I was performing some maintenance on, and it took me a while to track down. The offending action scripts were referencing some files that must have been stored on the previous developer’s machine, and Designer was not happy at all. As I found to my cost, <code>Option Declare</code> will not fix this issue. Nor will editing and re-saving the offending elements. One has no choice but to go through the code, find the errors and resolve them. The compiler gives little, if any, assistance at this stage.</p>
+
+<p>My solution—which to my mind makes for far better coding practice anyway—is to rip out all the Lotusscript from such shared actions, and stick these routines in a separate library. You then reference these routines from the shared action buttons, and we never talk of this again. Moving the code solves a few things in one fell swoop:</p>
+
+<ol>
+<li>Shared actions are all stored in one note in the <abbr title="Notes Storage Facility">NSF</abbr>. If this note corrupts (and they do), you lose all that code</li>
+<li>Storing all significant Lotusscript in one part of the application design (i.e. in script libraries) makes far more sense from a maintenance point of view</li>
+<li>When editing Lotusscript in a script library, the compiler behaves itself and tells you about any problems. In shared actions, you’ll be lucky</li>
+</ol>
+
+<p>So what do you know. 2011, and I’m still doing the odd Lotusscript tip… <span class="smiley wink">;-)</span></p>

@@ -1,0 +1,97 @@
+---
+title: "Starting with Ruby - part 4"
+timestamp: 2011-04-06
+tags: ruby, programming, ruby on rails, tutorial
+category: Technology
+---
+<p>Hurrying on from <a href="/weblog/ruby03">part 3</a>, let’s wrap up the basics of a Ruby class and get to testing!</p>
+
+<p>You will recall that in defining the <code>BlogPost</code> class, we used a funky accessor generator, so let’s look at accessors in a little more detail. First, here’s how we define getters and setters the old-fashioned way:</p>
+
+<pre class="prettyprint"># A getter
+def title
+  @title
+end
+
+# A setter
+def title= new_title  # Note spacing, it's important
+  @title = new_title
+end</pre>
+
+<p>… all well and good, but we like shortcuts. Instead of defining a getter for all your attributes, simply add the <code>attr_reader</code> shortcut to your class, with pointers to the attributes you want to be able to read. You can either type out an accessor shortcut for each attribute on separate lines (as we do in the <samp>post.rb</samp> file provided in part 3), or you can combine them all into one directive (separated with commas). For example, here’s how to make title, status and creation date all readable in your <code>BlogPost</code> class—no more boilerplate methods required!</p>
+
+<pre class="prettyprint">attr_reader :title, :status, :created</pre>
+
+<p>OK, but what about <em>writing</em> to one or more of these attributes? Well, in that case you could use the <code>attr_writer</code> shortcut. However, in all likelihood, if you’re writing, you’re probably reading too, so go the whole hog with <code>attr_accessor</code>, which as one might expect, does both.</p>
+
+<h4>Accessing data</h4>
+<p>The class is good to go; so how do we actually use these accessors from other bits of Ruby code? Well, let’s take <code>BlogPost</code> as our starting point and create a Ruby program that works with it. First, ignore any changes you may have made to the class per the accessor code above, and revert to the “vanilla” code provided in <a href="/weblog/ruby03">part 3</a> (also attached to this post for convenience). Now, in the same directory as your <samp>post.rb</samp> file, create a new Ruby file in your text editor of choice. The first thing this new program needs to know is what classes it has to be aware of, and we do this with something akin to an import statement in Java, like so:</p>
+
+<pre class="prettyprint">require_relative 'post'</pre>
+
+<p><code>require_relative</code> assumes you’re in the same directory as the class you’re referencing, and the value passed-in is the Ruby file name in which that class resides (less its <samp>.rb</samp> suffix). There are other types of <code>require</code> statements that you can use, but we’ll stick to the basics for now. Now that’s done, let’s start our new bit of code by instantiating a blog post:</p>
+
+<pre class="prettyprint">post1 = BlogPost.new("Test post number 1", "&lt;p&gt;Glad to be here.&lt;/p&gt;")</pre>
+
+<p>Here we’ve created a <code>BlogPost</code> object and populated it with a title and some content. Good stuff. Let’s try to access one of its attributes:</p>
+
+<pre class="prettyprint">puts "My post object's status is #{post1.status}"</pre>
+
+<p>If you cast your mind back to <a href="/weblog/201102161126">part 1</a> of this series you will remember that the keyword <code>puts</code> will simply shunt some content out to your console. Move on to <a href="/weblog/201102221819">part 2</a>, where we learned about accessing object attributes using the hash (pound) / curly brace combo. If you take a look at the vanilla <code>BlogPost</code> class you will see that we set a default value for the <samp>status</samp> field in its <code>initialize</code> method. So far, so good, so let’s move on to <em>setting</em> an attribute value. Here’s the syntax for you to try out:</p>
+
+<pre class="prettyprint">post1.status = "Published"</pre>
+
+<p>Urgh, that was upsetting eh! You should have seen something like this in your console window:</p>
+
+<pre class="prettyprint">`&lt;main&gt;': undefined method `status=' for #&lt;BlogPost:0x0000010086bea0&gt; (NoMethodError)</pre>
+
+<p>… and quite right too. You attempted to set an attribute which does not (yet) have an accessor. In the original definition of <code>BlogPost</code> we only used the <code>attr_reader</code> shortcut, so <samp>status</samp> is read-only. Let’s make it writable. To do this, open <samp>post.rb</samp> in your editor, and we shall change <samp>status</samp> to be writable as well as readable by changing this bit:</p>
+
+<pre class="prettyprint">attr_reader	:status
+attr_reader	:created</pre>
+
+<p>… to this (I think we’ll leave the <samp>created</samp> attribute read-only):</p>
+
+<pre class="prettyprint">attr_accessor	:status, :title
+attr_reader	:created</pre>
+
+<p>Now try your status-setting line again, and see where that gets you.</p>
+
+<h4>On to testing!</h4>
+<p>Proper Ruby coders tend to be fanatical about testing, which makes sense given the dynamic nature of the language. Those familiar with unit testing in Java and .NET, using the <span class="latin">de facto</span> xUnit standards (e.g. <a href="https://junit.org/">Junit</a> for Java) know that it’s easy enough at first: you stub your method, write a couple of asserts in a <code>TestCase</code>, flesh out the method, keep testing, and so on. But of course, things get more involved. You need to test within the scope of a web application, or a transaction, so you start injecting stuff with Spring <code>TestRunner</code> instances, or using so-called “mock objects” to set up the environment accordingly—all so that you can test one wee method. It takes considerable effort to simulate a network connection or a file system operation, and many Rubyists are simply not up for all that faff in their unit tests.</p>
+
+<p>(All that said, <a href="https://mockfs.rubyforge.org/" title="Link to “MockFS”, a library for mocking out the entire file system">mock object frameworks</a> do, of course, exist for Ruby).</p>
+
+<p>Anyway, rather than build a massive <code>setUp()</code> method with lots of objects ready to test our <code>doesWinkleExist()</code> method in Java, as a conscientious Rubyist, we take a different view, and defer to <a href="https://en.wikipedia.org/wiki/Duck_typing" title="Link to Wikipedia page on duck typing">“duck typing”</a> instead—we don’t care about the context of the method to be tested, we just want to know whether the expected result is returned (in short, duck typing means only caring about the object being passed-in in terms of its <em>capabilities</em> rather than its <em>type</em>). So rather than try to do a networked database read, or a file system write (which may be used in “real life”), our test just makes use of something else which supports the same method(s) that the real life objects use. To my mind, and your mileage may vary, this is what unit testing should be about. If you concern yourself with file systems, databases, other periphery, you lose sight of what it is your unit testing is about. Save file manipulation and the like for <em>integration testing</em>.</p>
+
+<h4>Run that duck thing by me again?</h4>
+<p>I will, I will—another time <span class="smiley smile">:-)</span> For now, let’s look again at our <code>BlogPost</code> class. There’s a second one-line method that hitherto I have not mentioned (<code>append_to_file</code>). As its name implies, all it does is append the title of the current post instance to a given file. We <em>could</em> instantiate a real file on the host operating system, write to it, test that the right stuff has gone in, and then clean up after ourselves (remove the file handle, delete the file, etc.…)</p>
+
+<p><strong>Or</strong> we could simply use something else in place of a <code>File</code>. No code changes required! After all, we just want to test that the post title goes to the right place—at this stage we don’t care whether our file read / write stuff works, that’s for another test. It’s this sort of dynamism in your code that forms the basis for duck typing, but it is a very different approach if you come from a traditional Java / C# background. So let’s do it, let’s write and run a valid test case, just like that:</p>
+
+<pre class="prettyprint">def test_append
+  b = BlogPost.new("Test post number 2", "&lt;p&gt;This post title should end up in a file&lt;/p&gt;")
+  b.append_to_file(myfile)	#See BlogPost class
+
+  assert_equal(["Test post number 2"], myfile)
+end</pre>
+
+<p>Super. By all means review the attached <samp>test_post.rb</samp> file to see the source code in its entirety, as I’ve removed the dependency definition at the top of the code here, for clarity. By the way, here’s a nifty tip for testing: instead of routing results to the console as normal, you can route them to a text file as simply as this:</p>
+
+<pre class="prettyprint">ruby test_post.rb &gt; test_results.txt</pre>
+
+<h4>(Nice). And so, let us conclude</h4>
+<p>Good fun isn’t it? I find Ruby refreshingly terse after years of Java, and the language’s dynamism makes for some good old brain-twisting fun. So, we’ve covered basic class and method creation, with a teeny bit of of unit testing mixed in for good measure. I’ve left a lot out of course—these are really just teaser posts—but I hope to have whetted a few appetites. There are stacks of excellent resources out there for rounding out your knowledge. Up next? Perhaps some focus on putting all these bits together into a basic Ruby app—complete with conditionals, loops, exception handlng and wot-not? Or maybe moving on to complementary stuff such as <a href="https://rubygems.org/">RubyGems</a> (packaging), <a href="https://www.sinatrarb.com/">Sinatra</a> (framework for quick web apps—ideal for prototyping) or the full-stack web application framework, <a href="https://rubyonrails.org/">Ruby on Rails</a>, who knows!</p>
+
+<p>(Needless to say, if there’s something else you would like a bit of focus on, do pipe up).</p>
+
+<div id="article-extras">
+	<h4>Further reading</h4>
+	<ul>
+    <li><a href="/weblog/201102161126">Part 1</a></li>
+    <li><a href="/weblog/201102221819">Part 2</a></li>
+    <li><a href="/weblog/201103292216">Part 3</a></li></ul>
+	<h4>Downloads</h4>
+	<ul><li><a href="/assets/post.rb">post.rb</a></li>
+<li><a href="/assets/test_post.rb">test_post.rb</a></li></ul>
+</div>

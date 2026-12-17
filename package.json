@@ -9,9 +9,7 @@
   "scripts": {
     "build": "node scripts/build.js",
     "serve": "node scripts/build.js && node scripts/serve.js",
-    "new": "node scripts/new-post.js",
-    "deploy": "sh scripts/deploy.sh",
-    "hooks:install": "git config core.hooksPath hooks && echo 'Git hooks enabled (core.hooksPath=hooks)'"
+    "new": "node scripts/new-post.js"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

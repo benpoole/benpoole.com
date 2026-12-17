@@ -1,0 +1,63 @@
+---
+title: "Starting with Ruby - part 3"
+timestamp: 2011-03-29
+tags: ruby on rails, ruby, programming, tutorial
+category: Technology
+---
+<p>Before we get into how Ruby works with classes, its type model and the philosophy of form and being (oh yes), let’s take a tiny gander at the syntactical basics: (1) how do you define a class in Ruby, and (2) how do you instantiate it?</p>
+<p>It won’t take long—this stuff is nice ’n’ easy, so feel free to follow in your text editor of choice (or even <samp>irb</samp> if you like. See my <a href="/tags/ruby" title="See other posts tagged “ruby” here">previous posts</a> if you need to catch up).</p>
+
+<p>First, let’s define a simple class called <code>BlogPost</code> (as you might guess from the class name, I’m keen to work with an example that might be relevant—or at least familiar). In addition to declaring our class, we shall also add some of the typical attributes one might associate with a blog post:</p>
+
+<pre class="prettyprint"><span class="kwd">class</span><span class="pln"> </span><span class="typ">BlogPost</span><span class="pln"><br>&nbsp; &nbsp; &nbsp; &nbsp; attr_reader </span><span class="pun">:</span><span class="pln">status</span><span class="pun">,</span><span class="pln"> </span><span class="pun">:</span><span class="pln">created<br><br>&nbsp; &nbsp; &nbsp; &nbsp; </span><span class="kwd">def</span><span class="pln"> initialize</span><span class="pun">(</span><span class="pln">title</span><span class="pun">,</span><span class="pln"> content</span><span class="pun">)</span><span class="pln"><br>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </span><span class="lit">@title</span><span class="pln"> </span><span class="pun">=</span><span class="pln"> title<br>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </span><span class="lit">@content</span><span class="pln"> </span><span class="pun">=</span><span class="pln"> content<br>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </span><span class="lit">@created</span><span class="pln"> </span><span class="pun">=</span><span class="pln"> </span><span class="typ">Time</span><span class="pun">.</span><span class="kwd">new</span><span class="pln"><br>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; </span><span class="lit">@status</span><span class="pln"> </span><span class="pun">=</span><span class="pln"> </span><span class="str">"draft"</span><span class="pln"><br>&nbsp; &nbsp; &nbsp; &nbsp; </span><span class="kwd">end</span><span class="pln"><br>&nbsp; &nbsp; &nbsp; &nbsp; <br>&nbsp; &nbsp; &nbsp; &nbsp; </span><span class="kwd">def</span><span class="pln"> append_to_file</span><span class="pun">(</span><span class="pln">file_ref</span><span class="pun">)</span><span class="pln"><br>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; file_ref </span><span class="pun">&lt;&lt;</span><span class="pln"> </span><span class="lit">@title</span><span class="pln"><br>&nbsp; &nbsp; &nbsp; &nbsp; </span><span class="kwd">end</span><span class="pln"><br></span><span class="kwd">end</span></pre>
+
+<p>Seems pretty straightforward I know, but let’s walk through some of the code, to tease out the details. First, any module, class or definition in Ruby starts with an appropriate lead-in (here, it’s the <code>class</code> keyword), and ends with, er, <code>end</code>.</p>
+
+<p>You will also see that I have included a funky wee line that starts with the text <code>attr_read</code>. This is a short-cut for dealing with accessors, and it’s nifty! You may be used to writing (or maybe just generating) getters and setters for your well-encapsulated code in Java and wot-not. Well, Ruby allows for this too—you can define methods to read and write attributes—but Ruby also provides this stuff automatically via the <code>attr_reader</code>, <code>attr_writer</code> and <code>attr_accessor</code> keywords, which respectively provide getters (only), setters (only), or both. Nice!</p>
+
+<p>Next we come to the bits of text that those accessors are being defined for, the things that look like variable names preceded with a colon. These are called <em>symbols</em> and effectively become key-value pairs, held within the class.</p>
+
+<p>Moving on, the <code>initialize</code> method can be thought of as a “constructor”, a nugget of code that is triggered when the object is instantiated. You wrap a method definition with the <code>def</code> and <code>end</code> keywords respectively. In my code example here, the constructor requires two parameters (title and content, which are passed through in a <code>BlogPost.new(…)</code> statement), and tucks them away in a new instance of a blog post, along with a couple of other “default” values. You will notice that the <code>BlogPost</code> object has all these attributes set with <samp>@</samp> preceding each one’s name. In Ruby, <samp>@</samp> indicates an instance variable, i.e. an attribute peculiar to each object instantiated from the BlogPost class.</p>
+
+
+<div class="note">A few notes at this juncture:
+<ol>
+<li>The attached Ruby source file (available in the permalink for this page) contains the full <code>BlogPost</code> file, for your reference</li>
+<li>I mentioned “modules” in the section above. I won’t come back to these just yet. For now, think of a module as a class that cannot be instantiated</li>
+<li>Keen observers will note that I’ve defined a second method in the <code>BlogPost</code> class; we’ll come to that momentarily</li>
+</ol></div>
+
+
+<h4>Types</h4>
+<p>If you’re coming from a Java / C# background (or similar), throw away a little of what you know. Languages like Java are “strongly-typed”, whereby a given object’s “type” is stated up-front, and is analogous to its class. An object’s class drives what it can and can’t do, and how it behaves. The compiler knows this, and checks for type, to the point that it will only let you do something like this:</p>
+
+<pre class="prettyprint"><span class="typ">String</span><span class="pln"> wibble </span><span class="pun">=</span><span class="pln"> </span><span class="str">"Wobble"</span><span class="pun">;</span></pre>
+
+<p>… and not something like this:
+
+</p><pre class="prettyprint"><span class="typ">String</span><span class="pln"> wibble </span><span class="pun">=</span><span class="pln"> </span><span class="kwd">new</span><span class="pln"> </span><span class="typ">Winkler</span><span class="pun">();</span></pre>
+
+<p>(Quite right too!)</p>
+
+<p>In the first snippet above, you’re telling the compiler that ‘wibble’ has a type of ‘String’. This means that right from the get-go, <samp>wibble</samp> <em>can only do <code>String</code>-y things</em>. If you try to do something else, as in the second snippet, the compiler will throw a hissy fit. Of course, we have interfaces and inheritance too, but this still all gets checked out at compile-time.</p>
+
+<p>Ruby doesn’t do things that way. Instead, a type is more readily defined as comprising the <em>capabilities</em> of an object, but it doesn’t necessarily tie that object down to a <code>string</code>’s life (or a file’s, or an array’s…). Whilst a class definition can be used to give an object its initial set of capabilities and behaviours, it’s just a kick-start. From there on in, an object’s “class” becomes less relevant—type is something that becomes inferred “after the fact”, rather than up-front as in Java and co.</p>
+
+<p>Here’s a fragment of Ruby to illustrate the point. As in the first Java snippet above, I’m going to instantiate an object called <samp>wibble</samp>, and I’m going to assign it a value of “wobble”:</p>
+
+<pre class="prettyprint"><span class="pln">wibble </span><span class="pun">&lt;&lt;</span><span class="pln"> </span><span class="str">"wobble"</span></pre>
+
+<p>The important distinction here is that we don’t care whether <code>wibble</code> is an actual string, another object entirely (a <code>Winkler</code>, or a <code>DooDad</code> perhaps)—it simply doesn’t matter. All <code>wibble</code> has to do is understand the <code>&lt;&lt;</code> method (it’s an “append” operation, in case you were wondering). Now, straight off the bat in Ruby, things like strings, arrays, files and wot-not all know about <code>&lt;&lt;</code>, so <code>wibble</code> could actually “be” any one of those things. I say “be”, because of course, it isn’t a strong type as such.</p>
+
+<p>Oh, it’s all getting <a href="https://en.wikipedia.org/wiki/Theory_of_Forms" title="Link to Wikipedia page on the Theory of Forms">a bit Platonic</a> isn’t it!</p>
+
+<p>If you come from a traditional strong-typing background (as I do), this is kind of funky, and you’ll still be getting your head around it for months to come. Don’t fret: where it’s (initially) very useful, is in the realm of unit testing, which is just as well. In this crazy new world, you definitely want to be testing a hell of a lot, and we’ll be looking at testing very soon!</p>
+<div id="article-extras">
+	<h4>Further reading</h4>
+	<ul>
+    <li><a href="/weblog/201102161126">Part 1</a></li>
+    <li><a href="/weblog/201102221819">Part 2</a></li>
+  </ul>
+	<h4>Downloads</h4>
+	<ul><li><a href="/assets/post.rb">post.rb</a></li></ul>
+</div>

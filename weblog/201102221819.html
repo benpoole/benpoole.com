@@ -1,0 +1,66 @@
+---
+title: "Starting with Ruby - part 2"
+timestamp: 2011-02-22
+tags: ruby on rails, ruby, programming, tutorial
+category: Technology
+---
+<div class="post-entry">
+<p>So, here we are. By now you have Ruby up and running, and you’re itching to flex those coding muscles (no? OK, <a href="/weblog/201102161126" title="Link to “Starting with Ruby”">back to the beginning</a> for you). We’re going to kick off with a few of the basics, using <abbr title="Interative RuBy">irb</abbr>. In going through the inevitable <cite>Hello World</cite> example, you’ve seen how to just echo stuff to the console. But what about something, well, <em>more</em>? For those of you coming from a Java background, this “suck it and see” approach using the Ruby shell (irb) is rather pleasant. We’re going to write simple programs, and play with them, no classes or method definitions required (yet). Without further ado then, fire up irb and type or paste this in (remember to hit the return key when you’re done):</p>
+
+<pre class="prettyprint"><span class="pln">animals </span><span class="pun">=</span><span class="pln"> </span><span class="pun">[</span><span class="str">"dog"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"aadvark"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"whelk"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"horse"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"elephant"</span><span class="pun">]</span></pre>
+
+<p>You’ve now created an array of strings called <code>animals</code>. Easy, and not entirely unfamiliar I’ll warrant. Now for the first tip: typing all those quotes and commas is a faff. Don’t do that again, do this instead:</p>
+
+<pre class="prettyprint"><span class="pln">animals </span><span class="pun">=</span><span class="pln"> </span><span class="pun">%</span><span class="pln">w</span><span class="pun">[</span><span class="pln">dog aadvark whelk horse elephant zebra ant duck frog</span><span class="pun">]</span></pre>
+
+<p><code>%w</code> is a splendid shortcut which means we can do away with quotes and commas when creating arrays of strings. In fact, I’m so excited about it I added some more animals just because. OK, now let’s do something with our beasts:</p>
+
+<pre class="prettyprint"><span class="pln">animals</span><span class="pun">.</span><span class="pln">sort</span></pre>
+
+<p>Huzzah! But hold on soldier, type <code>animals</code> into irb. What happens?</p>
+
+<pre class="prettyprint"><span class="pln">irb</span><span class="pun">(</span><span class="pln">main</span><span class="pun">):</span><span class="lit">001</span><span class="pun">:</span><span class="lit">0</span><span class="pun">&gt;</span><span class="pln"> animals<br></span><span class="pun">=&gt;</span><span class="pln"> </span><span class="pun">[</span><span class="str">"dog"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"aadvark"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"whelk"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"horse"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"elephant"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"zebra"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"ant"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"duck"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"frog"</span><span class="pun">]</span></pre>
+
+<p>Boooooo. Back to where we were; let us try something else:</p>
+<pre class="prettyprint"><span class="pln">irb</span><span class="pun">(</span><span class="pln">main</span><span class="pun">):</span><span class="lit">002</span><span class="pun">:</span><span class="lit">0</span><span class="pun">&gt;</span><span class="pln"> animals</span><span class="pun">.</span><span class="pln">sort</span><span class="pun">!</span><span class="pln"><br></span><span class="pun">=&gt;</span><span class="pln"> </span><span class="pun">[</span><span class="str">"aadvark"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"ant"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"dog"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"duck"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"elephant"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"frog"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"horse"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"whelk"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"zebra"</span><span class="pun">]</span></pre>
+
+<p>… and now query the <code>animals</code> reference again:</p>
+
+<pre class="prettyprint"><span class="pln">irb</span><span class="pun">(</span><span class="pln">main</span><span class="pun">):</span><span class="lit">003</span><span class="pun">:</span><span class="lit">0</span><span class="pun">&gt;</span><span class="pln"> animals<br></span><span class="pun">=&gt;</span><span class="pln"> </span><span class="pun">[</span><span class="str">"aadvark"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"ant"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"dog"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"duck"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"elephant"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"frog"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"horse"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"whelk"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"zebra"</span><span class="pun">]</span></pre>
+
+<p>Ex-cell-ent (said in best Mr. Burns voice, fingers steepled). The imperative tone of our programming means that Ruby takes our intent to heart, and doesn’t dick about. It takes orders!</p>
+
+<p>(Oh OK, adding the exclamation mark means we want Ruby to change our variable, rather than just work on a transitory copy of its contents). Anyway, try some other handy methods, see what occurs:</p>
+
+<pre class="prettyprint"><span class="pln">irb</span><span class="pun">(</span><span class="pln">main</span><span class="pun">):</span><span class="lit">004</span><span class="pun">:</span><span class="lit">0</span><span class="pun">&gt;</span><span class="pln"> animals</span><span class="pun">.</span><span class="pln">reverse<br></span><span class="pun">=&gt;</span><span class="pln"> </span><span class="pun">[</span><span class="str">"zebra"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"whelk"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"horse"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"frog"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"elephant"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"duck"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"dog"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"ant"</span><span class="pun">,</span><span class="pln"> </span><span class="str">"aadvark"</span><span class="pun">]</span><span class="pln"><br>irb</span><span class="pun">(</span><span class="pln">main</span><span class="pun">):</span><span class="lit">005</span><span class="pun">:</span><span class="lit">0</span><span class="pun">&gt;</span><span class="pln"> animals</span><span class="pun">.</span><span class="pln">to_s<br></span><span class="pun">=&gt;</span><span class="pln"> </span><span class="str">"[\"aadvark\", \"ant\", \"dog\", \"duck\", \"elephant\", \"frog\", \"horse\", \"whelk\", \"zebra\"]"</span></pre>
+
+<p><code>reverse</code> does what you’d expect, and can be invoked on all manner of things (not numbers though!), whilst <code>to_s</code> is a simple “casting” method, which converts an instance to a string. There are other casts too:</p>
+
+<pre class="prettyprint"><span class="pln">to_i &nbsp; &nbsp;</span><span class="com">#Converts to an integer</span><span class="pln"><br>to_a &nbsp; &nbsp;</span><span class="com">#Convert to an array</span></pre>
+
+<p>Whilst you can’t <code>reverse</code> an integer (although try <code>768.to_s.reverse</code>), you can perform arithmetic on strings—try this: <code>"I will eat my brussel sprouts" * 3</code>.</p>
+
+<h4>On to files</h4>
+<p>So, irb is very useful but of course Ruby code is normally written in files, and can then be run from the command line (amongst other things). Time to move on therefore, to a variation on the above code snippet—this time with the array sorter as a basic Ruby program, which means our sorting “candidates” can be supplied as command line arguments. Copy this into a text file, and save it as <samp>sort.rb</samp>:</p>
+
+<pre class="prettyprint"><span class="kwd">if</span><span class="pln"> </span><span class="com">#{ARGV.size} &gt; 0</span><span class="pln"><br>&nbsp; &nbsp; &nbsp; &nbsp; puts ARGV</span><span class="pun">.</span><span class="pln">sort<br></span><span class="kwd">end</span></pre>
+
+<p>You have now written a Ruby program which is preserved for ever more—let us run it! Open your command line and invoke it thus—we’re running our Ruby program with some additional values on the command-line:</p>
+
+<pre class="prettyprint"><span class="pln">ruby sort</span><span class="pun">.</span><span class="pln">rb dog aadvark whelk horse elephant zebra ant duck frog</span></pre>
+
+<p>OK, so what’s going on with this <code>ARGV</code> malarkey? And what’s with the hash-curly brace thingie?</p>
+
+<p><code>ARGV</code> is an in-built reference in Ruby, and points to values issued on the command line at run-time (if you know Java, it’s akin to <code>String args[]</code> in a main method). To manipulate it, you see that we surround it with a hash (“pound” for my transatlantic chums)-curly brace combo, and this is how Ruby interpolates expressions. For example, if I pass some method a variable called “name”, if I want to get to the <em>content</em> of that variable, I refer to it in code as <code>#{name}</code>. Ruby is what some refer to as an “idiomatic language”—there’s a “Ruby way” to doing things, it’s pretty expressive. As a result of this, the hash-curly brace doo-dad (technical term) means that you can add in method calls and other manipulations to your heart’s content. In our simple example, you see that we don’t just reference <code>ARGV</code>’s contents; at the same time we also grab its <code>size</code> attribute, and use that as deciding factor re proceeding with the code or not.</p>
+
+<p>Get us! We’re being all idiomatic and wot-not, <em>and</em> we now know how to do a tiny control structure in Ruby (OK, OK, it’s an if statement…)</p>
+
+<p>The final bit of this wee program has us calling the built-in <code>sort</code> method, this time on the <code>ARGV</code> reference, and writing the result out to the console via the <code>puts</code> method. As an aside, if you want to see the sorted arguments expressed in their actual state (or at least, a human-readable version of their actual state), swap the <code>puts</code> directive in your code for <code>p</code>, and try running the code again. Interesting eh? (More on that later…)</p>
+
+<p>We’re flying now, and we have the basics down. It’s time to step up, code our own classes and methods. What say ye? Onwards to part three!</p>
+
+<p class="note">A note re running Ruby files on the command line: if you’re on a Unix-derived system, you can make Ruby files executable. Add a <a href="https://en.wikipedia.org/wiki/Shebang_(Unix)">“shebang”</a> to the top of your source file (<code>#!/usr/bin/env ruby</code> should suffice in most cases), and then do a <samp>chmod +x</samp> on the file to make it executable. This is, I grant you, quite a lot of work just to drop the “ruby” prefix <span class="smiley smile">:-)</span></p>
+<div id="article-extras">
+	<h4>Further reading</h4>
+	<ul><li><a href="/weblog/201102161126">Part 1</a></li></ul>
+</div>

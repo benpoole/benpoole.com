@@ -1,0 +1,58 @@
+---
+title: "On re-designs and media queries"
+timestamp: 2011-02-17
+tags: css3, css, html, media queries, web design
+category: Technology
+---
+<p>So what with rebuilding servers and things the other night, I figured what the hell, and instead of replicating my old website back up to the box, I slung my new design up instead. There were a few bits that needed sorting (server re-directs, some configuration, a few <abbr title="HyperText Markup Language">HTML</abbr> tweaks), but overall the new design was 95% there, so perhaps this was the kick I needed to get it out.</p>
+
+<p>The re-design was originally done in HTML5, just to see if I could. Worked pretty nicely, but I didn’t have time to burp Domino through all the edge cases, so maybe that version will be reinstated in time. For now though, the site is rendered in (usually) valid <abbr title="eXtensible HyperText Markup Language">XHTML</abbr> thanks to Domino’s <code>$$HtmlFrontMatter</code> and <code>$$HtmlTagAttributes</code> fields. I’ve also kept some of the <abbr title="Cascading Style Sheets">CSS</abbr>3 doo-dads for those browsers that can cope. If you’re viewing this site in Internet Explorer, it will render OK (well, I only tested in IE7 and IE8), but you don’t get some of the extras. If you’re in a proper browser (I tested in Firefox, Safari and Chrome), you will see the eye candy like opacity, shadows, rounded corners etc.—but there’s also a bit of “responsive design” going on.</p>
+
+<p><img src="/img/web-dev-icon.png" width="256" height="259" style="float: right; padding: 0 0 .5em .5em; border: 0" alt="Web development graphic"></p>
+
+<h4>Eh?</h4>
+
+<p>The term “responsive design” is fancy talk for an approach to web design whereby page content adapts to the device from which it is viewed. If you’re using a decent browser, you can see simple responsive design in action right now: make your browser window pretty narrow. You will now see some changes which comprise the typical use-case for so-called “media queries”: the site will render a smaller banner at the top, overall font sizes will adjust, and the side bar currently to the right of the layout will drop down beneath the main content. In addition, some post images will scale down, as will any embedded video clips from Youtube. Nifty eh?</p>
+
+<p>I still have some work to do, but it’s been fun learning about this stuff. I recommend the Alistapart article, <cite><a href="https://www.alistapart.com/articles/responsive-web-design/">Responsive Web Design</a></cite>. The crux to all this is the aforementioned and new-fangled “<a href="https://www.w3.org/TR/css3-mediaqueries/" title="W3C site: Media Queries">media query malarkey</a>”. Media queries are directives embedded in mark-up (or within CSS itself, as is the case on my site) which tweak a site’s styles, based on a variety of attributes about the user agent. Typically they are used to serve up mobile-friendly apps, vs. full-screen browser experiences, but you can tailor your rendering according to the following attributes (I’ve linked the last two for further explanation, as it’s not immediately obvious what they do):</p>
+<ul>
+<li>width &amp; device-width</li>
+<li>height &amp; device-height</li>
+<li>orientation</li>
+<li>aspect-ratio &amp; device-aspect-ratio</li>
+<li>color, monochrome &amp; color-index (these relate to the number of bits per colour component—or not—in the viewing device)</li>
+<li>resolution</li>
+<li><a href="https://www.w3.org/TR/css3-mediaqueries/#scan">scan</a></li>
+<li><a href="https://www.w3.org/TR/css3-mediaqueries/#grid">grid</a></li>
+</ul>
+
+<p>A media query, at its simplest, contains two components: media type, and the query itself, with an attribute and value pairing. For example:</p>
+
+<pre><code>&lt;link rel="stylesheet" 
+	type="text/css" 
+	media="screen and (min-device-width: 1920px)" 
+	href="ivor-biggun.css" /&gt;</code></pre>
+
+<p>This is telling the user agent that it should link to the <samp>ivor-biggun</samp> stylesheet when asked to display the current page on a particularly large screen. You can also mix attributes and values in a single directive like so (something for smaller screens):</p>
+
+<pre><code>&lt;link rel="stylesheet" 
+	type="text/css" 
+	media="handheld and (max-width: 480px), screen and (max-device-width: 480px), 
+	screen and (max-width: 600px)" 
+	href="perfectly-formed.css" /&gt;</code></pre>
+	
+<p>I’m linking to specific CSS resources from with mark-up here, but you can also use <code>@import</code> statements in the same way, or as I do with this very site, you can use media queries within your CSS itself, like so:</p>
+
+<pre><code>
+<span class="comments">/* Mobile devices / small screens */</span>
+@media handheld and (max-width: 480px), 
+	screen and (max-device-width: 480px), 
+	screen and (max-width: 600px)
+{
+	body {font-size: 110%}
+	#content {float: none}
+}</code></pre>
+
+<p>Simple!</p>
+
+<p><abbr title="By The Way">BTW</abbr>, if you’re looking to target iOS devices in your media queries, the <a href="https://developer.apple.com/library/safari/#codinghowtos/Mobile/UserExperience/" title="Link to Safari Reference Library, “User Experience Coding How-To’s for Safari on iPhone”">Apple Developer site has some useful information</a>, including how to render custom application icons, how to make use of the <code>&lt;meta name="viewport"</code>… tag, and so forth.</p>
