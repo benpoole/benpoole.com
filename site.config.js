@@ -1,8 +1,8 @@
 // Site-wide settings for the weblog build (scripts/build.js).
 export default {
   title: 'Ben Poole',
-  weblogTitle: 'Weblog',
-  description: 'The weblog of Ben Poole, a UK-based software developer and IT consultant.',
+  weblogTitle: 'wunderkammer',
+  description: 'Ben Poole, a UK-based IT wrangler.',
   url: 'https://benpoole.com', // no trailing slash; used for absolute links in the feed
   author: 'Ben Poole',
   timeZone: 'Europe/London', // used when displaying post dates
