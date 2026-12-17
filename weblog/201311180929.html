@@ -1,7 +1,7 @@
 ---
 title: "The JVM in 9.0.1"
 timestamp: 2013-11-18T09:29:17+01:00
-tags: xml, jvm, xslt, ibm, domino, security
+tags: xml, jvm, xslt, ibm, notes-domino, security
 category: Technology
 ---
 <p>With the release of version 9.0.1, IBM have updated the Domino JVM to release 6 SR14. This is important, because SR14 brings some new security requirements with it. You can read the detail in the relevant technote, <cite><a href="https://www-01.ibm.com/support/docview.wss?uid=swg21644918">Security Bulletin: IBM Notes &amp; Domino fixes for multiple vulnerabilities in IBM JRE</a></cite>. When I tried to run some code that uses <a href="https://xmlgraphics.apache.org/fop/">FOP</a> to render a PDF, I felt the impact of this change. Given that XML processing is a pretty  common requirement in Domino Java agents the world over, you may want to do some testing.</p>
