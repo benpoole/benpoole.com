@@ -5,7 +5,7 @@ export function layout(site, { title, description, body, current }) {
   const pageTitle = title ? `${title} — ${site.title}` : site.title;
   const nav = [
     ['/', 'Home'],
-    ['/weblog/', 'Weblog'],
+    ['/weblog/', 'Ramblings'],
     ['https://www.linkedin.com/in/benedict-poole', 'LinkedIn'],
     ['https://ldcvia.com/', 'LDC Via'],
     ['https://github.com/benpoole/', 'Github'],
