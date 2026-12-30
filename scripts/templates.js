@@ -36,7 +36,7 @@ export function layout(site, { title, description, body, current }) {
   <body>
     <header>
       <span id="linky-loodle"><a href="${e(site.url)}/">${e(site.title)}</a></span>
-      <p id="tagline">Software developer &bull; East Anglia</p>
+      <p id="tagline">IT wrangler &bull; East Anglia</p>
     </header>
 
     <nav aria-label="Site navigation">
