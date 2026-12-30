@@ -148,6 +148,12 @@ function build() {
     else console.warn(`warning: static entry "${entry}" not found, skipped`);
   }
 
+  // The hand-written home page doesn't use the layout template, so add the stats beacon here.
+  const home = path.join(outDir, 'index.html');
+  if (fs.existsSync(home)) {
+    fs.writeFileSync(home, fs.readFileSync(home, 'utf8').replace('</head>', `${tpl.statsBeacon(site)}\n  </head>`));
+  }
+
   // Anything in weblog/ that isn't a post (e.g. images) is copied through as-is.
   for (const entry of fs.readdirSync(srcDir)) {
     if (entry.startsWith('.') || isPostFile(entry)) continue;

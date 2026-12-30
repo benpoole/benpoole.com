@@ -30,7 +30,7 @@ export function layout(site, { title, description, body, current }) {
     <link rel="alternate" type="application/atom+xml" title="${e(site.title)} — ${e(site.weblogTitle)}" href="/weblog/feed.xml" />
     <meta name="description" content="${e(description || site.description)}" />
     <meta name="author" content="${e(site.author)}" />
-    <meta name="theme-color" content="hsl(212, 70%, 40%)" />
+    <meta name="theme-color" content="hsl(212, 70%, 40%)" />${statsBeacon(site)}
   </head>
 
   <body>
@@ -55,6 +55,28 @@ export function layout(site, { title, description, body, current }) {
   </body>
 </html>
 `;
+}
+
+/**
+ * Cookie-less page-view beacon for the stats app. Sends only the path and the
+ * referrer; skipped for Do Not Track, Global Privacy Control, automated browsers
+ * and anything not served from the live site (such as `npm run serve`).
+ */
+export function statsBeacon(site) {
+  if (!site.statsUrl) return '';
+  const host = new URL(site.url).hostname;
+  return `
+    <script>
+      (function (d, n, w) {
+        if (n.doNotTrack === '1' || w.doNotTrack === '1' || n.globalPrivacyControl || n.webdriver) return;
+        if (location.hostname !== ${JSON.stringify(host)} || !n.sendBeacon) return;
+        var send = function () {
+          n.sendBeacon(${JSON.stringify(site.statsUrl.replace(/\/+$/, '') + '/hit')}, JSON.stringify({ p: location.pathname, r: d.referrer }));
+        };
+        if (d.prerendering) d.addEventListener('prerenderingchange', send, { once: true });
+        else send();
+      })(document, navigator, window);
+    </script>`;
 }
 
 export function postMeta(site, post) {
