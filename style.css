@@ -9,8 +9,8 @@
 	--linkyLoodle-color: rgba(255, 255, 255, 0.85);
 	--linkyLoodle-hover-color: #fff;
 	--header-color: rgba(0, 0, 0, 0.75);
-	--header-font: "PT Serif", serif;
-	--content-font: "Lato", serif;
+	--header-font: "Vidaloka", serif;
+	--content-font: "Fira Sans", sans-serif;
 	--meta-text-color: rgba(0, 0, 0, 0.25);
 	--footer-color: rgba(255, 255, 255, 0.75);
 	--nav-text-color: var(--footer-color);
@@ -35,7 +35,7 @@ body {
 	line-height: 1.6em;
 	font-family: var(--content-font);
 	font-size: 20px;
-	font-weight: 400;
+	font-weight: 200;
 	color: var(--color);
 	background-color: var(--bg-color)
 }
@@ -72,7 +72,7 @@ main a:hover { text-decoration-thickness: 2px }
 
 h1, h2, h3, h4, h5, h6 {
 	font-family: var(--header-font);
-	font-weight: 600;
+	font-weight: 400;
 	color: var(--header-color);
 	text-wrap: balance;
 }
@@ -81,8 +81,10 @@ article h1, article h2 {
 	line-height: 1.1em;
 	margin-top: 0
 }
-article h2 a:link, article h2 a:visited { color: var(--header-color) }
-article h2 a:hover { color: var(--link-color) }
+
+/* Post header links */
+article h2 a:link, article h2 a:visited { color: var(--header-color); text-decoration: none }
+article h2 a:hover { color: var(--link-color); text-decoration: underline }
 
 h4 {
 	margin-bottom: -.5em;
@@ -92,7 +94,7 @@ h4 {
 
 #linky-loodle {
 	font-size: 54px;
-	font-weight: 600;
+	font-weight: 400;
 	color: var(--linkyLoodle-color)
 }
 #linky-loodle a:link, #linky-loodle a:visited {
@@ -111,7 +113,7 @@ h4 {
 	margin: -0.5em 0 0;
 }
 
-strong, #archive { font-weight: 600 }
+strong, #archive { font-weight: 400 }
 #archive ::before { content: "» "}
 
 blockquote {
@@ -134,7 +136,7 @@ em { font-style: italic }
 
 .post-meta {
 	font-family: var(--header-font);
-	font-weight: 600
+	font-weight: 400
 }
 
 .post-meta, .post-meta a:link, .post-meta a:visited { color: var(--meta-text-color) }
@@ -142,12 +144,12 @@ em { font-style: italic }
 
 /* .rogue was for a post... :-D */
 abbr, .rogue { cursor: help; border-bottom: 0.1em dotted; border-color: var(--color) }
-.emphasis { font-weight: 600; font-style: italic }
+.emphasis { font-weight: 400; font-style: italic }
 
 nav {
 	background-color: var(--nav-bg-color);
 	font-family: var(--header-font);
-	font-weight: 600;
+	font-weight: 400;
 	padding: 1em 0 .25em 0;
 	margin: 0;
 	text-align: center;
@@ -160,7 +162,7 @@ nav a:hover, .meta-nav a:hover { color: var(--nav-link-hover-color) }
 /* NEW */
 .meta-nav {
 	font-family: var(--header-font);
-	font-weight: 600;
+	font-weight: 400;
 	margin: 0;
 	padding: 0 0 .25em 0;
 	text-align: center;

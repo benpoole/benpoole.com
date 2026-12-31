@@ -16,21 +16,19 @@ export function layout(site, { title, description, body, current }) {
   return `<!DOCTYPE html>
 <html lang="en-gb">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${e(pageTitle)}</title>
-    <link rel="shortcut icon" type="image/png" href="/favicon.png" />
-    <link rel="stylesheet" type="text/css" href="/style.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,600;1,400;1,600&family=PT+Serif:ital,wght@0,400;0,600;1,400;1,600&display=swap"
-    />
-    <link rel="alternate" type="application/atom+xml" title="${e(site.title)} — ${e(site.weblogTitle)}" href="/weblog/feed.xml" />
-    <meta name="description" content="${e(description || site.description)}" />
-    <meta name="author" content="${e(site.author)}" />
-    <meta name="theme-color" content="hsl(212, 70%, 40%)" />${statsBeacon(site)}
+    <link rel="shortcut icon" type="image/png" href="/favicon.png">
+    <link rel="stylesheet" type="text/css" href="/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Vidaloka&display=swap" rel="stylesheet">
+
+    <link rel="alternate" type="application/atom+xml" title="${e(site.title)} — ${e(site.weblogTitle)}" href="/weblog/feed.xml">
+    <meta name="description" content="${e(description || site.description)}">
+    <meta name="author" content="${e(site.author)}">
+    <meta name="theme-color" content="hsl(212, 70%, 40%)">${statsBeacon(site)}
   </head>
 
   <body>
@@ -124,7 +122,7 @@ export function postPage(site, post, { newer, older }) {
   ].filter(Boolean);
   const body = `        ${browseLinks}
 ${article(site, post, 'h1')}
-        ${pager.length ? `<p>${pager.join('<br />\n          ')}</p>` : ''}
+        ${pager.length ? `<p>${pager.join('<br>\n          ')}</p>` : ''}
         ${browseLinks}`;
   return layout(site, { title: post.title, description: post.description, body });
 }
@@ -193,12 +191,12 @@ export function atomFeed(site, posts) {
     .map(
       (p) => `  <entry>
     <title>${x(p.title)}</title>
-    <link href="${abs(p.url)}" />
+    <link href="${abs(p.url)}">
     <id>${abs(p.url)}</id>
     <published>${p.date.toISOString()}</published>
     <updated>${p.date.toISOString()}</updated>
-    <category term="${x(p.category.name)}" />
-${p.tags.map((t) => `    <category term="${x(t.name)}" />`).join('\n')}
+    <category term="${x(p.category.name)}">
+${p.tags.map((t) => `    <category term="${x(t.name)}">`).join('\n')}
     <content type="html" xml:base="${abs(p.url)}">${x(p.html)}</content>
   </entry>`,
     )
@@ -208,8 +206,8 @@ ${p.tags.map((t) => `    <category term="${x(t.name)}" />`).join('\n')}
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>${x(site.title)}: ${x(site.weblogTitle)}</title>
   <subtitle>${x(site.description)}</subtitle>
-  <link href="${abs('/weblog/feed.xml')}" rel="self" type="application/atom+xml" />
-  <link href="${abs('/weblog/')}" rel="alternate" type="text/html" />
+  <link href="${abs('/weblog/feed.xml')}" rel="self" type="application/atom+xml">
+  <link href="${abs('/weblog/')}" rel="alternate" type="text/html">
   <id>${abs('/weblog/')}</id>
   <updated>${updated}</updated>
   <author><name>${x(site.author)}</name></author>
@@ -228,15 +226,15 @@ export function legacyRedirectPage(posts) {
   return `<!DOCTYPE html>
 <html lang="en-gb">
   <head>
-    <meta charset="utf-8" />
+    <meta charset="utf-8">
     <title>The weblog has moved</title>
-    <meta name="robots" content="noindex" />
-    <link rel="canonical" href="/weblog/" />
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="/weblog/">
     <script>
       var posts = ${JSON.stringify(map)};
       location.replace(posts[location.hash.slice(1)] || "/weblog/");
     </script>
-    <noscript><meta http-equiv="refresh" content="0; url=/weblog/" /></noscript>
+    <noscript><meta http-equiv="refresh" content="0; url=/weblog/"></noscript>
   </head>
   <body>
     <p>The weblog has moved to <a href="/weblog/">/weblog/</a>.</p>
